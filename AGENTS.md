@@ -1,0 +1,61 @@
+# Countersign
+
+Turns German medical dictations into structured suggestions that a human can review quickly and safely.
+The full assignment, including phases and fixed decisions, is in `docs/projektauftrag.md`.
+
+## Layout
+
+- `api/`: C# / .NET 10, FastEndpoints, xUnit.
+- `extraction/`: Python, FastAPI, Pydantic, pytest. The gold standard is in `extraction/evals/gold/`.
+- `web/`: Nuxt, Vue 3, TypeScript, Vitest.
+- `.claude/hooks/`, `harness/`: the agent harness and its tests. It must stay free of project-specific code:
+  project paths belong in `.claude/hooks/protected-paths` and `.claude/settings.json`, project commands in the `Makefile`.
+
+## Commands
+
+Always use `make`; it selects the tool versions pinned in `mise.toml`.
+
+- `make setup`: install locked dependencies and enable the git hooks.
+- `make dev`: start PostgreSQL and all services (needs Docker, so it runs outside the sandbox).
+- `make test`: run all tests.
+- `make check-fast`: build, lint, format check and tests, offline.
+- `make check`: `check-fast` plus harness tests, web build and secret scan.
+- `make format`: format everything.
+- `make test-harness-live`: check the settings in a real Claude Code session; run by Felix.
+
+## Working rules
+
+- Work phase by phase and stop for review after each phase.
+- Decide reversible things yourself and list them at the end of the phase. Ask only about irreversible ones.
+- New behaviour starts with a failing test. Make sure it fails for the expected reason, not because of a setup error.
+- Use synthetic, self-written dictations only. Never use real patient data.
+- Do not use paid model APIs. Models run locally through Ollama.
+
+## Definition of Done
+
+- `make check` is green.
+- New behaviour is covered by a test that was red first.
+- The phase summary shows how it was verified (command and output), the decisions made and what is open.
+- The changes are left uncommitted, with a proposed commit message.
+  Felix reviews and commits each phase, one commit per phase, because the sandbox hides the signing key.
+
+## Git
+
+- Use conventional commit messages in English, for example `feat(api): store review decisions`.
+- Never add an agent as co-author and never add a "Generated with" line.
+- Never skip hooks with `--no-verify`, never rewrite published history, and push only when asked.
+
+## Pitfalls
+
+- Committed files in the directories listed in `.claude/hooks/protected-paths` are read-only.
+  Tests outside these directories are not protected, so do not put any there.
+- Only Felix can release a protected file, for one hour: `python3 .claude/hooks/release.py <file>`.
+- Nothing generated may be written to a test directory.
+  That is why .NET output goes to `api/artifacts/` and NuGet lock files are in `api/locks/`.
+- Package caches are in `.cache/`, because the sandbox cannot write to the home directory.
+- After changing dependencies, commit the updated lock files. `make setup` fails if they are out of date.
+- On Linux, `localhost` inside the sandbox is private to each command.
+  PostgreSQL and Docker on the host are not reachable from there.
+  Ollama is reachable, but only at `http://localhost:11434` through `HTTP_PROXY`, so the client must ignore `NO_PROXY`.
+  The stop gate has no network at all, so `check-fast` must never need Ollama or a database.
+- Python warnings fail the tests, and .NET warnings fail the build. Fix the cause instead of suppressing them.

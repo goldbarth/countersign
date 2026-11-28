@@ -1,0 +1,41 @@
+# Project-local caches (writable inside the sandbox, see Makefile)
+.cache/
+
+# .NET
+artifacts/
+bin/
+obj/
+TestResults/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Nuxt
+node_modules/
+.nuxt/
+.output/
+coverage/
+
+# Secrets and personal settings
+.env
+.env.*
+.claude/settings.local.json
+
+# JetBrains (Rider, WebStorm, PyCharm, Fleet, ReSharper)
+.idea/
+.idea_modules/
+.fleet/
+*.iml
+*.ipr
+*.iws
+*.DotSettings.user
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# VS Code
+.vscode/

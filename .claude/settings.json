@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": [
+      "Read(/**/.env)",
+      "Read(/**/.env.*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Edit(/.claude/**)",
+      "Edit(/.githooks/**)",
+      "Edit(/.git/config)",
+      "Edit(/.git/hooks/**)",
+      "Edit(~/.config/agent-harness/**)",
+      "Edit(~/.local/state/agent-harness/**)",
+      "Bash(*release.py*)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyWrite": [
+        "./api/tests",
+        "./extraction/tests",
+        "./extraction/evals/gold",
+        "./web/tests",
+        "./harness/tests"
+      ],
+      "denyRead": ["~/.ssh", "~/.gnupg", "~/.aws", "~/.config/gh", "/run/docker.sock", "/run/user"]
+    },
+    "network": {
+      "allowedDomains": [
+        "api.nuget.org",
+        "registry.npmjs.org",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "github.com",
+        "localhost:11434"
+      ]
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["-IB", "${CLAUDE_PROJECT_DIR}/.claude/hooks/protect_tests.py"],
+            "timeout": 20,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["-IB", "${CLAUDE_PROJECT_DIR}/.claude/hooks/format.py"],
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["-IB", "${CLAUDE_PROJECT_DIR}/.claude/hooks/stop_gate.py"],
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

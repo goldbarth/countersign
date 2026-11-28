@@ -1,0 +1,7 @@
+# Directories whose committed files the agent must not change, one per line.
+# Keep in sync with sandbox.filesystem.denyWrite in ../settings.json (tested).
+api/tests
+extraction/tests
+extraction/evals/gold
+web/tests
+harness/tests
