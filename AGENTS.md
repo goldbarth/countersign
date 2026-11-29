@@ -2,6 +2,7 @@
 
 Turns German medical dictations into structured suggestions that a human can review quickly and safely.
 The full assignment, including phases and fixed decisions, is in `docs/projektauftrag.md`.
+The model choice for phase 1, with measurements, is in `docs/modellauswahl.md`.
 
 ## Layout
 
