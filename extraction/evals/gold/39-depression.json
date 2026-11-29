@@ -1,0 +1,12 @@
+{
+  "id": "39-depression",
+  "tags": ["dosierung", "verneinung"],
+  "text": "Mittelgradige depressive Episode, unter Sertralin gebessert. Schlafstörungen bestehen noch. Suizidgedanken werden glaubhaft verneint. Sertralin wird von 100 mg auf 50 mg morgens reduziert. Tramadol wurde gestoppt.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Depressive Episode", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Mittelgradige depressive Episode", "Depression", "Mittelgradige Depression"], "evidence": "Mittelgradige depressive Episode"},
+    {"entry": {"resource_type": "Observation", "name": "Schlafstörungen", "presence": "present"}, "aliases": ["Schlafstörung", "Insomnie"], "evidence": "Schlafstörungen bestehen noch"},
+    {"entry": {"resource_type": "Observation", "name": "Suizidgedanken", "presence": "absent"}, "aliases": ["Suizidalität"], "evidence": "Suizidgedanken werden glaubhaft verneint"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Sertralin", "status": "active", "dose": "50", "dose_unit": "mg", "frequency": "morgens"}, "evidence": "Sertralin wird von 100 mg auf 50 mg morgens reduziert"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Tramadol", "status": "stopped"}, "evidence": "Tramadol wurde gestoppt"}
+  ]
+}

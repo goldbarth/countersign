@@ -1,0 +1,13 @@
+{
+  "id": "22-abkuerzungen-lunge",
+  "tags": ["abkuerzung", "verneinung"],
+  "text": "Pat. mit COPD GOLD III, AZ stabil. Keine RG, SpO2 91 %, AF 18/min. Kein Anhalt für LAE.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "COPD", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["COPD GOLD III", "Chronisch obstruktive Lungenerkrankung", "Chronisch obstruktive Lungenerkrankung GOLD III"], "evidence": "COPD GOLD III"},
+    {"entry": {"resource_type": "Observation", "name": "Allgemeinzustand", "presence": "present", "value": "stabil"}, "aliases": ["AZ"], "evidence": "AZ stabil"},
+    {"entry": {"resource_type": "Observation", "name": "Rasselgeräusche", "presence": "absent"}, "aliases": ["RG"], "evidence": "Keine RG"},
+    {"entry": {"resource_type": "Observation", "name": "Sauerstoffsättigung", "presence": "present", "value": "91", "unit": "%"}, "aliases": ["SpO2"], "evidence": "SpO2 91 %"},
+    {"entry": {"resource_type": "Observation", "name": "Atemfrequenz", "presence": "present", "value": "18", "unit": "/min"}, "aliases": ["AF"], "evidence": "AF 18/min"},
+    {"entry": {"resource_type": "Condition", "name": "Lungenembolie", "verification_status": "refuted", "clinical_status": null}, "aliases": ["LAE", "Lungenarterienembolie"], "evidence": "Kein Anhalt für LAE"}
+  ]
+}

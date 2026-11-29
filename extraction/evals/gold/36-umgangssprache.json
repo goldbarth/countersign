@@ -1,0 +1,11 @@
+{
+  "id": "36-umgangssprache",
+  "tags": ["mehrdeutig", "verneinung"],
+  "text": "Der Patient bekommt schlecht Luft, vor allem beim Treppensteigen. Wasser in den Beinen hat er nicht. Eine Lungenentzündung im Frühjahr ist ausgeheilt. Furosemid 40 mg nimmt er morgens.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Atemnot", "presence": "present"}, "aliases": ["Belastungsdyspnoe", "Dyspnoe", "Luftnot", "Schlecht Luft", "Atemnot beim Treppensteigen", "Atemnot bei Belastung"], "evidence": "bekommt schlecht Luft"},
+    {"entry": {"resource_type": "Observation", "name": "Beinödeme", "presence": "absent"}, "aliases": ["Ödeme", "Wasser in den Beinen"], "evidence": "Wasser in den Beinen hat er nicht"},
+    {"entry": {"resource_type": "Condition", "name": "Pneumonie", "verification_status": "confirmed", "clinical_status": "resolved"}, "aliases": ["Lungenentzündung"], "evidence": "Lungenentzündung im Frühjahr ist ausgeheilt"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Furosemid", "status": "active", "dose": "40", "dose_unit": "mg", "frequency": "morgens"}, "evidence": "Furosemid 40 mg nimmt er morgens"}
+  ]
+}

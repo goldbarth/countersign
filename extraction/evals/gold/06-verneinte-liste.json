@@ -1,0 +1,13 @@
+{
+  "id": "06-verneinte-liste",
+  "tags": ["verneinung"],
+  "text": "Seit zwei Tagen Durchfall ohne Erbrechen oder Bauchschmerzen. Appetitlosigkeit besteht weiterhin. Abdomen weich. Verdauung vorher unauffällig.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Durchfall", "presence": "present"}, "aliases": ["Diarrhö", "Diarrhoe"], "evidence": "Durchfall"},
+    {"entry": {"resource_type": "Observation", "name": "Erbrechen", "presence": "absent"}, "evidence": "ohne Erbrechen"},
+    {"entry": {"resource_type": "Observation", "name": "Bauchschmerzen", "presence": "absent"}, "evidence": "ohne Erbrechen oder Bauchschmerzen"},
+    {"entry": {"resource_type": "Observation", "name": "Appetitlosigkeit", "presence": "present"}, "evidence": "Appetitlosigkeit"},
+    {"entry": {"resource_type": "Observation", "name": "Abdomen", "presence": "present", "value": "weich"}, "aliases": ["Palpation Abdomen", "Bauch"], "evidence": "Abdomen weich"},
+    {"entry": {"resource_type": "Observation", "name": "Verdauung", "presence": "present", "value": "unauffällig"}, "evidence": "Verdauung vorher unauffällig"}
+  ]
+}

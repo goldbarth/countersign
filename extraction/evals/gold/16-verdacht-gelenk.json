@@ -1,0 +1,12 @@
+{
+  "id": "16-verdacht-gelenk",
+  "tags": ["verdacht"],
+  "text": "Akute Schmerzen im Großzehengrundgelenk, das Bild passt zu einem Gichtanfall, ist aber nicht gesichert. Harnsäure 8,9 mg/dl. Gesicherte Gonarthrose beidseits. Wir empfehlen Prednisolon 30 mg täglich für 5 Tage.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Schmerzen im Großzehengrundgelenk", "presence": "present"}, "aliases": ["Schmerzen", "Akute Schmerzen im Großzehengrundgelenk", "Gelenkschmerzen", "Schmerzen Großzehengrundgelenk"], "evidence": "Schmerzen im Großzehengrundgelenk"},
+    {"entry": {"resource_type": "Condition", "name": "Gichtanfall", "verification_status": "provisional", "clinical_status": "active"}, "aliases": ["Gicht", "Akuter Gichtanfall"], "evidence": "passt zu einem Gichtanfall, ist aber nicht gesichert"},
+    {"entry": {"resource_type": "Observation", "name": "Harnsäure", "presence": "present", "value": "8,9", "unit": "mg/dl"}, "evidence": "Harnsäure 8,9 mg/dl"},
+    {"entry": {"resource_type": "Condition", "name": "Gonarthrose", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Gonarthrose beidseits", "Beidseitige Gonarthrose", "Kniegelenksarthrose"], "evidence": "Gesicherte Gonarthrose"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Prednisolon", "status": "intended", "dose": "30", "dose_unit": "mg", "frequency": "täglich", "duration": "5 Tage"}, "evidence": "empfehlen Prednisolon 30 mg täglich für 5 Tage"}
+  ]
+}

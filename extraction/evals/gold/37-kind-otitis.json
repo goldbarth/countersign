@@ -1,0 +1,13 @@
+{
+  "id": "37-kind-otitis",
+  "tags": ["dosierung", "verneinung"],
+  "text": "Vierjähriges Mädchen mit Ohrenschmerzen rechts. Trommelfell rechts gerötet, kein Ausfluss. Akute Otitis media. Ibuprofen-Saft 5 ml dreimal täglich für 3 Tage empfohlen. Gewicht 16,5 kg.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Ohrenschmerzen", "presence": "present"}, "aliases": ["Ohrenschmerzen rechts", "Otalgie", "Rechtsseitige Ohrenschmerzen"], "evidence": "Ohrenschmerzen rechts"},
+    {"entry": {"resource_type": "Observation", "name": "Trommelfell", "presence": "present", "value": "gerötet"}, "aliases": ["Trommelfell rechts", "Rechtes Trommelfell"], "evidence": "Trommelfell rechts gerötet"},
+    {"entry": {"resource_type": "Observation", "name": "Ausfluss", "presence": "absent"}, "aliases": ["Ohrausfluss", "Otorrhö"], "evidence": "kein Ausfluss"},
+    {"entry": {"resource_type": "Condition", "name": "Akute Otitis media", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Otitis media", "Mittelohrentzündung", "Akute Mittelohrentzündung"], "evidence": "Akute Otitis media"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Ibuprofen", "status": "intended", "dose": "5", "dose_unit": "ml", "frequency": "dreimal täglich", "duration": "3 Tage"}, "aliases": ["Ibuprofen-Saft"], "evidence": "Ibuprofen-Saft 5 ml dreimal täglich für 3 Tage empfohlen"},
+    {"entry": {"resource_type": "Observation", "name": "Gewicht", "presence": "present", "value": "16,5", "unit": "kg"}, "aliases": ["Körpergewicht"], "evidence": "Gewicht 16,5 kg"}
+  ]
+}

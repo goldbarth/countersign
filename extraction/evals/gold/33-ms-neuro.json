@@ -1,0 +1,11 @@
+{
+  "id": "33-ms-neuro",
+  "tags": ["mehrdeutig", "abkuerzung", "verneinung"],
+  "text": "Schubförmige MS seit 2016, seit der letzten Kontrolle kein neuer Schub. Müdigkeit besteht weiter. Gangstörung nicht mehr nachweisbar.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Multiple Sklerose", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Schubförmige Multiple Sklerose", "Schubförmig remittierende Multiple Sklerose", "Multiple Sklerose schubförmig"], "evidence": "Schubförmige MS"},
+    {"entry": {"resource_type": "Observation", "name": "Schub", "presence": "absent"}, "aliases": ["Neuer Schub", "MS-Schub", "Schub der Multiplen Sklerose"], "evidence": "kein neuer Schub"},
+    {"entry": {"resource_type": "Observation", "name": "Müdigkeit", "presence": "present"}, "aliases": ["Fatigue"], "evidence": "Müdigkeit"},
+    {"entry": {"resource_type": "Observation", "name": "Gangstörung", "presence": "absent"}, "evidence": "Gangstörung nicht mehr nachweisbar"}
+  ]
+}

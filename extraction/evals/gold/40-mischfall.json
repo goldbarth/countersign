@@ -1,0 +1,15 @@
+{
+  "id": "40-mischfall",
+  "tags": ["verdacht", "tippfehler", "abkuerzung", "verneinung", "dosierung"],
+  "text": "Pat. mit bek. KHK, seit heute Palpitatoinen, kein Thoraxschmerz. V. a. paroxysmales VHF, im EKG aktuell Sinusrhythmus. Puls 104/min. Bisoprolol 2,5 mg neu 1-0-0, Ibuprofen bitte absetzen.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Koronare Herzkrankheit", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["KHK", "Koronare Herzerkrankung"], "evidence": "bek. KHK"},
+    {"entry": {"resource_type": "Observation", "name": "Palpitationen", "presence": "present"}, "aliases": ["Herzrasen", "Herzklopfen"], "evidence": "Palpitatoinen"},
+    {"entry": {"resource_type": "Observation", "name": "Thoraxschmerz", "presence": "absent"}, "aliases": ["Thoraxschmerzen", "Brustschmerzen", "Brustschmerz"], "evidence": "kein Thoraxschmerz"},
+    {"entry": {"resource_type": "Condition", "name": "Paroxysmales Vorhofflimmern", "verification_status": "provisional", "clinical_status": "active"}, "aliases": ["Vorhofflimmern", "VHF"], "evidence": "V. a. paroxysmales VHF"},
+    {"entry": {"resource_type": "Observation", "name": "EKG", "presence": "present", "value": "Sinusrhythmus"}, "aliases": ["Elektrokardiogramm"], "evidence": "EKG aktuell Sinusrhythmus"},
+    {"entry": {"resource_type": "Observation", "name": "Puls", "presence": "present", "value": "104", "unit": "/min"}, "aliases": ["Herzfrequenz", "Pulsfrequenz"], "evidence": "Puls 104/min"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Bisoprolol", "status": "intended", "dose": "2,5", "dose_unit": "mg", "frequency": "1-0-0"}, "evidence": "Bisoprolol 2,5 mg neu 1-0-0"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Ibuprofen", "status": "stopped"}, "evidence": "Ibuprofen bitte absetzen"}
+  ]
+}

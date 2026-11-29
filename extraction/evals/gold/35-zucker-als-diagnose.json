@@ -1,0 +1,10 @@
+{
+  "id": "35-zucker-als-diagnose",
+  "tags": ["mehrdeutig"],
+  "text": "Er hat seit zehn Jahren Zucker und hohen Blutdruck. Heute gemessen 136/82. Gegen den Blutdruck nimmt er eine kleine weiße Tablette, der Name ist nicht bekannt. Der Vater hatte einen Schlaganfall.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Diabetes mellitus", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Diabetes", "Zucker", "Zuckerkrankheit"], "evidence": "seit zehn Jahren Zucker"},
+    {"entry": {"resource_type": "Condition", "name": "Arterielle Hypertonie", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Hypertonie", "Bluthochdruck", "Hoher Blutdruck"], "evidence": "hohen Blutdruck"},
+    {"entry": {"resource_type": "Observation", "name": "Blutdruck", "presence": "present", "value": "136/82"}, "aliases": ["RR"], "evidence": "hohen Blutdruck. Heute gemessen 136/82"}
+  ]
+}

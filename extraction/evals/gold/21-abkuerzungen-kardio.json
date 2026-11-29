@@ -1,0 +1,13 @@
+{
+  "id": "21-abkuerzungen-kardio",
+  "tags": ["abkuerzung"],
+  "text": "Bek. KHK und aHT, Z. n. TVT 2015. RR 128/74 mmHg, HF 66/min. EKG unauffällig.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Koronare Herzkrankheit", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["KHK", "Koronare Herzerkrankung"], "evidence": "Bek. KHK"},
+    {"entry": {"resource_type": "Condition", "name": "Arterielle Hypertonie", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Hypertonie", "Bluthochdruck", "aHT"], "evidence": "Bek. KHK und aHT"},
+    {"entry": {"resource_type": "Condition", "name": "Tiefe Venenthrombose", "verification_status": "confirmed", "clinical_status": "resolved"}, "aliases": ["TVT", "Thrombose", "Venenthrombose", "Tiefe Beinvenenthrombose"], "evidence": "Z. n. TVT"},
+    {"entry": {"resource_type": "Observation", "name": "Blutdruck", "presence": "present", "value": "128/74", "unit": "mmHg"}, "aliases": ["RR"], "evidence": "RR 128/74 mmHg"},
+    {"entry": {"resource_type": "Observation", "name": "Herzfrequenz", "presence": "present", "value": "66", "unit": "/min"}, "aliases": ["HF", "Puls"], "evidence": "HF 66/min"},
+    {"entry": {"resource_type": "Observation", "name": "EKG", "presence": "present", "value": "unauffällig"}, "aliases": ["Elektrokardiogramm"], "evidence": "EKG unauffällig"}
+  ]
+}

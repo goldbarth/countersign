@@ -7,7 +7,8 @@ The model choice for phase 1, with measurements, is in `docs/modellauswahl.md`.
 ## Layout
 
 - `api/`: C# / .NET 10, FastEndpoints, xUnit.
-- `extraction/`: Python, FastAPI, Pydantic, pytest. The gold standard is in `extraction/evals/gold/`.
+- `extraction/`: Python, FastAPI, Pydantic, pytest. The gold standard is in `extraction/evals/gold/`,
+  its rules are in `docs/annotationsregeln.md`.
 - `web/`: Nuxt, Vue 3, TypeScript, Vitest.
 - `.claude/hooks/`, `harness/`: the agent harness and its tests. It must stay free of project-specific code:
   project paths belong in `.claude/hooks/protected-paths` and `.claude/settings.json`, project commands in the `Makefile`.
@@ -21,6 +22,11 @@ Always use `make`; it selects the tool versions pinned in `mise.toml`.
 - `make test`: run all tests.
 - `make check-fast`: build, lint, format check and tests, offline.
 - `make check`: `check-fast` plus harness tests, web build and secret scan.
+- `make eval MODELS="model-a model-b"`: compare the rules with Ollama models, report in `extraction/evals/results/`.
+  Without `MODELS`, only the rules run, without network. Every run replaces the saved results.
+- `make eval-rescore`: judge the saved answers again, without running a model.
+- `make review PHASE=phase-1 BASE=commit`: let Codex review everything since that commit, including uncommitted changes.
+  `BASE=root` covers the whole history. Run by Felix, because it sends the code to OpenAI.
 - `make format`: format everything.
 - `make test-harness-live`: check the settings in a real Claude Code session; run by Felix.
 
@@ -31,10 +37,12 @@ Always use `make`; it selects the tool versions pinned in `mise.toml`.
 - New behaviour starts with a failing test. Make sure it fails for the expected reason, not because of a setup error.
 - Use synthetic, self-written dictations only. Never use real patient data.
 - Do not use paid model APIs. Models run locally through Ollama.
+- Never tune the rules, their lexicon or the prompt to single gold cases. Keep prompt and annotation rules in sync.
 
 ## Definition of Done
 
 - `make check` is green.
+- At the end of every phase, `make review` runs. Its findings in `review/reports/` are fixed or rejected with a reason.
 - New behaviour is covered by a test that was red first.
 - The phase summary shows how it was verified (command and output), the decisions made and what is open.
 - The changes are left uncommitted, with a proposed commit message.
@@ -48,7 +56,7 @@ Always use `make`; it selects the tool versions pinned in `mise.toml`.
 
 ## Pitfalls
 
-- Committed files in the directories listed in `.claude/hooks/protected-paths` are read-only.
+- Committed files in the paths listed in `.claude/hooks/protected-paths` are read-only, including `Makefile` and `review/`.
   Tests outside these directories are not protected, so do not put any there.
 - Only Felix can release a protected file, for one hour: `python3 .claude/hooks/release.py <file>`.
 - Nothing generated may be written to a test directory.
@@ -59,4 +67,7 @@ Always use `make`; it selects the tool versions pinned in `mise.toml`.
   PostgreSQL and Docker on the host are not reachable from there.
   Ollama is reachable, but only at `http://localhost:11434` through `HTTP_PROXY`, so the client must ignore `NO_PROXY`.
   The stop gate has no network at all, so `check-fast` must never need Ollama or a database.
+- `strictAllowlist` in Felix's global Claude Code settings overrides the project's `allowedDomains`.
+  New domains must also be added to the global settings, which only Felix can do.
+  Otherwise the proxy answers `403 blocked-by-allowlist`, even if the project settings list the domain.
 - Python warnings fail the tests, and .NET warnings fail the build. Fix the cause instead of suppressing them.

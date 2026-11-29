@@ -1,0 +1,11 @@
+{
+  "id": "14-verdacht-widerlegt",
+  "tags": ["verdacht", "verneinung"],
+  "text": "Der anfängliche Verdacht auf eine Lungenembolie hat sich nicht bestätigt. Die Brustschmerzen bestehen weiter. Möglicherweise liegt eine Interkostalneuralgie vor. Troponin negativ.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Lungenembolie", "verification_status": "refuted", "clinical_status": null}, "aliases": ["Lungenarterienembolie"], "evidence": "Verdacht auf eine Lungenembolie hat sich nicht bestätigt"},
+    {"entry": {"resource_type": "Observation", "name": "Brustschmerzen", "presence": "present"}, "aliases": ["Thoraxschmerzen"], "evidence": "Brustschmerzen"},
+    {"entry": {"resource_type": "Condition", "name": "Interkostalneuralgie", "verification_status": "provisional", "clinical_status": "active"}, "evidence": "Möglicherweise liegt eine Interkostalneuralgie vor"},
+    {"entry": {"resource_type": "Observation", "name": "Troponin", "presence": "present", "value": "negativ"}, "aliases": ["Troponin-Test"], "evidence": "Troponin negativ"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "38-insulin",
+  "tags": ["dosierung", "abkuerzung"],
+  "text": "Diabetes mellitus Typ 1. Insulin glargin 18 IE zur Nacht. Insulin lispro zu den Mahlzeiten nach Plan. HbA1c 6,9 %, vor drei Monaten lag er noch bei 7,8 %. Vit. D 1.000 IE tgl. neu begonnen.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Diabetes mellitus Typ 1", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Typ-1-Diabetes", "Diabetes Typ 1", "Typ-1-Diabetes mellitus"], "evidence": "Diabetes mellitus Typ 1"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Insulin glargin", "status": "active", "dose": "18", "dose_unit": "IE", "frequency": "zur Nacht"}, "evidence": "Insulin glargin 18 IE zur Nacht"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Insulin lispro", "status": "active", "frequency": "zu den Mahlzeiten"}, "evidence": "Insulin lispro zu den Mahlzeiten"},
+    {"entry": {"resource_type": "Observation", "name": "HbA1c", "presence": "present", "value": "6,9", "unit": "%"}, "aliases": ["Hämoglobin A1c"], "evidence": "HbA1c 6,9 %"},
+    {"entry": {"resource_type": "Observation", "name": "HbA1c", "presence": "present", "value": "7,8", "unit": "%"}, "aliases": ["Hämoglobin A1c"], "evidence": "HbA1c 6,9 %, vor drei Monaten lag er noch bei 7,8 %"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Vitamin D", "status": "intended", "dose": "1.000", "dose_unit": "IE", "frequency": "tgl."}, "aliases": ["Vit. D", "Colecalciferol"], "evidence": "Vit. D 1.000 IE tgl. neu begonnen"}
+  ]
+}

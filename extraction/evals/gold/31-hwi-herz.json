@@ -1,0 +1,11 @@
+{
+  "id": "31-hwi-herz",
+  "tags": ["mehrdeutig", "abkuerzung"],
+  "text": "Kardiologische Verlaufskontrolle. Z. n. HWI 2021 mit Stent in der RCA. Keine Brustschmerzen. LVEF 50 %. Metoprolol 47,5 mg 1-0-0.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Hinterwandinfarkt", "verification_status": "confirmed", "clinical_status": "resolved"}, "aliases": ["Myokardinfarkt", "Herzinfarkt", "Hinterwandinfarkt 2021"], "evidence": "Z. n. HWI"},
+    {"entry": {"resource_type": "Observation", "name": "Brustschmerzen", "presence": "absent"}, "aliases": ["Thoraxschmerzen"], "evidence": "Keine Brustschmerzen"},
+    {"entry": {"resource_type": "Observation", "name": "LVEF", "presence": "present", "value": "50", "unit": "%"}, "aliases": ["Linksventrikuläre Ejektionsfraktion", "Ejektionsfraktion"], "evidence": "LVEF 50 %"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Metoprolol", "status": "active", "dose": "47,5", "dose_unit": "mg", "frequency": "1-0-0"}, "evidence": "Metoprolol 47,5 mg 1-0-0"}
+  ]
+}

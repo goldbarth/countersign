@@ -1,0 +1,13 @@
+{
+  "id": "23-abkuerzungen-medikation",
+  "tags": ["abkuerzung", "dosierung"],
+  "text": "VHF, pAVK. Med.: ASS 100 mg 1-0-0, HCT 12,5 mg 1-0-0, Pantoprazol 40 mg b. Bed. Hb 13,2 g/dl.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Vorhofflimmern", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["VHF"], "evidence": "VHF"},
+    {"entry": {"resource_type": "Condition", "name": "Periphere arterielle Verschlusskrankheit", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["pAVK"], "evidence": "pAVK"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "ASS", "status": "active", "dose": "100", "dose_unit": "mg", "frequency": "1-0-0"}, "aliases": ["Acetylsalicylsäure"], "evidence": "ASS 100 mg 1-0-0"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Hydrochlorothiazid", "status": "active", "dose": "12,5", "dose_unit": "mg", "frequency": "1-0-0"}, "aliases": ["HCT"], "evidence": "HCT 12,5 mg 1-0-0"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Pantoprazol", "status": "active", "dose": "40", "dose_unit": "mg", "frequency": "b. Bed."}, "evidence": "Pantoprazol 40 mg b. Bed."},
+    {"entry": {"resource_type": "Observation", "name": "Hämoglobin", "presence": "present", "value": "13,2", "unit": "g/dl"}, "aliases": ["Hb"], "evidence": "Hb 13,2 g/dl"}
+  ]
+}

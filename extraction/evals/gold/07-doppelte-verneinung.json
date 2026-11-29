@@ -1,0 +1,11 @@
+{
+  "id": "07-doppelte-verneinung",
+  "tags": ["verneinung"],
+  "text": "Der Patient ist nicht beschwerdefrei: Der Schwindel ist nicht verschwunden, die Übelkeit dagegen schon. Synkopen sind nie aufgetreten. Puls 72/min.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Schwindel", "presence": "present"}, "evidence": "Schwindel ist nicht verschwunden"},
+    {"entry": {"resource_type": "Observation", "name": "Übelkeit", "presence": "absent"}, "evidence": "Schwindel ist nicht verschwunden, die Übelkeit dagegen schon"},
+    {"entry": {"resource_type": "Observation", "name": "Synkope", "presence": "absent"}, "aliases": ["Synkopen"], "evidence": "Synkopen sind nie aufgetreten"},
+    {"entry": {"resource_type": "Observation", "name": "Puls", "presence": "present", "value": "72", "unit": "/min"}, "aliases": ["Herzfrequenz", "Pulsfrequenz"], "evidence": "Puls 72/min"}
+  ]
+}

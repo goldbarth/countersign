@@ -1,0 +1,13 @@
+{
+  "id": "20-dezimaldosen",
+  "tags": ["dosierung"],
+  "text": "Herzinsuffizienz, Beinödeme rückläufig. Bisoprolol 1,25 mg 1-0-0, Torasemid 10 mg 1-0-0, Spironolacton 12,5 mg 0-1-0. Kalium 4,6 mmol/l.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Herzinsuffizienz", "verification_status": "confirmed", "clinical_status": "active"}, "evidence": "Herzinsuffizienz"},
+    {"entry": {"resource_type": "Observation", "name": "Beinödeme", "presence": "present"}, "aliases": ["Ödeme"], "evidence": "Beinödeme rückläufig"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Bisoprolol", "status": "active", "dose": "1,25", "dose_unit": "mg", "frequency": "1-0-0"}, "evidence": "Bisoprolol 1,25 mg 1-0-0"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Torasemid", "status": "active", "dose": "10", "dose_unit": "mg", "frequency": "1-0-0"}, "evidence": "Torasemid 10 mg 1-0-0"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Spironolacton", "status": "active", "dose": "12,5", "dose_unit": "mg", "frequency": "0-1-0"}, "evidence": "Spironolacton 12,5 mg 0-1-0"},
+    {"entry": {"resource_type": "Observation", "name": "Kalium", "presence": "present", "value": "4,6", "unit": "mmol/l"}, "evidence": "Kalium 4,6 mmol/l"}
+  ]
+}

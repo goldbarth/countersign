@@ -1,0 +1,10 @@
+{
+  "id": "17-dosis-erhoeht",
+  "tags": ["dosierung"],
+  "text": "Blutdruck zu Hause weiter erhöht, heute 158/94 mmHg. Ramipril wird von 5 mg auf 10 mg täglich erhöht. Amlodipin 5 mg 0-0-1 bleibt unverändert.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Blutdruck", "presence": "present", "value": "158/94", "unit": "mmHg"}, "aliases": ["RR"], "evidence": "Blutdruck zu Hause weiter erhöht, heute 158/94 mmHg"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Ramipril", "status": "active", "dose": "10", "dose_unit": "mg", "frequency": "täglich"}, "evidence": "Ramipril wird von 5 mg auf 10 mg täglich erhöht"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Amlodipin", "status": "active", "dose": "5", "dose_unit": "mg", "frequency": "0-0-1"}, "evidence": "Amlodipin 5 mg 0-0-1"}
+  ]
+}

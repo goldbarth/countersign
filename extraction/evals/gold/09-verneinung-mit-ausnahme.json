@@ -1,0 +1,12 @@
+{
+  "id": "09-verneinung-mit-ausnahme",
+  "tags": ["verneinung"],
+  "text": "Außer Müdigkeit keine Beschwerden. Nachtschweiß und Gewichtsverlust nicht vorhanden. TSH 2,1 mU/l. Die bekannte Hypothyreose ist gut eingestellt.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Müdigkeit", "presence": "present"}, "evidence": "Außer Müdigkeit keine Beschwerden"},
+    {"entry": {"resource_type": "Observation", "name": "Nachtschweiß", "presence": "absent"}, "evidence": "Nachtschweiß und Gewichtsverlust nicht vorhanden"},
+    {"entry": {"resource_type": "Observation", "name": "Gewichtsverlust", "presence": "absent"}, "evidence": "Gewichtsverlust nicht vorhanden"},
+    {"entry": {"resource_type": "Observation", "name": "TSH", "presence": "present", "value": "2,1", "unit": "mU/l"}, "aliases": ["Thyreoidea-stimulierendes Hormon"], "evidence": "TSH 2,1 mU/l"},
+    {"entry": {"resource_type": "Condition", "name": "Hypothyreose", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Schilddrüsenunterfunktion"], "evidence": "bekannte Hypothyreose"}
+  ]
+}

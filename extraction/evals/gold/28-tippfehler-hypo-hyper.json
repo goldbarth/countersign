@@ -1,0 +1,11 @@
+{
+  "id": "28-tippfehler-hypo-hyper",
+  "tags": ["tippfehler", "mehrdeutig"],
+  "text": "Arterielle Hypetonie, heute RR 168/98 mmHg, Amlodipn 10 mg 1-0-0. Schwidnel beim Aufstehen.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Arterielle Hypertonie", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Hypertonie", "Bluthochdruck"], "evidence": "Arterielle Hypetonie"},
+    {"entry": {"resource_type": "Observation", "name": "Blutdruck", "presence": "present", "value": "168/98", "unit": "mmHg"}, "aliases": ["RR"], "evidence": "RR 168/98 mmHg"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Amlodipin", "status": "active", "dose": "10", "dose_unit": "mg", "frequency": "1-0-0"}, "evidence": "Amlodipn 10 mg 1-0-0"},
+    {"entry": {"resource_type": "Observation", "name": "Schwindel", "presence": "present"}, "aliases": ["Schwindel beim Aufstehen"], "evidence": "Schwidnel beim Aufstehen"}
+  ]
+}

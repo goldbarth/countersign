@@ -1,0 +1,11 @@
+{
+  "id": "02-diabetes-kontrolle",
+  "tags": ["einfach", "dosierung"],
+  "text": "Kontrolle bei bekanntem Diabetes mellitus Typ 2. Der HbA1c liegt bei 7,4 %. Metformin 1000 mg 1-0-1 wird gut vertragen. Gewicht 92 kg.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Diabetes mellitus Typ 2", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Typ-2-Diabetes", "Diabetes Typ 2", "Typ-2-Diabetes mellitus"], "evidence": "bekanntem Diabetes mellitus Typ 2"},
+    {"entry": {"resource_type": "Observation", "name": "HbA1c", "presence": "present", "value": "7,4", "unit": "%"}, "aliases": ["Hämoglobin A1c"], "evidence": "HbA1c liegt bei 7,4 %"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Metformin", "status": "active", "dose": "1000", "dose_unit": "mg", "frequency": "1-0-1"}, "evidence": "Metformin 1000 mg 1-0-1"},
+    {"entry": {"resource_type": "Observation", "name": "Gewicht", "presence": "present", "value": "92", "unit": "kg"}, "aliases": ["Körpergewicht"], "evidence": "Gewicht 92 kg"}
+  ]
+}

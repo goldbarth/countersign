@@ -1,0 +1,12 @@
+{
+  "id": "01-bronchitis",
+  "tags": ["einfach"],
+  "text": "Akute Bronchitis. Seit drei Tagen Husten mit gelblichem Auswurf. Temperatur 37,4 °C. Lunge auskultatorisch unauffällig.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Akute Bronchitis", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Bronchitis"], "evidence": "Akute Bronchitis"},
+    {"entry": {"resource_type": "Observation", "name": "Husten", "presence": "present"}, "evidence": "Husten"},
+    {"entry": {"resource_type": "Observation", "name": "Auswurf", "presence": "present"}, "aliases": ["Gelblicher Auswurf"], "evidence": "gelblichem Auswurf"},
+    {"entry": {"resource_type": "Observation", "name": "Temperatur", "presence": "present", "value": "37,4", "unit": "°C"}, "aliases": ["Körpertemperatur"], "evidence": "Temperatur 37,4 °C"},
+    {"entry": {"resource_type": "Observation", "name": "Lunge", "presence": "present", "value": "unauffällig"}, "aliases": ["Auskultation Lunge", "Auskultation der Lunge", "Lungenauskultation"], "evidence": "Lunge auskultatorisch unauffällig"}
+  ]
+}

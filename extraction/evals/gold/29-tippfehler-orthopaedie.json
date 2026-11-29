@@ -1,0 +1,12 @@
+{
+  "id": "29-tippfehler-orthopaedie",
+  "tags": ["tippfehler", "verdacht"],
+  "text": "Rückenschmerzn seit zwei Wochen, kein Taubheitsgefühl. V.a. Bandscheibenvorfal. Bekannte Osteoprose. Novaminsulfon 500 mg 1-1-1 für eine Woche verordnet.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Rückenschmerzen", "presence": "present"}, "evidence": "Rückenschmerzn"},
+    {"entry": {"resource_type": "Observation", "name": "Taubheitsgefühl", "presence": "absent"}, "aliases": ["Hypästhesie"], "evidence": "kein Taubheitsgefühl"},
+    {"entry": {"resource_type": "Condition", "name": "Bandscheibenvorfall", "verification_status": "provisional", "clinical_status": "active"}, "aliases": ["Bandscheibenprolaps"], "evidence": "V.a. Bandscheibenvorfal"},
+    {"entry": {"resource_type": "Condition", "name": "Osteoporose", "verification_status": "confirmed", "clinical_status": "active"}, "evidence": "Bekannte Osteoprose"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Novaminsulfon", "status": "intended", "dose": "500", "dose_unit": "mg", "frequency": "1-1-1", "duration": "eine Woche"}, "aliases": ["Metamizol"], "evidence": "Novaminsulfon 500 mg 1-1-1 für eine Woche verordnet"}
+  ]
+}

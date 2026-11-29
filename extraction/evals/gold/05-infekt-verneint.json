@@ -1,0 +1,12 @@
+{
+  "id": "05-infekt-verneint",
+  "tags": ["verneinung"],
+  "text": "Halsschmerzen seit gestern. Kein Fieber, kein Husten. Rachen gerötet, Schluckbeschwerden werden verneint.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Halsschmerzen", "presence": "present"}, "evidence": "Halsschmerzen"},
+    {"entry": {"resource_type": "Observation", "name": "Fieber", "presence": "absent"}, "evidence": "Kein Fieber"},
+    {"entry": {"resource_type": "Observation", "name": "Husten", "presence": "absent"}, "evidence": "kein Husten"},
+    {"entry": {"resource_type": "Observation", "name": "Rachen", "presence": "present", "value": "gerötet"}, "aliases": ["Racheninspektion", "Inspektion Rachen"], "evidence": "Rachen gerötet"},
+    {"entry": {"resource_type": "Observation", "name": "Schluckbeschwerden", "presence": "absent"}, "aliases": ["Dysphagie"], "evidence": "Schluckbeschwerden werden verneint"}
+  ]
+}

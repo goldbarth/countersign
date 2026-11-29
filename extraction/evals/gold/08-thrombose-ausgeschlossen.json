@@ -1,0 +1,11 @@
+{
+  "id": "08-thrombose-ausgeschlossen",
+  "tags": ["verneinung"],
+  "text": "Schwellung des linken Unterschenkels seit einer Woche. Eine tiefe Venenthrombose konnte sonografisch ausgeschlossen werden. Kein Hinweis auf ein Erysipel. Keine Atemnot.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Schwellung des linken Unterschenkels", "presence": "present"}, "aliases": ["Schwellung", "Unterschenkelschwellung", "Schwellung Unterschenkel", "Schwellung linker Unterschenkel", "Unterschenkelschwellung links"], "evidence": "Schwellung des linken Unterschenkels"},
+    {"entry": {"resource_type": "Condition", "name": "Tiefe Venenthrombose", "verification_status": "refuted", "clinical_status": null}, "aliases": ["Thrombose", "Venenthrombose", "TVT"], "evidence": "tiefe Venenthrombose konnte sonografisch ausgeschlossen werden"},
+    {"entry": {"resource_type": "Condition", "name": "Erysipel", "verification_status": "refuted", "clinical_status": null}, "evidence": "Kein Hinweis auf ein Erysipel"},
+    {"entry": {"resource_type": "Observation", "name": "Atemnot", "presence": "absent"}, "aliases": ["Dyspnoe", "Luftnot"], "evidence": "Keine Atemnot"}
+  ]
+}

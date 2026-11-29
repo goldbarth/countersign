@@ -1,0 +1,12 @@
+{
+  "id": "30-hwi-harnwege",
+  "tags": ["mehrdeutig", "abkuerzung", "dosierung"],
+  "text": "Brennen beim Wasserlassen seit gestern, U-Stix positiv. Unkomplizierter HWI. Fosfomycin 3 g einmalig verordnet. Kein Flankenschmerz.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Brennen beim Wasserlassen", "presence": "present"}, "aliases": ["Dysurie", "Algurie"], "evidence": "Brennen beim Wasserlassen"},
+    {"entry": {"resource_type": "Observation", "name": "Urinstix", "presence": "present", "value": "positiv"}, "aliases": ["U-Stix", "Urin-Stix", "Urinteststreifen"], "evidence": "U-Stix positiv"},
+    {"entry": {"resource_type": "Condition", "name": "Harnwegsinfekt", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Harnwegsinfektion", "Unkomplizierter Harnwegsinfekt", "Unkomplizierte Harnwegsinfektion"], "evidence": "Unkomplizierter HWI"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Fosfomycin", "status": "intended", "dose": "3", "dose_unit": "g", "frequency": "einmalig"}, "evidence": "Fosfomycin 3 g einmalig verordnet"},
+    {"entry": {"resource_type": "Observation", "name": "Flankenschmerz", "presence": "absent"}, "aliases": ["Flankenschmerzen"], "evidence": "Kein Flankenschmerz"}
+  ]
+}

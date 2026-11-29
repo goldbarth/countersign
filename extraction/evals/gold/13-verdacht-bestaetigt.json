@@ -1,0 +1,10 @@
+{
+  "id": "13-verdacht-bestaetigt",
+  "tags": ["verdacht"],
+  "text": "Der Verdacht auf Vorhofflimmern hat sich im Langzeit-EKG bestätigt. Eine Hyperthyreose ist dagegen nur möglich. Apixaban 5 mg zweimal täglich wird neu begonnen.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Vorhofflimmern", "verification_status": "confirmed", "clinical_status": "active"}, "evidence": "Verdacht auf Vorhofflimmern hat sich im Langzeit-EKG bestätigt"},
+    {"entry": {"resource_type": "Condition", "name": "Hyperthyreose", "verification_status": "provisional", "clinical_status": "active"}, "aliases": ["Schilddrüsenüberfunktion"], "evidence": "Hyperthyreose ist dagegen nur möglich"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Apixaban", "status": "intended", "dose": "5", "dose_unit": "mg", "frequency": "zweimal täglich"}, "evidence": "Apixaban 5 mg zweimal täglich wird neu begonnen"}
+  ]
+}

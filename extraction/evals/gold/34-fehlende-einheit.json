@@ -1,0 +1,11 @@
+{
+  "id": "34-fehlende-einheit",
+  "tags": ["mehrdeutig", "dosierung"],
+  "text": "Hyperlipidämie. Simvastatin 40 zur Nacht. Ramipril nimmt sie auch, ob 5 oder 10 mg, weiß sie nicht. Zucker heute 143.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Hyperlipidämie", "verification_status": "confirmed", "clinical_status": "active"}, "evidence": "Hyperlipidämie"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Simvastatin", "status": "active", "dose": "40", "frequency": "zur Nacht"}, "evidence": "Simvastatin 40 zur Nacht"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Ramipril", "status": "active"}, "evidence": "Ramipril nimmt sie auch"},
+    {"entry": {"resource_type": "Observation", "name": "Blutzucker", "presence": "present", "value": "143"}, "aliases": ["Zucker", "Glukose", "Blutglukose"], "evidence": "Zucker heute 143"}
+  ]
+}

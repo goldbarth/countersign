@@ -87,6 +87,7 @@ Wartezeit:
 - Prüfmodus mit absichtlich eingestreuten falschen Vorschlägen. Gemessen wird, wie viele davon beim Prüfen gefunden werden.
 - Bericht, der Eval-Ergebnisse und Prüfmessungen zusammenfasst.
 - README: Leitfrage, Architektur, Ergebnisse mit Zahlen, Grenzen, Entstehung mit Agent-Harness.
+  Pflichthinweis mit Link auf [goldstandard-pruefung.md](goldstandard-pruefung.md): „Synthetische Daten, von KI erstellt und von einer zweiten KI gegengeprüft. Keine medizinische Fachprüfung.“
 
 ## Definition of Done (gilt für jede Phase)
 

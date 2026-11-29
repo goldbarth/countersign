@@ -33,7 +33,7 @@ export FILE
 
 .PHONY: help setup dev dev-api dev-extraction dev-web test check check-fast check-api \
 	check-extraction check-web check-harness test-harness test-harness-live build-web secrets \
-	format format-file
+	format format-file eval eval-rescore review
 
 help: ## Show the available commands
 	@grep -hE '^[a-z-]+:.*## ' Makefile | sed -E 's/:.*## /\t/' | expand -t 20
@@ -88,13 +88,27 @@ check-web:
 check-harness:
 	$(RUFF) check --config harness/ruff.toml $(HARNESS_PY)
 	$(RUFF) format --check --config harness/ruff.toml $(HARNESS_PY)
-	shellcheck .githooks/pre-commit harness/*.sh
+	shellcheck .githooks/pre-commit harness/*.sh review/*.sh
 
 test-harness: ## Prove that every hook stops a deliberate violation
 	python -B -m unittest discover -s harness/tests
 
 test-harness-live: ## Prove the settings in a real Claude Code session (uses your account)
 	bash harness/live-check.sh
+
+eval: ## Compare the rules with models: make eval MODELS="model-a model-b"
+	cd extraction && $(UV) python -m countersign_extraction.evaluation $(MODELS)
+
+eval-rescore: ## Judge the saved eval answers again, without running a model
+	cd extraction && $(UV) python -m countersign_extraction.evaluation --rescore
+
+# Never handed to the reviewer.
+review: export REVIEW_PRIVATE := docs/projektleitfaden.md
+# Generated and large: not in the diff, but readable for the reviewer.
+review: export REVIEW_NOT_IN_DIFF := api/locks extraction/uv.lock web/package-lock.json \
+	extraction/evals/results/results.json
+review: ## Let Codex review a phase: make review PHASE=phase-1 BASE=commit (or BASE=root)
+	@bash review/review.sh "$${PHASE:-}" "$${BASE:-}"
 
 build-web:
 	cd web && npm run build

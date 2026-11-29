@@ -1,0 +1,11 @@
+{
+  "id": "03-migraene",
+  "tags": ["einfach", "dosierung"],
+  "text": "Migräne seit der Jugend. Dabei starke Kopfschmerzen und Übelkeit. Sumatriptan 50 mg bei Bedarf hilft zuverlässig.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Migräne", "verification_status": "confirmed", "clinical_status": "active"}, "evidence": "Migräne"},
+    {"entry": {"resource_type": "Observation", "name": "Kopfschmerzen", "presence": "present"}, "aliases": ["Starke Kopfschmerzen"], "evidence": "starke Kopfschmerzen"},
+    {"entry": {"resource_type": "Observation", "name": "Übelkeit", "presence": "present"}, "evidence": "Übelkeit"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Sumatriptan", "status": "active", "dose": "50", "dose_unit": "mg", "frequency": "bei Bedarf"}, "evidence": "Sumatriptan 50 mg bei Bedarf"}
+  ]
+}

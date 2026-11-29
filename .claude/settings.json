@@ -29,7 +29,9 @@
         "./extraction/tests",
         "./extraction/evals/gold",
         "./web/tests",
-        "./harness/tests"
+        "./harness/tests",
+        "./Makefile",
+        "./review"
       ],
       "denyRead": ["~/.ssh", "~/.gnupg", "~/.aws", "~/.config/gh", "/run/docker.sock", "/run/user"]
     },

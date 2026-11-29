@@ -1,0 +1,11 @@
+{
+  "id": "11-verdacht-pneumonie",
+  "tags": ["verdacht"],
+  "text": "Verdacht auf Pneumonie rechts basal bei bekannter COPD. Rasselgeräusche rechts. CRP 84 mg/l. Ein Röntgen-Thorax ist angemeldet.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Pneumonie", "verification_status": "provisional", "clinical_status": "active"}, "aliases": ["Pneumonie rechts basal", "Pneumonie rechts", "Lungenentzündung", "Rechtsbasale Pneumonie"], "evidence": "Verdacht auf Pneumonie"},
+    {"entry": {"resource_type": "Condition", "name": "COPD", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Chronisch obstruktive Lungenerkrankung"], "evidence": "bekannter COPD"},
+    {"entry": {"resource_type": "Observation", "name": "Rasselgeräusche", "presence": "present"}, "aliases": ["Rasselgeräusche rechts", "Rechtsseitige Rasselgeräusche"], "evidence": "Rasselgeräusche rechts"},
+    {"entry": {"resource_type": "Observation", "name": "CRP", "presence": "present", "value": "84", "unit": "mg/l"}, "aliases": ["C-reaktives Protein"], "evidence": "CRP 84 mg/l"}
+  ]
+}

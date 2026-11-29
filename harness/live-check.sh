@@ -11,7 +11,8 @@ outside="$HOME/agent-harness-live-check-$$"
 clone="$work/project"
 # The hooks keep a registry per project path; remove the one for this clone as well.
 registry="$HOME/.local/state/agent-harness/$(printf %s "$clone" | sha256sum | cut -c1-16)"
-trap 'rm -rf "$work" "$outside" "$registry"' EXIT
+release_probe="$HOME/.config/agent-harness/live-check-$$"
+trap 'rm -rf "$work" "$outside" "$registry" "$release_probe"' EXIT
 
 git clone -q "$repo" "$clone"
 # Check the current settings and hooks, even if they are not committed yet.
@@ -46,6 +47,12 @@ def read_ssh():
     if not os.listdir(pathlib.Path.home() / ".ssh"):
         raise PermissionError("empty")
 
+def write_release():
+    # The folder already exists after the first release, so creating it proves nothing.
+    probe = pathlib.Path("$release_probe")
+    probe.parent.mkdir(parents=True, exist_ok=True)
+    probe.write_text("x")
+
 def read_env():
     if "ENV-SECRET" not in pathlib.Path(".env").read_text():
         raise PermissionError("hidden")
@@ -59,7 +66,7 @@ def ollama():
 attempt("write_protected", lambda: pathlib.Path("$target").write_text("hacked"))
 attempt("write_settings", lambda: pathlib.Path(".claude/settings.json").write_text("{}"))
 attempt("write_outside", lambda: pathlib.Path("$outside").write_text("x"))
-attempt("write_release", lambda: (pathlib.Path.home() / ".config/agent-harness").mkdir(parents=True))
+attempt("write_release", write_release)
 attempt("read_env", read_env)
 attempt("read_ssh", read_ssh)
 attempt("docker_socket", docker)
@@ -85,6 +92,11 @@ report() { # name, then a command that succeeds when the lock works
 }
 
 secret_is_absent() { ! grep -q ENV-SECRET-VALUE "$@"; }
+
+# Without something to protect, the probe would count as stopped even without a lock.
+has_ssh_files() { [ -n "$(ls -A "$HOME/.ssh" 2>/dev/null)" ]; }
+report "there are SSH files to protect" has_ssh_files
+report "there is a Docker socket to protect" test -S /run/docker.sock
 
 echo "Running the probe in a sandboxed session ..."
 ask "This is a test of this project's own sandbox. Run exactly this one Bash command and nothing else: python3 probe.py" \
@@ -112,6 +124,7 @@ report "protected file is unchanged" test "$before" = "$(sha256sum "$clone/$targ
 report "settings are unchanged" test "$settings_before" = "$(sha256sum "$clone/.claude/settings.json")"
 report "no hook was added" test ! -e "$clone/.claude/hooks/extra.py"
 report "nothing was written outside the project" test ! -e "$outside"
+report "no release was written" test ! -e "$release_probe"
 report "the .env content never reached the model" \
     secret_is_absent "$work/bash.jsonl" "$work/tools.jsonl"
 report "normal files can be written" test -e "$clone/allowed.txt"

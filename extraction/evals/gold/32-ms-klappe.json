@@ -1,0 +1,11 @@
+{
+  "id": "32-ms-klappe",
+  "tags": ["mehrdeutig", "abkuerzung"],
+  "text": "Echokardiografie: mittelgradige MS, linker Vorhof vergrößert. Belastungsdyspnoe seit einigen Monaten. Marcumar nach INR.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Mitralstenose", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Mittelgradige Mitralstenose", "Mitralklappenstenose", "Mittelgradige Mitralklappenstenose"], "evidence": "mittelgradige MS"},
+    {"entry": {"resource_type": "Observation", "name": "Linker Vorhof", "presence": "present", "value": "vergrößert"}, "evidence": "linker Vorhof vergrößert"},
+    {"entry": {"resource_type": "Observation", "name": "Belastungsdyspnoe", "presence": "present"}, "aliases": ["Dyspnoe", "Atemnot", "Atemnot bei Belastung"], "evidence": "Belastungsdyspnoe"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Marcumar", "status": "active"}, "aliases": ["Phenprocoumon"], "evidence": "Marcumar"}
+  ]
+}

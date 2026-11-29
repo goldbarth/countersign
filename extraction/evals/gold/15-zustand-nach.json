@@ -1,0 +1,12 @@
+{
+  "id": "15-zustand-nach",
+  "tags": ["verdacht", "abkuerzung", "dosierung"],
+  "text": "Z. n. Schlaganfall 2019, V. a. Epilepsie. Arterielle Hypertonie vorbekannt. Clopidogrel 75 mg 1-0-0. RR 142/86 mmHg.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Schlaganfall", "verification_status": "confirmed", "clinical_status": "resolved"}, "aliases": ["Apoplex", "Hirninfarkt", "Schlaganfall 2019"], "evidence": "Z. n. Schlaganfall"},
+    {"entry": {"resource_type": "Condition", "name": "Epilepsie", "verification_status": "provisional", "clinical_status": "active"}, "evidence": "V. a. Epilepsie"},
+    {"entry": {"resource_type": "Condition", "name": "Arterielle Hypertonie", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Hypertonie", "Bluthochdruck"], "evidence": "Arterielle Hypertonie vorbekannt"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Clopidogrel", "status": "active", "dose": "75", "dose_unit": "mg", "frequency": "1-0-0"}, "evidence": "Clopidogrel 75 mg 1-0-0"},
+    {"entry": {"resource_type": "Observation", "name": "Blutdruck", "presence": "present", "value": "142/86", "unit": "mmHg"}, "aliases": ["RR"], "evidence": "RR 142/86 mmHg"}
+  ]
+}

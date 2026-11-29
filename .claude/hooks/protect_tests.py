@@ -26,8 +26,8 @@ GIT_CHANGES = {"checkout", "restore", "rm", "mv", "clean", "apply"}
 
 def explain(target: str) -> str:
     return (
-        f"Blocked: {target} is a committed test or gold file, or contains one.\n"
-        "Fix the production code instead. New test files are allowed (use the Write tool).\n"
+        f"Blocked: {target} is a protected committed file, or contains one.\n"
+        "Fix the production code instead. New files are allowed (use the Write tool).\n"
         "If the file itself is wrong, stop and ask the user, who can release it from their "
         "own terminal:\n"
         "  python3 .claude/hooks/release.py <file>"

@@ -12,6 +12,9 @@
     <!-- The tests directory is read-only for the agent's shell, so nothing generated may live there. -->
     <UseArtifactsOutput>true</UseArtifactsOutput>
     <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
+    <!-- Set here as well as in the Makefile, because IDEs restore without its variables.
+         The stop gate cannot see packages in the home directory. -->
+    <RestorePackagesPath>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '.cache', 'nuget'))</RestorePackagesPath>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <NuGetLockFilePath>$(MSBuildThisFileDirectory)locks/$(MSBuildProjectName).lock.json</NuGetLockFilePath>
   </PropertyGroup>

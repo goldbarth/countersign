@@ -5,6 +5,7 @@ description = "Extracts reviewable suggestions from German medical dictations"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi>=0.165.0",
+    "httpx2>=2.16.2",
     "pydantic>=2.14.4",
     "uvicorn>=0.55.0",
 ]
@@ -37,7 +38,6 @@ files = ["src", "tests"]
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.16.2",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",

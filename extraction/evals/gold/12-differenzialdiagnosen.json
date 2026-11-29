@@ -1,0 +1,12 @@
+{
+  "id": "12-differenzialdiagnosen",
+  "tags": ["verdacht", "abkuerzung"],
+  "text": "Schmerzen im rechten Oberbauch, am ehesten Cholezystitis, DD Pankreatitis. Lipase 48 U/l. Gastritis ist gesichert.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Schmerzen im rechten Oberbauch", "presence": "present"}, "aliases": ["Oberbauchschmerzen", "Oberbauchschmerzen rechts", "Rechtsseitige Oberbauchschmerzen", "Schmerzen rechter Oberbauch", "Schmerzen"], "evidence": "Schmerzen im rechten Oberbauch"},
+    {"entry": {"resource_type": "Condition", "name": "Cholezystitis", "verification_status": "provisional", "clinical_status": "active"}, "evidence": "am ehesten Cholezystitis"},
+    {"entry": {"resource_type": "Condition", "name": "Pankreatitis", "verification_status": "provisional", "clinical_status": "active"}, "evidence": "DD Pankreatitis"},
+    {"entry": {"resource_type": "Observation", "name": "Lipase", "presence": "present", "value": "48", "unit": "U/l"}, "evidence": "Lipase 48 U/l"},
+    {"entry": {"resource_type": "Condition", "name": "Gastritis", "verification_status": "confirmed", "clinical_status": "active"}, "evidence": "Gastritis ist gesichert"}
+  ]
+}

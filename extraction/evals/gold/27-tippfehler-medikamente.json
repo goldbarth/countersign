@@ -1,0 +1,11 @@
+{
+  "id": "27-tippfehler-medikamente",
+  "tags": ["tippfehler", "dosierung"],
+  "text": "Levothyroxn 75 µg morgens bei Hypothyreoes. Pantoprazl 20mg abends abgesetzt. Ibuprofn 600 mg bei Bedarf.",
+  "entries": [
+    {"entry": {"resource_type": "MedicationStatement", "name": "Levothyroxin", "status": "active", "dose": "75", "dose_unit": "µg", "frequency": "morgens"}, "aliases": ["L-Thyroxin"], "evidence": "Levothyroxn 75 µg morgens"},
+    {"entry": {"resource_type": "Condition", "name": "Hypothyreose", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Schilddrüsenunterfunktion"], "evidence": "Hypothyreoes"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Pantoprazol", "status": "stopped", "dose": "20", "dose_unit": "mg", "frequency": "abends"}, "evidence": "Pantoprazl 20mg abends abgesetzt"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Ibuprofen", "status": "active", "dose": "600", "dose_unit": "mg", "frequency": "bei Bedarf"}, "evidence": "Ibuprofn 600 mg bei Bedarf"}
+  ]
+}

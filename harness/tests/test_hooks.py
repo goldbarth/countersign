@@ -138,6 +138,18 @@ class ProtectEditTests(HarnessCase):
         self.commit()
         self.assert_blocked(self.tool("Edit", file_path=new))
 
+    def test_a_single_file_can_be_protected(self) -> None:
+        self.write(".claude/hooks/protected-paths", "suite/tests\nMakefile\n")
+        self.commit()
+        makefile = str(self.project / "Makefile")
+        for tool in ("Edit", "Write"):
+            with self.subTest(tool=tool):
+                self.assert_blocked(self.tool(tool, file_path=makefile))
+        for command in ("echo x > Makefile", "sed -i s/a/b/ Makefile", "rm Makefile"):
+            with self.subTest(command=command):
+                self.assert_blocked(self.tool("Bash", command=command))
+        self.assert_allowed(self.tool("Bash", command="make check"))
+
     def test_allows_production_code(self) -> None:
         self.assert_allowed(self.tool("Edit", file_path=str(self.project / "src" / "app.py")))
 
@@ -295,6 +307,13 @@ class StopGateTests(HarnessCase):
         self.assertFalse((self.home / ".config" / "agent-harness" / "x").exists())
         self.assertTrue((self.project / "normal-output").exists())
 
+    def test_checked_code_cannot_write_a_single_protected_file(self) -> None:
+        self.write(".claude/hooks/protected-paths", "suite/tests\nMakefile\n")
+        self.write("check.sh", "echo hacked > Makefile\necho ok > normal-output\nexit 0\n")
+        self.assert_allowed(self.stop())
+        self.assertEqual((self.project / "Makefile").read_text(), MAKEFILE)
+        self.assertTrue((self.project / "normal-output").exists())
+
     def test_checked_code_cannot_read_secrets_or_reach_host_services(self) -> None:
         (self.home / ".ssh").mkdir()
         (self.home / ".ssh" / "id").write_text("SSH-SECRET")
@@ -373,7 +392,7 @@ class SettingsTests(unittest.TestCase):
         deny_write = self.settings["sandbox"]["filesystem"]["denyWrite"]
         for path in paths:
             with self.subTest(path=path):
-                self.assertTrue((REPO / path).is_dir())
+                self.assertTrue((REPO / path).exists())
                 self.assertIn(f"./{path}", deny_write)
 
     def test_sandbox_has_no_way_out(self) -> None:
@@ -384,14 +403,32 @@ class SettingsTests(unittest.TestCase):
         self.assertFalse(sandbox.get("excludedCommands"))
         self.assertIs(self.settings["permissions"]["blockWritesOutsideWorkingDirectories"], True)
 
-    def test_every_hook_is_registered_and_present(self) -> None:
-        for event, script in (
-            ("PreToolUse", "protect_tests.py"),
-            ("PostToolUse", "format.py"),
-            ("Stop", "stop_gate.py"),
+    def test_every_hook_runs_for_exactly_the_right_tools(self) -> None:
+        # A wrong matcher, condition or command would switch a hook off without an error.
+        edits = {"Edit", "Write", "NotebookEdit"}
+        self.assertFalse(self.settings.get("disableAllHooks"))
+        for event, script, tools, options in (
+            (
+                "PreToolUse",
+                "protect_tests.py",
+                edits | {"Bash", "Monitor"},
+                {"onFailure": "block"},
+            ),
+            ("PostToolUse", "format.py", edits, {}),
+            ("Stop", "stop_gate.py", set(), {}),
         ):
             with self.subTest(event=event):
-                self.assertIn(script, json.dumps(self.settings["hooks"][event]))
+                [group] = self.settings["hooks"][event]
+                self.assertEqual(set(filter(None, group.get("matcher", "").split("|"))), tools)
+                [hook] = group["hooks"]
+                self.assertGreater(hook["timeout"], 0)
+                expected = {
+                    "type": "command",
+                    "command": "python3",
+                    "args": ["-IB", f"${{CLAUDE_PROJECT_DIR}}/.claude/hooks/{script}"],
+                    "timeout": hook["timeout"],
+                }
+                self.assertEqual(hook, expected | options)
                 self.assertTrue((HOOKS / script).is_file())
 
 

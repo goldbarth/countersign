@@ -1,0 +1,12 @@
+{
+  "id": "19-absetzen-und-umstellen",
+  "tags": ["dosierung"],
+  "text": "Wegen Reizhusten wurde Ramipril abgesetzt und stattdessen Candesartan 16 mg 1-0-0 verordnet. Metformin pausiert bis nach der Kontrastmittelgabe. Kreatinin 1,1 mg/dl.",
+  "entries": [
+    {"entry": {"resource_type": "Observation", "name": "Reizhusten", "presence": "present"}, "aliases": ["Husten"], "evidence": "Reizhusten"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Ramipril", "status": "stopped"}, "evidence": "Ramipril abgesetzt"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Candesartan", "status": "intended", "dose": "16", "dose_unit": "mg", "frequency": "1-0-0"}, "evidence": "Candesartan 16 mg 1-0-0 verordnet"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Metformin", "status": "stopped"}, "evidence": "Metformin pausiert"},
+    {"entry": {"resource_type": "Observation", "name": "Kreatinin", "presence": "present", "value": "1,1", "unit": "mg/dl"}, "evidence": "Kreatinin 1,1 mg/dl"}
+  ]
+}

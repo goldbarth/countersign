@@ -1,0 +1,11 @@
+{
+  "id": "25-tippfehler-diabetes",
+  "tags": ["tippfehler", "dosierung"],
+  "text": "Diabtes melitus Typ 2 seit 2011. Metfromin 850 mg 1-0-1. Kein vermehrter Durst. Gewicth 88 kg.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Diabetes mellitus Typ 2", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Typ-2-Diabetes", "Diabetes Typ 2", "Typ-2-Diabetes mellitus"], "evidence": "Diabtes melitus Typ 2"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Metformin", "status": "active", "dose": "850", "dose_unit": "mg", "frequency": "1-0-1"}, "evidence": "Metfromin 850 mg 1-0-1"},
+    {"entry": {"resource_type": "Observation", "name": "Vermehrter Durst", "presence": "absent"}, "aliases": ["Durst", "Polydipsie"], "evidence": "Kein vermehrter Durst"},
+    {"entry": {"resource_type": "Observation", "name": "Gewicht", "presence": "present", "value": "88", "unit": "kg"}, "aliases": ["Körpergewicht"], "evidence": "Gewicth 88 kg"}
+  ]
+}

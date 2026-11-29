@@ -1,0 +1,12 @@
+{
+  "id": "18-asthma-sprays",
+  "tags": ["dosierung"],
+  "text": "Asthma bronchiale, nachts noch Atemnot. Salbutamol zwei Hübe bei Bedarf. Neu verordnet wird Budesonid 200 µg morgens und abends. Sauerstoffsättigung 97 %.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Asthma bronchiale", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["Asthma"], "evidence": "Asthma bronchiale"},
+    {"entry": {"resource_type": "Observation", "name": "Atemnot", "presence": "present"}, "aliases": ["Nächtliche Atemnot", "Dyspnoe", "Luftnot"], "evidence": "nachts noch Atemnot"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Salbutamol", "status": "active", "dose": "zwei", "dose_unit": "Hübe", "frequency": "bei Bedarf"}, "evidence": "Salbutamol zwei Hübe bei Bedarf"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Budesonid", "status": "intended", "dose": "200", "dose_unit": "µg", "frequency": "morgens und abends"}, "evidence": "Neu verordnet wird Budesonid 200 µg morgens und abends"},
+    {"entry": {"resource_type": "Observation", "name": "Sauerstoffsättigung", "presence": "present", "value": "97", "unit": "%"}, "aliases": ["SpO2"], "evidence": "Sauerstoffsättigung 97 %"}
+  ]
+}

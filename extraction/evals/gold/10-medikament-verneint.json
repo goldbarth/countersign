@@ -1,0 +1,11 @@
+{
+  "id": "10-medikament-verneint",
+  "tags": ["verneinung", "dosierung"],
+  "text": "Das verordnete Atorvastatin 20 mg hat der Patient nie eingenommen. Kein ASS. Candesartan 8 mg nimmt er morgens. LDL 161 mg/dl.",
+  "entries": [
+    {"entry": {"resource_type": "MedicationStatement", "name": "Atorvastatin", "status": "not-taken", "dose": "20", "dose_unit": "mg"}, "evidence": "Atorvastatin 20 mg hat der Patient nie eingenommen"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "ASS", "status": "not-taken"}, "aliases": ["Acetylsalicylsäure", "Aspirin"], "evidence": "Kein ASS"},
+    {"entry": {"resource_type": "MedicationStatement", "name": "Candesartan", "status": "active", "dose": "8", "dose_unit": "mg", "frequency": "morgens"}, "evidence": "Candesartan 8 mg nimmt er morgens"},
+    {"entry": {"resource_type": "Observation", "name": "LDL", "presence": "present", "value": "161", "unit": "mg/dl"}, "aliases": ["LDL-Cholesterin", "Low-Density-Lipoprotein-Cholesterin"], "evidence": "LDL 161 mg/dl"}
+  ]
+}

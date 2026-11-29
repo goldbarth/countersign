@@ -1,0 +1,12 @@
+{
+  "id": "24-abkuerzungen-niere",
+  "tags": ["abkuerzung", "verdacht"],
+  "text": "CNI Stadium 3a, DM2. eGFR 52 ml/min. V. a. renale Anämie. BZ nüchtern 118 mg/dl.",
+  "entries": [
+    {"entry": {"resource_type": "Condition", "name": "Chronische Niereninsuffizienz", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["CNI", "CNI Stadium 3a", "Niereninsuffizienz", "Chronische Niereninsuffizienz Stadium 3a"], "evidence": "CNI Stadium 3a"},
+    {"entry": {"resource_type": "Condition", "name": "Diabetes mellitus Typ 2", "verification_status": "confirmed", "clinical_status": "active"}, "aliases": ["DM2", "Typ-2-Diabetes", "Diabetes Typ 2", "Typ-2-Diabetes mellitus"], "evidence": "DM2"},
+    {"entry": {"resource_type": "Observation", "name": "eGFR", "presence": "present", "value": "52", "unit": "ml/min"}, "aliases": ["GFR", "Geschätzte glomeruläre Filtrationsrate"], "evidence": "eGFR 52 ml/min"},
+    {"entry": {"resource_type": "Condition", "name": "Renale Anämie", "verification_status": "provisional", "clinical_status": "active"}, "aliases": ["Anämie"], "evidence": "V. a. renale Anämie"},
+    {"entry": {"resource_type": "Observation", "name": "Blutzucker nüchtern", "presence": "present", "value": "118", "unit": "mg/dl"}, "aliases": ["BZ", "Blutzucker", "Nüchternblutzucker", "Nüchtern-Blutzucker", "BZ nüchtern"], "evidence": "BZ nüchtern 118 mg/dl"}
+  ]
+}
