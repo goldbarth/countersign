@@ -1,0 +1,29 @@
+using Countersign.Api.Reviews;
+using Countersign.Api.Suggestions;
+
+namespace Countersign.Api.Dictations;
+
+public sealed record DictationSummary(
+    Guid Id, DictationStatus Status, DateTimeOffset CreatedAt, DateTimeOffset? ReviewedAt);
+
+/// <param name="Suggestions">Null until the dictation is ready. Empty if nothing was found.</param>
+public sealed record DictationDetails(
+    Guid Id,
+    DictationStatus Status,
+    DateTimeOffset CreatedAt,
+    DateTimeOffset? ReviewedAt,
+    string Text,
+    string? Error,
+    string? Model,
+    IReadOnlyList<SuggestionResponse>? Suggestions);
+
+/// <param name="Entry">As extracted. A correction is in <paramref name="Review"/>.</param>
+public sealed record SuggestionResponse(
+    Guid Id,
+    Entry Entry,
+    string Evidence,
+    double Confidence,
+    FactCheck FactCheck,
+    ReviewResponse? Review);
+
+public sealed record ReviewResponse(ReviewDecision Decision, Entry? Entry);

@@ -69,6 +69,10 @@ class ExtractionError(Exception):
     """The extractor produced no usable result. An empty result is not an error."""
 
 
+class ModelUnavailableError(ExtractionError):
+    """The model could not be asked at all, so trying again later can help."""
+
+
 class Extractor(Protocol):
     @property
     def name(self) -> str: ...

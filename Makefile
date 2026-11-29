@@ -29,9 +29,11 @@ export UseSharedCompilation := false
 UV := uv run --frozen --offline --no-sync
 RUFF := extraction/.venv/bin/ruff
 HARNESS_PY := .claude/hooks harness
+# The server from compose.yaml. Every test creates and deletes its own database there.
+TEST_DB := Host=127.0.0.1;Port=54320;Username=countersign;Password=countersign-local
 export FILE
 
-.PHONY: help setup dev dev-api dev-extraction dev-web test check check-fast check-api \
+.PHONY: help setup dev dev-api dev-extraction dev-web test test-db check check-fast check-api \
 	check-extraction check-web check-harness test-harness test-harness-live build-web secrets \
 	format format-file eval eval-rescore review
 
@@ -57,12 +59,15 @@ dev-extraction:
 dev-web:
 	cd web && npm run dev -- --host 127.0.0.1 --port 3000
 
-test: test-harness ## Run all tests
-	cd api && dotnet test Countersign.slnx --no-restore
+test: test-harness test-db ## Run all tests; needs the database
 	cd extraction && $(UV) pytest
 	cd web && npm test
 
-check: check-fast test-harness build-web secrets ## Run everything; required before a commit
+# Without the variable, the tests that need PostgreSQL are skipped, as in check-fast.
+test-db: ## Run all API tests; needs the database (docker compose up -d --wait)
+	cd api && COUNTERSIGN_TEST_DB="$(TEST_DB)" dotnet test Countersign.slnx --no-restore
+
+check: check-fast test-db test-harness build-web secrets ## Run everything; required before a commit, needs the database
 
 check-fast: ## Build, lint, format check and tests, offline; used by the stop gate
 	@$(MAKE) --no-print-directory -j4 --output-sync=target \

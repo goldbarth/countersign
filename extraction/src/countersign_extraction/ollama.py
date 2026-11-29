@@ -15,12 +15,15 @@ from countersign_extraction.models import (
     ExtractionError,
     MedicationStatement,
     Model,
+    ModelUnavailableError,
     Observation,
 )
 
 URL = "http://localhost:11434"
 # Long enough to load an 18 GB model and answer with the slowest candidate.
 TIMEOUT_SECONDS = 600
+# Short, because other programs need the VRAM too. Loading the model again took 17 seconds.
+KEEP_ALIVE = "5m"
 OPTIONS = {
     "temperature": 0,
     "seed": 1,
@@ -215,8 +218,22 @@ class OllamaExtractor:
         self.name = model
         self._client = client
 
+    def load(self) -> None:
+        """Load the model into memory. Without messages, Ollama generates nothing."""
+        self._chat({"messages": []})
+
     def extract(self, text: str) -> list[Draft]:
-        body = self._chat(text)
+        body = self._chat(
+            {
+                "messages": [
+                    {"role": "system", "content": PROMPT},
+                    {"role": "user", "content": text},
+                ],
+                "format": SCHEMA,
+                "think": False,
+                "logprobs": True,
+            }
+        )
         if body.get("done_reason") != "stop":
             raise ExtractionError(f"the answer is incomplete: {body.get('done_reason')}")
         try:
@@ -241,21 +258,18 @@ class OllamaExtractor:
             for item, values in zip(items, positions, strict=True)
         ]
 
-    def _chat(self, text: str) -> dict[str, Any]:
-        request = {
+    def _chat(self, request: dict[str, Any]) -> dict[str, Any]:
+        # The options are always the same: with another num_ctx, Ollama loads the model again.
+        common = {
             "model": self.name,
-            "messages": [
-                {"role": "system", "content": PROMPT},
-                {"role": "user", "content": text},
-            ],
-            "format": SCHEMA,
             "options": OPTIONS,
+            "keep_alive": KEEP_ALIVE,
             "stream": False,
-            "think": False,
-            "logprobs": True,
         }
         try:
-            response = self._client.post("/api/chat", json=request)
+            response = self._client.post("/api/chat", json=common | request)
+        except httpx2.ConnectError as error:
+            raise ModelUnavailableError(f"Ollama is not reachable: {error}") from error
         except httpx2.HTTPError as error:
             raise ExtractionError(f"Ollama is not reachable: {error}") from error
         if response.status_code != 200:

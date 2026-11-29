@@ -29,4 +29,6 @@ jobs:
           # Ubuntu blocks unprivileged user namespaces, which bubblewrap needs.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: make setup
+      - name: Start the database for the API tests
+        run: docker compose up -d --wait
       - run: make check

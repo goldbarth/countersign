@@ -19,9 +19,13 @@ Always use `make`; it selects the tool versions pinned in `mise.toml`.
 
 - `make setup`: install locked dependencies and enable the git hooks.
 - `make dev`: start PostgreSQL and all services (needs Docker, so it runs outside the sandbox).
-- `make test`: run all tests.
+- `make test`: run all tests. Needs the database, like `make check`.
 - `make check-fast`: build, lint, format check and tests, offline.
-- `make check`: `check-fast` plus harness tests, web build and secret scan.
+- `make check`: `check-fast` plus API tests with PostgreSQL, harness tests, web build and secret scan.
+- `make test-db`: run all API tests, including those with PostgreSQL that `check-fast` skips.
+  Needs `docker compose up -d --wait`, so Felix runs it, and also `make check`.
+- New migration: `dotnet tool restore`, then
+  `dotnet ef migrations add Name --project src/Countersign.Api --output-dir Data/Migrations` in `api/`.
 - `make eval MODELS="model-a model-b"`: compare the rules with Ollama models, report in `extraction/evals/results/`.
   Without `MODELS`, only the rules run, without network. Every run replaces the saved results.
 - `make eval-rescore`: judge the saved answers again, without running a model.
