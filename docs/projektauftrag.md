@@ -61,6 +61,9 @@ Login und Rechte, Kubernetes, Spracherkennung (Eingabe ist Text), echte Patiente
 ### Phase 2: API
 
 - .NET-API, die Diktate annimmt, die Extraktion aufruft und Diktate, Vorschläge und Prüfentscheidungen in PostgreSQL speichert.
+- **Extraktion im Hintergrund:** Die API speichert das Diktat und antwortet sofort. Jedes Diktat hat einen Status: wartend, läuft, bereit oder fehlgeschlagen.
+- **Warteschlange:** Sie liegt in PostgreSQL und wird von einem Hintergrunddienst in der .NET-API abgearbeitet, ohne zusätzliches System. Es läuft immer nur eine Extraktion gleichzeitig, weitere Diktate werden während der Prüfung vorbereitet. Nach einem Neustart werden abgebrochene Extraktionen wieder aufgenommen.
+- **Modell vorladen:** Das Modell wird beim Öffnen der App geladen und bleibt über `keep_alive` im Speicher.
 - Integrationstests für die wichtigsten Endpunkte.
 
 ### Phase 3: Prüfoberfläche
@@ -72,9 +75,15 @@ Ein einziger Bildschirm:
 - Klick auf einen Vorschlag springt zur Textstelle
 - erst nach der Prüfung wird gespeichert
 
+Wartezeit:
+- Der Status der Diktate ist sichtbar. Das Diktat selbst kann schon gelesen werden, während die Extraktion läuft.
+- Vorschläge erscheinen erst, wenn alle fertig sind und der Faktencheck durch ist. Sie werden nicht einzeln eingeblendet, damit die sortierte Liste nicht springt.
+- Die regelbasierten Vorschläge werden nicht vorab als Platzhalter gezeigt, weil sie das Urteil beeinflussen können.
+
 ### Phase 4: Messung und README
 
 - Lokales Ereignisprotokoll der Prüfung: Zeit bis zur Bestätigung, Korrekturen, Verwerfungen.
+- Die Prüfzeit beginnt erst, wenn die Vorschläge sichtbar sind. Die Wartezeit wird getrennt gemessen.
 - Prüfmodus mit absichtlich eingestreuten falschen Vorschlägen. Gemessen wird, wie viele davon beim Prüfen gefunden werden.
 - Bericht, der Eval-Ergebnisse und Prüfmessungen zusammenfasst.
 - README: Leitfrage, Architektur, Ergebnisse mit Zahlen, Grenzen, Entstehung mit Agent-Harness.
