@@ -190,7 +190,7 @@ def separation(judged: list[Judged]) -> float | None:
     return wins / (len(right) * len(wrong))
 
 
-def _score(
+def compute_score(
     cases: list[GoldCase],
     results: list[CaseResult],
     resource_type: str | None = None,
@@ -216,16 +216,16 @@ def _score(
     )
 
 
-def _number(value: float | None) -> str:
+def format_number(value: float | None) -> str:
     return "-" if value is None else f"{value:.2f}".replace(".", ",")
 
 
-def _row(*cells: object) -> str:
+def table_row(*cells: object) -> str:
     return "| " + " | ".join(str(cell) for cell in cells) + " |"
 
 
-def _header(*cells: str) -> list[str]:
-    return [_row(*cells), "|" + "---|" * len(cells)]
+def table_header(*cells: str) -> list[str]:
+    return [table_row(*cells), "|" + "---|" * len(cells)]
 
 
 def _quality(cases: list[GoldCase], results: dict[str, list[CaseResult]]) -> list[str]:
@@ -236,21 +236,21 @@ def _quality(cases: list[GoldCase], results: dict[str, list[CaseResult]]) -> lis
         'Bei "F1 Name" müssen nur Typ und Name stimmen.',
         "Fehlgeschlagene Diktate zählen als komplett übersehen.",
         "",
-        *_header(
+        *table_header(
             "Typ", "Extraktor", "Vorschläge", "Erwartet", "Precision", "Recall", "F1", "F1 Name"
         ),
     ]
     for resource_type, label in [(None, "Gesamt"), *TYPES.items()]:
         for name, items in results.items():
-            score = _score(cases, items, resource_type)
-            by_name = _score(cases, items, resource_type, strict=False)
+            score = compute_score(cases, items, resource_type)
+            by_name = compute_score(cases, items, resource_type, strict=False)
             lines.append(
-                _row(
+                table_row(
                     label,
                     name,
                     score.predicted,
                     score.expected,
-                    *map(_number, (score.precision, score.recall, score.f1, by_name.f1)),
+                    *map(format_number, (score.precision, score.recall, score.f1, by_name.f1)),
                 )
             )
     return lines
@@ -262,12 +262,12 @@ def _difficulty(cases: list[GoldCase], results: dict[str, list[CaseResult]]) -> 
         "",
         "Gezählt werden alle Einträge der Diktate mit diesem Merkmal, nicht nur die schwierigen.",
         "",
-        *_header("Merkmal", "Diktate", *results),
+        *table_header("Merkmal", "Diktate", *results),
     ]
     for tag in sorted({tag for case in cases for tag in case.tags}):
         tagged = [case for case in cases if tag in case.tags]
-        scores = [_number(_score(tagged, items).f1) for items in results.values()]
-        lines.append(_row(tag, len(tagged), *scores))
+        scores = [format_number(compute_score(tagged, items).f1) for items in results.values()]
+        lines.append(table_row(tag, len(tagged), *scores))
     return lines
 
 
@@ -277,7 +277,7 @@ def _fact_check(judged: dict[str, list[Judged]]) -> list[str]:
         "",
         "Die letzten beiden Spalten zeigen, wie viele Vorschläge jeweils falsch sind.",
         "",
-        *_header("Extraktor", "Nicht belegt", "Falsch, nicht belegt", "Falsch, belegt"),
+        *table_header("Extraktor", "Nicht belegt", "Falsch, nicht belegt", "Falsch, belegt"),
     ]
     for name, items in judged.items():
         groups: dict[str, list[Judged]] = {"unsupported": [], "supported": []}
@@ -288,7 +288,7 @@ def _fact_check(judged: dict[str, list[Judged]]) -> list[str]:
         wrong = [
             f"{sum(not j.correct for j in group)} von {len(group)}" for group in groups.values()
         ]
-        lines.append(_row(name, f"{count} von {len(items)}{share}", *wrong))
+        lines.append(table_row(name, f"{count} von {len(items)}{share}", *wrong))
     return lines
 
 
@@ -299,7 +299,9 @@ def _calibration(judged: dict[str, list[Judged]]) -> list[str]:
         "Gut kalibriert heißt: Die mittlere Konfidenz entspricht etwa dem Anteil der richtigen "
         "Vorschläge.",
         "",
-        *_header("Extraktor", "Konfidenz", "Vorschläge", "Mittlere Konfidenz", "Anteil richtig"),
+        *table_header(
+            "Extraktor", "Konfidenz", "Vorschläge", "Mittlere Konfidenz", "Anteil richtig"
+        ),
     ]
     for name, items in judged.items():
         for label, low, high in CONFIDENCE_BINS:
@@ -307,16 +309,16 @@ def _calibration(judged: dict[str, list[Judged]]) -> list[str]:
             size = len(group)
             mean = sum(j.suggestion.confidence for j in group) / size if size else None
             right = sum(j.correct for j in group) / size if size else None
-            lines.append(_row(name, label, size, _number(mean), _number(right)))
+            lines.append(table_row(name, label, size, format_number(mean), format_number(right)))
     lines += [
         "",
         "Die Trennschärfe ist der Anteil der Paare aus einem falschen und einem richtigen "
         "Vorschlag, bei denen der falsche die niedrigere Konfidenz hat.",
         "1,00 ist perfekt, 0,50 ist Zufall.",
         "",
-        *_header("Extraktor", "Trennschärfe"),
+        *table_header("Extraktor", "Trennschärfe"),
     ]
-    lines += [_row(name, _number(separation(items))) for name, items in judged.items()]
+    lines += [table_row(name, format_number(separation(items))) for name, items in judged.items()]
     return lines
 
 
@@ -326,14 +328,14 @@ def _runs(results: dict[str, list[CaseResult]]) -> list[str]:
         "",
         "Das erste Diktat eines Modells kann das Laden des Modells enthalten.",
         "",
-        *_header("Extraktor", "Median (s)", "Maximum (s)", "Fehlgeschlagen"),
+        *table_header("Extraktor", "Median (s)", "Maximum (s)", "Fehlgeschlagen"),
     ]
     errors = []
     for name, items in results.items():
         seconds = [item.seconds for item in items]
         failed = [item for item in items if item.error is not None]
-        median = _number(statistics.median(seconds))
-        lines.append(_row(name, median, _number(max(seconds)), len(failed)))
+        median = format_number(statistics.median(seconds))
+        lines.append(table_row(name, median, format_number(max(seconds)), len(failed)))
         errors += [f"- `{item.case_id}` ({name}): {item.error}" for item in failed]
     return [*lines, "", *errors] if errors else lines
 

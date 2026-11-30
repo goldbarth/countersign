@@ -124,6 +124,7 @@ public sealed partial class ExtractionWorker(
         }
 
         dictation.Status = DictationStatus.Running;
+        dictation.ExtractionStartedAt = DateTimeOffset.UtcNow;
         await database.SaveChangesAsync(ct);
         try
         {
@@ -131,6 +132,7 @@ public sealed partial class ExtractionWorker(
             dictation.Model = result.Model;
             dictation.Suggestions.AddRange(result.Suggestions.Select(ToSuggestion));
             dictation.Status = DictationStatus.Ready;
+            dictation.ExtractionFinishedAt = DateTimeOffset.UtcNow;
             // One transaction: either everything is stored or nothing.
             await database.SaveChangesAsync(ct);
         }
@@ -180,6 +182,7 @@ public sealed partial class ExtractionWorker(
             .ExecuteUpdateAsync(
                 set => set
                     .SetProperty(dictation => dictation.Status, DictationStatus.Failed)
+                    .SetProperty(dictation => dictation.ExtractionFinishedAt, DateTimeOffset.UtcNow)
                     .SetProperty(dictation => dictation.Error, storable),
                 ct);
     }

@@ -76,8 +76,12 @@ async function press(key: string, options: KeyboardEventInit = {}) {
 const jumps = () =>
   (scroll.mock.contexts as Element[]).filter((e) => e.matches('mark')).map((e) => e.textContent)
 
+/** Without the log, which has its own tests (measurement.test.ts). */
 function sentDecisions(api: FakeApi) {
-  return api.sent('/dictations/d/review').map((request) => request.body)
+  return api.sent('/dictations/d/review').map((request) => {
+    const { decisions } = request.body as { decisions: unknown }
+    return { decisions }
+  })
 }
 
 describe('suggestions', () => {

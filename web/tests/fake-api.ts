@@ -72,8 +72,9 @@ export class FakeApi {
   }
 }
 
-function summary({ id, status, created_at, reviewed_at }: DictationDetails): DictationSummary {
-  return { id, status, created_at, reviewed_at }
+function summary(dictation: DictationDetails): DictationSummary {
+  const { id, status, created_at, reviewed_at, is_test } = dictation
+  return { id, status, created_at, reviewed_at, is_test }
 }
 
 /** Finds a visible button by its text. */

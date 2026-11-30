@@ -1,4 +1,5 @@
 using Countersign.Api.Reviews;
+using Countersign.Api.ReviewTests;
 
 namespace Countersign.Api.Suggestions;
 
@@ -31,4 +32,7 @@ public sealed class Suggestion
     public required FactCheck FactCheck { get; init; }
 
     public Review? Review { get; init; }
+
+    /// <summary>Only in review tests. Never part of the answer for a dictation.</summary>
+    public Solution? Solution { get; init; }
 }

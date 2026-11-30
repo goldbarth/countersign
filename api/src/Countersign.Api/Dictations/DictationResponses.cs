@@ -3,15 +3,22 @@ using Countersign.Api.Suggestions;
 
 namespace Countersign.Api.Dictations;
 
+/// <param name="IsTest">Whether it belongs to a review test.</param>
 public sealed record DictationSummary(
-    Guid Id, DictationStatus Status, DateTimeOffset CreatedAt, DateTimeOffset? ReviewedAt);
+    Guid Id,
+    DictationStatus Status,
+    DateTimeOffset CreatedAt,
+    DateTimeOffset? ReviewedAt,
+    bool IsTest);
 
+/// <param name="IsTest">Whether it belongs to a review test.</param>
 /// <param name="Suggestions">Null until the dictation is ready. Empty if nothing was found.</param>
 public sealed record DictationDetails(
     Guid Id,
     DictationStatus Status,
     DateTimeOffset CreatedAt,
     DateTimeOffset? ReviewedAt,
+    bool IsTest,
     string Text,
     string? Error,
     string? Model,

@@ -32,10 +32,11 @@ HARNESS_PY := .claude/hooks harness
 # The server from compose.yaml. Every test creates and deletes its own database there.
 TEST_DB := Host=127.0.0.1;Port=54320;Username=countersign;Password=countersign-local
 export FILE
+export SET
 
 .PHONY: help setup dev dev-api dev-extraction dev-web test test-db check check-fast check-api \
 	check-extraction check-web check-harness test-harness test-harness-live build-web secrets \
-	format format-file eval eval-rescore review
+	format format-file eval eval-rescore review-test report report-rerender review
 
 help: ## Show the available commands
 	@grep -hE '^[a-z-]+:.*## ' Makefile | sed -E 's/:.*## /\t/' | expand -t 20
@@ -107,11 +108,20 @@ eval: ## Compare the rules with models: make eval MODELS="model-a model-b"
 eval-rescore: ## Judge the saved eval answers again, without running a model
 	cd extraction && $(UV) python -m countersign_extraction.evaluation --rescore
 
+review-test: ## Load a test with planted errors: make review-test SET=probe (or 1, 2, 3); needs make dev
+	cd extraction && $(UV) python -m countersign_extraction.review_sets "$${SET:-}"
+
+report: ## Save the measurements and write the report; needs make dev
+	cd extraction && $(UV) python -m countersign_extraction.report
+
+report-rerender: ## Write the report again from the saved measurements, without the API
+	cd extraction && $(UV) python -m countersign_extraction.report --saved
+
 # Never handed to the reviewer.
 review: export REVIEW_PRIVATE := docs/projektleitfaden.md
 # Generated and large: not in the diff, but readable for the reviewer.
 review: export REVIEW_NOT_IN_DIFF := api/locks extraction/uv.lock web/package-lock.json \
-	extraction/evals/results/results.json
+	extraction/evals/results/results.json extraction/evals/measurements/measurements.json
 review: ## Let Codex review a phase: make review PHASE=phase-1 BASE=commit (or BASE=root)
 	@bash review/review.sh "$${PHASE:-}" "$${BASE:-}"
 

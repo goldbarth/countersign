@@ -34,6 +34,18 @@ export interface Review {
   entry: Entry | null
 }
 
+/** How a review went, only for the measurement (docs/messung.md). */
+export interface ReviewLog {
+  /** The state of the web app, so that later measurements can be compared. */
+  interface_version: string
+  /** From the first visible suggestion until the review was sent, without pauses. */
+  active_ms: number
+  /** The suggestions that were shown in the compact part. */
+  compact_suggestion_ids: string[]
+  /** Every decision in order, also those that were changed later. */
+  events: { suggestion_id: string; decision: Review['decision']; active_ms: number }[]
+}
+
 export interface Suggestion {
   id: string
   entry: Entry
@@ -54,6 +66,8 @@ export interface DictationSummary {
   status: 'waiting' | 'running' | 'ready' | 'failed'
   created_at: string
   reviewed_at: string | null
+  /** Whether it belongs to a test with planted errors (docs/messung.md). */
+  is_test: boolean
 }
 
 export interface DictationDetails extends DictationSummary {
@@ -141,11 +155,15 @@ export async function createDictation(text: string): Promise<DictationSummary> {
   return readJson(await request('/dictations', { text }))
 }
 
-/** Stores the decisions on all suggestions together. The keys are the suggestion IDs. */
-export async function saveReview(id: string, reviews: Record<string, Review>): Promise<void> {
+/** Stores all decisions and the log together. The keys are the suggestion IDs. */
+export async function saveReview(
+  id: string,
+  reviews: Record<string, Review>,
+  log?: ReviewLog,
+): Promise<void> {
   const decisions = Object.entries(reviews).map(([suggestion_id, review]) => ({
     suggestion_id,
     ...review,
   }))
-  await request(`/dictations/${id}/review`, { decisions })
+  await request(`/dictations/${id}/review`, { decisions, log })
 }

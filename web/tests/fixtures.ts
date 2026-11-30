@@ -58,6 +58,7 @@ export function dictation(id: string, changes: Partial<DictationDetails> = {}): 
     status: 'ready',
     created_at: '2026-11-30T09:00:00Z',
     reviewed_at: null,
+    is_test: false,
     text: 'Patient hat kein Fieber.',
     error: null,
     model: 'test-model',

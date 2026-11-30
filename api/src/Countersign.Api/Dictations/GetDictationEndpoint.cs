@@ -37,6 +37,7 @@ public sealed class GetDictationEndpoint(AppDbContext database)
         dictation.Status,
         dictation.CreatedAt,
         dictation.ReviewedAt,
+        dictation.ReviewTestId is not null,
         dictation.Text,
         dictation.Error,
         dictation.Model,

@@ -20,7 +20,11 @@ public sealed class ListDictationsEndpoint(AppDbContext database)
             .OrderByDescending(dictation => dictation.CreatedAt)
             .ThenByDescending(dictation => dictation.Id)
             .Select(dictation => new DictationSummary(
-                dictation.Id, dictation.Status, dictation.CreatedAt, dictation.ReviewedAt))
+                dictation.Id,
+                dictation.Status,
+                dictation.CreatedAt,
+                dictation.ReviewedAt,
+                dictation.ReviewTestId != null))
             .ToListAsync(ct);
         await Send.OkAsync(dictations, ct);
     }

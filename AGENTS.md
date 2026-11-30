@@ -29,6 +29,9 @@ Always use `make`; it selects the tool versions pinned in `mise.toml`.
 - `make eval MODELS="model-a model-b"`: compare the rules with Ollama models, report in `extraction/evals/results/`.
   Without `MODELS`, only the rules run, without network. Every run replaces the saved results.
 - `make eval-rescore`: judge the saved answers again, without running a model.
+- `make review-test SET=probe`: load a test with planted errors into the running app, or `SET=1`, `2` or `3`.
+  Felix runs it. Never show Felix the planted errors or their number before the review is finished.
+- `make report`: save the measurements and write the report; run by Felix. `make report-rerender` needs no API.
 - `make review PHASE=phase-1 BASE=commit`: let Codex review everything since that commit, including uncommitted changes.
   `BASE=root` covers the whole history. Run by Felix, because it sends the code to OpenAI.
 - `make format`: format everything.

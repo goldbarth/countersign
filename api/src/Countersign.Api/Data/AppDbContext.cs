@@ -1,8 +1,10 @@
 using System.Text.Json;
 using Countersign.Api.Dictations;
 using Countersign.Api.Reviews;
+using Countersign.Api.ReviewTests;
 using Countersign.Api.Suggestions;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace Countersign.Api.Data;
@@ -10,6 +12,10 @@ namespace Countersign.Api.Data;
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
     public DbSet<Dictation> Dictations => Set<Dictation>();
+
+    public DbSet<ReviewTest> ReviewTests => Set<ReviewTest>();
+
+    public DbSet<ReviewLog> ReviewLogs => Set<ReviewLog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -30,6 +36,9 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             suggestion.Property(s => s.FactCheck)
                 .HasColumnType("jsonb")
                 .HasConversion<JsonConverter<FactCheck>>();
+            suggestion.Property(s => s.Solution)
+                .HasColumnType("jsonb")
+                .HasConversion<JsonConverter<Solution>>();
             suggestion.HasOne(s => s.Review).WithOne().HasForeignKey<Review>(r => r.SuggestionId);
         });
         modelBuilder.Entity<Review>(review =>
@@ -40,9 +49,29 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             review.Property(r => r.Decision).HasConversion<string>();
             review.Property(r => r.Entry).HasColumnType("jsonb").HasConversion<JsonConverter<Entry>>();
         });
+        modelBuilder.Entity<ReviewTest>(test =>
+        {
+            // A set must not be reviewed twice, because its errors would be known. Practice can.
+            test.HasIndex(t => t.Name).IsUnique().HasFilter("NOT \"Practice\"");
+            test.HasMany(t => t.Dictations).WithOne().HasForeignKey(d => d.ReviewTestId);
+        });
+        modelBuilder.Entity<ReviewLog>(log =>
+        {
+            // At most one log for each dictation, because it is reviewed only once.
+            log.HasKey(l => l.DictationId);
+            log.HasOne<Dictation>().WithOne().HasForeignKey<ReviewLog>(l => l.DictationId);
+            log.Property(l => l.Events)
+                .HasColumnType("jsonb")
+                .HasConversion<JsonConverter<IReadOnlyList<ReviewEvent>>, EventsComparer>();
+        });
     }
 
     private sealed class JsonConverter<T>() : ValueConverter<T, string>(
         value => JsonSerializer.Serialize(value, AppJson.Options),
         json => JsonSerializer.Deserialize<T>(json, AppJson.Options)!);
+
+    /// <summary>A stored log never changes, so it is enough to compare the references.</summary>
+    private sealed class EventsComparer() : ValueComparer<IReadOnlyList<ReviewEvent>>(
+        (left, right) => ReferenceEquals(left, right),
+        events => events.Count);
 }

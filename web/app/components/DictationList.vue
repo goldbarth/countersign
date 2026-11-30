@@ -30,6 +30,7 @@ function formatTime(time: string) {
           @click="$emit('select', dictation.id)"
         >
           <span class="time">{{ formatTime(dictation.created_at) }}</span>
+          <span v-if="dictation.is_test">Testdiktat</span>
           <span :class="['status', { open: status(dictation) === 'bereit' }]">
             {{ status(dictation) }}
           </span>

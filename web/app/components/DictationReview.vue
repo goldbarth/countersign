@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useTemplateRef } from 'vue'
+import { useReviewTime } from '../composables/useReviewTime'
 import {
   ApiError,
   errorMessage,
   saveReview,
   type DictationDetails,
   type Review,
+  type ReviewLog,
 } from '../utils/api'
+import { INTERFACE_VERSION } from '../utils/interface-version'
 import { needsAttention, sortByAttention } from '../utils/suggestions'
 import DictationText from './DictationText.vue'
 import SuggestionCard from './SuggestionCard.vue'
@@ -42,6 +45,15 @@ const savedHere = ref(false)
 const saveError = ref('')
 
 const reviewed = computed(() => props.dictation.reviewed_at !== null)
+
+const list = useTemplateRef('list')
+const reviewTime = useReviewTime(
+  () => props.dictation.status === 'ready' && !reviewed.value,
+  () => list.value?.querySelector('.suggestion, .notice') ?? null,
+)
+/** Only for the measurement. Nothing on the screen depends on it. */
+const events: ReviewLog['events'] = []
+
 const locked = computed(() => reviewed.value || saving.value || closed.value)
 const decided = computed(() => Object.keys(decisions.value).length)
 const canSave = computed(
@@ -63,7 +75,6 @@ function reviewOf(id: string): Review | undefined {
 }
 
 const dictationText = useTemplateRef('dictationText')
-const list = useTemplateRef('list')
 
 async function jumpTo(id: string) {
   activeId.value = id
@@ -93,6 +104,7 @@ function move(step: 1 | -1) {
 function decide(id: string, review: Review) {
   if (locked.value) return
   decisions.value[id] = review
+  events.push({ suggestion_id: id, decision: review.decision, active_ms: reviewTime() })
   editing.value.delete(id)
 
   const index = suggestions.value.findIndex((suggestion) => suggestion.id === id)
@@ -118,7 +130,14 @@ async function save() {
   saveError.value = ''
   const id = props.dictation.id
   try {
-    await saveReview(id, decisions.value)
+    await saveReview(id, decisions.value, {
+      interface_version: INTERFACE_VERSION,
+      active_ms: reviewTime(),
+      compact_suggestion_ids: suggestions.value
+        .filter((suggestion) => !needsAttention(suggestion))
+        .map(({ id }) => id),
+      events,
+    })
     savedHere.value = true
     closed.value = true
   } catch (reason) {

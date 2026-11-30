@@ -9,11 +9,21 @@ namespace Countersign.Api.Reviews;
 
 public sealed record ReviewItem(Guid SuggestionId, ReviewDecision Decision, Entry? Entry = null);
 
-public sealed record ReviewDictationRequest(IReadOnlyList<ReviewItem> Decisions);
+/// <inheritdoc cref="ReviewLog"/>
+public sealed record ReviewLogRequest(
+    string InterfaceVersion,
+    long ActiveMs,
+    IReadOnlyList<Guid> CompactSuggestionIds,
+    IReadOnlyList<ReviewEvent> Events);
+
+/// <param name="Log">Only required in review tests. Others are also valid without a measurement.</param>
+public sealed record ReviewDictationRequest(
+    IReadOnlyList<ReviewItem> Decisions, ReviewLogRequest? Log = null);
 
 public sealed class ReviewDictationValidator : Validator<ReviewDictationRequest>
 {
-    public ReviewDictationValidator() =>
+    public ReviewDictationValidator()
+    {
         RuleForEach(request => request.Decisions).NotNull().ChildRules(item =>
         {
             item.RuleFor(i => i.Entry)
@@ -24,6 +34,45 @@ public sealed class ReviewDictationValidator : Validator<ReviewDictationRequest>
                 .When(i => i.Entry is not null)
                 .WithMessage("The entry has no name.");
         });
+        When(request => request.Log is not null, () =>
+        {
+            RuleFor(request => request.Log!.InterfaceVersion)
+                .NotEmpty()
+                .WithMessage("The log has no interface version.");
+            RuleFor(request => request.Log!)
+                .Must(HasValidTimes)
+                .WithMessage("The times in the log are not valid.");
+            RuleFor(request => request.Log!)
+                .Must((request, log) => MatchesDecisions(log, request.Decisions))
+                .WithMessage("The log does not match the decisions.");
+        });
+    }
+
+    /// <summary>From 0 to the end of the review, and never backwards.</summary>
+    private static bool HasValidTimes(ReviewLogRequest log)
+    {
+        // A missing event is reported by MatchesDecisions.
+        long[] times = [0, .. log.Events.Where(e => e is not null).Select(e => e.ActiveMs), log.ActiveMs];
+        return times.Zip(times.Skip(1)).All(pair => pair.First <= pair.Second);
+    }
+
+    /// <summary>
+    /// The last event of every suggestion must be its decision, and the compact suggestions
+    /// must be part of the review.
+    /// </summary>
+    private static bool MatchesDecisions(ReviewLogRequest log, IReadOnlyList<ReviewItem> decisions)
+    {
+        if (log.Events.Contains(null!) || decisions.Contains(null!))
+        {
+            return false;
+        }
+
+        var last = log.Events
+            .GroupBy(e => e.SuggestionId)
+            .Select(events => (events.Key, events.Last().Decision));
+        return last.ToHashSet().SetEquals(decisions.Select(item => (item.SuggestionId, item.Decision)))
+            && !log.CompactSuggestionIds.Except(decisions.Select(item => item.SuggestionId)).Any();
+    }
 }
 
 /// <summary>Stores the decisions on all suggestions of a dictation together, and only once.</summary>
@@ -51,6 +100,13 @@ public sealed class ReviewDictationEndpoint(AppDbContext database) : Endpoint<Re
         if (dictation.Status != DictationStatus.Ready)
         {
             await SendErrorAsync("The dictation is not ready.", StatusCodes.Status409Conflict, ct);
+            return;
+        }
+
+        // It can be reviewed only once, so without a log its measurement would be lost.
+        if (dictation.ReviewTestId is not null && req.Log is null)
+        {
+            await SendErrorAsync("A review test needs a log.", StatusCodes.Status400BadRequest, ct);
             return;
         }
 
@@ -82,6 +138,18 @@ public sealed class ReviewDictationEndpoint(AppDbContext database) : Endpoint<Re
             Decision = item.Decision,
             Entry = item.Entry,
         }));
+        if (req.Log is { } log)
+        {
+            database.Add(new ReviewLog
+            {
+                DictationId = id,
+                InterfaceVersion = log.InterfaceVersion,
+                ActiveMs = log.ActiveMs,
+                CompactSuggestionIds = [.. log.CompactSuggestionIds],
+                Events = log.Events,
+            });
+        }
+
         await database.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
         await Send.NoContentAsync(ct);

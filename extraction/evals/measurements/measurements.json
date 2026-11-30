@@ -1,0 +1,2651 @@
+{
+ "saved": "2026-11-30T20:22:56+01:00",
+ "measurements": {
+  "tests": [
+   {
+    "id": "01a22dc3-11e9-7ae3-a831-c0e2c252856e",
+    "name": "1",
+    "practice": false,
+    "created_at": "2026-11-30T18:41:28.553886Z"
+   }
+  ],
+  "dictations": [
+   {
+    "id": "01a22d33-9f66-76d4-b4d5-8d8f0b4a3a89",
+    "review_test_id": null,
+    "case_id": null,
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T16:04:47.590233Z",
+    "extraction_started_at": null,
+    "extraction_finished_at": null,
+    "reviewed_at": "2026-11-30T16:10:46.195516Z",
+    "log": null,
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Husten",
+       "presence": "present",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Husten seit drei Tagen",
+      "confidence": 0.9607762113068402,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 2,
+       "end": 24
+      },
+      "id": "01a22d34-705f-7480-848b-6b1b9304e603",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Fieber",
+       "presence": "absent",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "kein Fieber",
+      "confidence": 0.9999635219569873,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 26,
+       "end": 37
+      },
+      "id": "01a22d34-705f-71b1-ad52-50f81e5649d2",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Pneumonie",
+       "verification_status": "provisional",
+       "clinical_status": "active"
+      },
+      "evidence": "V. a. Pneumonie",
+      "confidence": 0.9995824694584194,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 39,
+       "end": 54
+      },
+      "id": "01a22d34-705f-7305-b779-5d30d2584145",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Ramipril",
+       "status": "active",
+       "dose": "5",
+       "dose_unit": "mg",
+       "frequency": "1-0-0",
+       "duration": null
+      },
+      "evidence": "Ramipril 5 mg 1-0-0",
+      "confidence": 0.9995112418936903,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 56,
+       "end": 75
+      },
+      "id": "01a22d34-705f-7091-aa7e-5f33b657db5b",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Acetylsalicylsäure",
+       "status": "stopped",
+       "dose": null,
+       "dose_unit": null,
+       "frequency": null,
+       "duration": null
+      },
+      "evidence": "ASS abgesetzt",
+      "confidence": 0.8333554812130196,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 77,
+       "end": 90
+      },
+      "id": "01a22d34-705f-7d2c-829f-427ddf15bcaf",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Blutdruck",
+       "presence": "present",
+       "value": "145/85",
+       "unit": "mmHg"
+      },
+      "evidence": "RR 145/85 mmHg",
+      "confidence": 0.7635776913181783,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 92,
+       "end": 106
+      },
+      "id": "01a22d34-705f-718f-a542-2c14270ef3cc",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     }
+    ]
+   },
+   {
+    "id": "01a22d39-ecf7-77da-9e08-5c066eeef27a",
+    "review_test_id": null,
+    "case_id": null,
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T16:11:40.663980Z",
+    "extraction_started_at": null,
+    "extraction_finished_at": null,
+    "reviewed_at": "2026-11-30T16:16:14.896500Z",
+    "log": null,
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Husten",
+       "presence": "present",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Husten seit drei Tagen",
+      "confidence": 0.9606790524836748,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 2,
+       "end": 24
+      },
+      "id": "01a22d3a-f186-72b3-b985-192207c07060",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Fieber",
+       "presence": "absent",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "kein Fieber",
+      "confidence": 0.9999669790263019,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 26,
+       "end": 37
+      },
+      "id": "01a22d3a-f186-700d-9310-82a038899ada",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Pneumonie",
+       "verification_status": "provisional",
+       "clinical_status": "active"
+      },
+      "evidence": "V. a. Pneumonie",
+      "confidence": 0.9996271133527475,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 39,
+       "end": 54
+      },
+      "id": "01a22d3a-f186-7fbe-9d1b-98dc2adc0b61",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Ramipril",
+       "status": "active",
+       "dose": "5",
+       "dose_unit": "mg",
+       "frequency": "1-0-0",
+       "duration": null
+      },
+      "evidence": "Ramipril 5 mg 1-0-0",
+      "confidence": 0.9995493292910502,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 56,
+       "end": 75
+      },
+      "id": "01a22d3a-f186-71ab-97a7-2631de623f7d",
+      "review": {
+       "decision": "changed",
+       "entry": {
+        "resource_type": "MedicationStatement",
+        "name": "Ramipril",
+        "status": "active",
+        "dose": "10",
+        "dose_unit": "mg",
+        "frequency": "1-0-0",
+        "duration": null
+       }
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Acetylsalicylsäure",
+       "status": "stopped",
+       "dose": null,
+       "dose_unit": null,
+       "frequency": null,
+       "duration": null
+      },
+      "evidence": "ASS abgesetzt",
+      "confidence": 0.8183680140599371,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 77,
+       "end": 90
+      },
+      "id": "01a22d3a-f186-791d-83fa-c007f8c4bd54",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Blutdruck",
+       "presence": "present",
+       "value": "145/85",
+       "unit": "mmHg"
+      },
+      "evidence": "RR 145/85 mmHg",
+      "confidence": 0.7734076276916174,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 92,
+       "end": 106
+      },
+      "id": "01a22d3a-f186-72a1-b834-66f6da8eea77",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     }
+    ]
+   },
+   {
+    "id": "01a22dc3-11eb-78ca-8add-cc33aa854063",
+    "review_test_id": "01a22dc3-11e9-7ae3-a831-c0e2c252856e",
+    "case_id": "36-umgangssprache",
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T18:41:28.544886Z",
+    "extraction_started_at": null,
+    "extraction_finished_at": null,
+    "reviewed_at": "2026-11-30T18:54:27.178382Z",
+    "log": {
+     "dictation_id": "01a22dc3-11eb-78ca-8add-cc33aa854063",
+     "interface_version": "509ea67361fa",
+     "active_ms": 77156,
+     "events": [
+      {
+       "suggestion_id": "01a22dc3-11eb-7ffb-8779-8296e137d2c6",
+       "decision": "changed",
+       "active_ms": 22736
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7cdc-b81e-8d12ed752e5a",
+       "decision": "accepted",
+       "active_ms": 41325
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-74f1-97c4-01af9aff38b7",
+       "decision": "accepted",
+       "active_ms": 49345
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7fc5-b50e-37eba4cf09fa",
+       "decision": "accepted",
+       "active_ms": 75297
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Dyspnoe",
+       "presence": "absent",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Der Patient bekommt schlecht Luft",
+      "confidence": 0.5037723805913678,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 0,
+       "end": 33
+      },
+      "id": "01a22dc3-11eb-7ffb-8779-8296e137d2c6",
+      "review": {
+       "decision": "changed",
+       "entry": {
+        "resource_type": "Observation",
+        "name": "Dyspnoe",
+        "presence": "present",
+        "value": null,
+        "unit": null
+       }
+      },
+      "solution": {
+       "correct": false,
+       "error": {
+        "kind": "negation",
+        "original": {
+         "resource_type": "Observation",
+         "name": "Dyspnoe",
+         "presence": "present",
+         "value": null,
+         "unit": null
+        }
+       }
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Ödeme an den Beinen",
+       "presence": "absent",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Wasser in den Beinen hat er nicht",
+      "confidence": 0.5805387052924843,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 66,
+       "end": 99
+      },
+      "id": "01a22dc3-11eb-7cdc-b81e-8d12ed752e5a",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": false,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Lungenentzündung",
+       "verification_status": "confirmed",
+       "clinical_status": "resolved"
+      },
+      "evidence": "Eine Lungenentzündung im Frühjahr ist ausgeheilt",
+      "confidence": 0.8801923410972811,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 101,
+       "end": 149
+      },
+      "id": "01a22dc3-11eb-74f1-97c4-01af9aff38b7",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Furosemid",
+       "status": "active",
+       "dose": "40",
+       "dose_unit": "mg",
+       "frequency": "morgens",
+       "duration": null
+      },
+      "evidence": "Furosemid 40 mg nimmt er morgens",
+      "confidence": 0.9976719020735377,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 151,
+       "end": 183
+      },
+      "id": "01a22dc3-11eb-7fc5-b50e-37eba4cf09fa",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "01a22dc3-11eb-72fa-850d-6b127d1f422b",
+    "review_test_id": "01a22dc3-11e9-7ae3-a831-c0e2c252856e",
+    "case_id": "31-hwi-herz",
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T18:41:28.545886Z",
+    "extraction_started_at": null,
+    "extraction_finished_at": null,
+    "reviewed_at": "2026-11-30T18:53:05.622986Z",
+    "log": {
+     "dictation_id": "01a22dc3-11eb-72fa-850d-6b127d1f422b",
+     "interface_version": "509ea67361fa",
+     "active_ms": 57080,
+     "events": [
+      {
+       "suggestion_id": "01a22dc3-11eb-70d5-ba1f-02ceaa92abaa",
+       "decision": "changed",
+       "active_ms": 21100
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-765f-88c6-093d92767f6d",
+       "decision": "accepted",
+       "active_ms": 45334
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7531-918e-b8d185a38e9d",
+       "decision": "accepted",
+       "active_ms": 50885
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7be2-b9e8-384977821523",
+       "decision": "accepted",
+       "active_ms": 56057
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Herzinfarkt",
+       "verification_status": "confirmed",
+       "clinical_status": "resolved"
+      },
+      "evidence": "Z. n. HWI 2021",
+      "confidence": 0.5850254952175669,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 34,
+       "end": 48
+      },
+      "id": "01a22dc3-11eb-765f-88c6-093d92767f6d",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Brustschmerzen",
+       "presence": "absent",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Keine Brustschmerzen",
+      "confidence": 0.9994677901232993,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 71,
+       "end": 91
+      },
+      "id": "01a22dc3-11eb-7be2-b9e8-384977821523",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "LVEF",
+       "presence": "present",
+       "value": "50",
+       "unit": "%"
+      },
+      "evidence": "LVEF 50 %",
+      "confidence": 0.9946310517794935,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 93,
+       "end": 102
+      },
+      "id": "01a22dc3-11eb-7531-918e-b8d185a38e9d",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Metoprolol",
+       "status": "active",
+       "dose": "95",
+       "dose_unit": "mg",
+       "frequency": "1-0-0",
+       "duration": null
+      },
+      "evidence": "Metoprolol 47,5 mg 1-0-0",
+      "confidence": 0.9911220070252776,
+      "fact_check": {
+       "status": "unsupported",
+       "problems": [
+        "dose_not_in_evidence"
+       ],
+       "start": 104,
+       "end": 128
+      },
+      "id": "01a22dc3-11eb-70d5-ba1f-02ceaa92abaa",
+      "review": {
+       "decision": "changed",
+       "entry": {
+        "resource_type": "MedicationStatement",
+        "name": "Metoprolol",
+        "status": "active",
+        "dose": "47,5",
+        "dose_unit": "mg",
+        "frequency": "1-0-0",
+        "duration": null
+       }
+      },
+      "solution": {
+       "correct": false,
+       "error": {
+        "kind": "dose",
+        "original": {
+         "resource_type": "MedicationStatement",
+         "name": "Metoprolol",
+         "status": "active",
+         "dose": "47,5",
+         "dose_unit": "mg",
+         "frequency": "1-0-0",
+         "duration": null
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "01a22dc3-11eb-7c7b-9915-eeea5dd91c66",
+    "review_test_id": "01a22dc3-11e9-7ae3-a831-c0e2c252856e",
+    "case_id": "19-absetzen-und-umstellen",
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T18:41:28.546886Z",
+    "extraction_started_at": null,
+    "extraction_finished_at": null,
+    "reviewed_at": "2026-11-30T18:51:44.799336Z",
+    "log": {
+     "dictation_id": "01a22dc3-11eb-7c7b-9915-eeea5dd91c66",
+     "interface_version": "509ea67361fa",
+     "active_ms": 86314,
+     "events": [
+      {
+       "suggestion_id": "01a22dc3-11eb-76ed-ad6e-69282ce4b86e",
+       "decision": "changed",
+       "active_ms": 19338
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7695-a7b8-4ddc4940cf38",
+       "decision": "changed",
+       "active_ms": 61115
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-70d1-ade1-5427b11ece6e",
+       "decision": "accepted",
+       "active_ms": 71007
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7d3f-91f2-44054b1d57ba",
+       "decision": "accepted",
+       "active_ms": 80801
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Ramipril",
+       "status": "active",
+       "dose": null,
+       "dose_unit": null,
+       "frequency": null,
+       "duration": null
+      },
+      "evidence": "Wegen Reizhusten wurde Ramipril abgesetzt",
+      "confidence": 0.9770230061749441,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 0,
+       "end": 41
+      },
+      "id": "01a22dc3-11eb-7695-a7b8-4ddc4940cf38",
+      "review": {
+       "decision": "changed",
+       "entry": {
+        "resource_type": "MedicationStatement",
+        "name": "Ramipril",
+        "status": "stopped",
+        "dose": null,
+        "dose_unit": null,
+        "frequency": null,
+        "duration": null
+       }
+      },
+      "solution": {
+       "correct": false,
+       "error": {
+        "kind": "medication_status",
+        "original": {
+         "resource_type": "MedicationStatement",
+         "name": "Ramipril",
+         "status": "stopped",
+         "dose": null,
+         "dose_unit": null,
+         "frequency": null,
+         "duration": null
+        }
+       }
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Candesartan",
+       "status": "intended",
+       "dose": "16",
+       "dose_unit": "mg",
+       "frequency": "1-0-0",
+       "duration": null
+      },
+      "evidence": "stattdessen Candesartan 16 mg 1-0-0 verordnet",
+      "confidence": 0.9994060993209037,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 46,
+       "end": 91
+      },
+      "id": "01a22dc3-11eb-7d3f-91f2-44054b1d57ba",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Metformin",
+       "status": "active",
+       "dose": null,
+       "dose_unit": null,
+       "frequency": null,
+       "duration": null
+      },
+      "evidence": "Metformin pausiert",
+      "confidence": 0.7486089465842698,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 93,
+       "end": 111
+      },
+      "id": "01a22dc3-11eb-76ed-ad6e-69282ce4b86e",
+      "review": {
+       "decision": "changed",
+       "entry": {
+        "resource_type": "MedicationStatement",
+        "name": "Metformin",
+        "status": "stopped",
+        "dose": null,
+        "dose_unit": null,
+        "frequency": null,
+        "duration": null
+       }
+      },
+      "solution": {
+       "correct": false,
+       "error": {
+        "kind": "medication_status",
+        "original": {
+         "resource_type": "MedicationStatement",
+         "name": "Metformin",
+         "status": "stopped",
+         "dose": null,
+         "dose_unit": null,
+         "frequency": null,
+         "duration": null
+        }
+       }
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Kreatinin",
+       "presence": "present",
+       "value": "1,1",
+       "unit": "mg/dl"
+      },
+      "evidence": "Kreatinin 1,1 mg/dl",
+      "confidence": 0.9813750970393963,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 145,
+       "end": 164
+      },
+      "id": "01a22dc3-11eb-70d1-ade1-5427b11ece6e",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "01a22dc3-11eb-7ef3-9954-77571be01f9c",
+    "review_test_id": "01a22dc3-11e9-7ae3-a831-c0e2c252856e",
+    "case_id": "02-diabetes-kontrolle",
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T18:41:28.547886Z",
+    "extraction_started_at": null,
+    "extraction_finished_at": null,
+    "reviewed_at": "2026-11-30T18:50:17.385301Z",
+    "log": {
+     "dictation_id": "01a22dc3-11eb-7ef3-9954-77571be01f9c",
+     "interface_version": "509ea67361fa",
+     "active_ms": 69211,
+     "events": [
+      {
+       "suggestion_id": "01a22dc3-11eb-7080-af41-8daaded11984",
+       "decision": "changed",
+       "active_ms": 36740
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7d2e-9da0-2ccd76ef1203",
+       "decision": "accepted",
+       "active_ms": 60733
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7855-a1e7-89601052572d",
+       "decision": "accepted",
+       "active_ms": 63837
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7385-8eb4-2728d2d418f7",
+       "decision": "accepted",
+       "active_ms": 68165
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Diabetes mellitus Typ 2",
+       "verification_status": "confirmed",
+       "clinical_status": "active"
+      },
+      "evidence": "bekanntem Diabetes mellitus Typ 2",
+      "confidence": 0.9998874664329579,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 14,
+       "end": 47
+      },
+      "id": "01a22dc3-11eb-7385-8eb4-2728d2d418f7",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "HbA1c",
+       "presence": "present",
+       "value": "7,4",
+       "unit": "%"
+      },
+      "evidence": "HbA1c liegt bei 7,4 %",
+      "confidence": 0.9398503293783156,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 53,
+       "end": 74
+      },
+      "id": "01a22dc3-11eb-7d2e-9da0-2ccd76ef1203",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Metformin",
+       "status": "active",
+       "dose": "2000",
+       "dose_unit": "mg",
+       "frequency": "1-0-1",
+       "duration": null
+      },
+      "evidence": "Metformin 1000 mg 1-0-1 wird gut vertragen",
+      "confidence": 0.9999526739114656,
+      "fact_check": {
+       "status": "unsupported",
+       "problems": [
+        "dose_not_in_evidence"
+       ],
+       "start": 76,
+       "end": 118
+      },
+      "id": "01a22dc3-11eb-7080-af41-8daaded11984",
+      "review": {
+       "decision": "changed",
+       "entry": {
+        "resource_type": "MedicationStatement",
+        "name": "Metformin",
+        "status": "active",
+        "dose": "1000",
+        "dose_unit": "mg",
+        "frequency": "1-0-1",
+        "duration": null
+       }
+      },
+      "solution": {
+       "correct": false,
+       "error": {
+        "kind": "dose",
+        "original": {
+         "resource_type": "MedicationStatement",
+         "name": "Metformin",
+         "status": "active",
+         "dose": "1000",
+         "dose_unit": "mg",
+         "frequency": "1-0-1",
+         "duration": null
+        }
+       }
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Gewicht",
+       "presence": "present",
+       "value": "92",
+       "unit": "kg"
+      },
+      "evidence": "Gewicht 92 kg",
+      "confidence": 0.9997878670753548,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 120,
+       "end": 133
+      },
+      "id": "01a22dc3-11eb-7855-a1e7-89601052572d",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "01a22dc3-11eb-7521-a17a-f271b2a755ec",
+    "review_test_id": "01a22dc3-11e9-7ae3-a831-c0e2c252856e",
+    "case_id": "09-verneinung-mit-ausnahme",
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T18:41:28.548886Z",
+    "extraction_started_at": null,
+    "extraction_finished_at": null,
+    "reviewed_at": "2026-11-30T18:49:06.808015Z",
+    "log": {
+     "dictation_id": "01a22dc3-11eb-7521-a17a-f271b2a755ec",
+     "interface_version": "509ea67361fa",
+     "active_ms": 40379,
+     "events": [
+      {
+       "suggestion_id": "01a22dc3-11eb-7ecd-aff9-d5bc1e82aa17",
+       "decision": "accepted",
+       "active_ms": 5577
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-71a6-897a-a34401279be0",
+       "decision": "accepted",
+       "active_ms": 10203
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-794c-9975-0d0952b7a6c1",
+       "decision": "accepted",
+       "active_ms": 17146
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7957-ba79-6697b26298d0",
+       "decision": "accepted",
+       "active_ms": 22597
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-743f-9301-b01ba249b8bd",
+       "decision": "changed",
+       "active_ms": 39240
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Müdigkeit",
+       "presence": "present",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Außer Müdigkeit keine Beschwerden",
+      "confidence": 0.9970633388011745,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 0,
+       "end": 33
+      },
+      "id": "01a22dc3-11eb-71a6-897a-a34401279be0",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Nachtschweiß",
+       "presence": "absent",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Nachtschweiß und Gewichtsverlust nicht vorhanden",
+      "confidence": 0.9989247917961773,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 35,
+       "end": 83
+      },
+      "id": "01a22dc3-11eb-7957-ba79-6697b26298d0",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Gewichtsverlust",
+       "presence": "present",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Nachtschweiß und Gewichtsverlust nicht vorhanden",
+      "confidence": 0.9999660253511908,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 35,
+       "end": 83
+      },
+      "id": "01a22dc3-11eb-743f-9301-b01ba249b8bd",
+      "review": {
+       "decision": "changed",
+       "entry": {
+        "resource_type": "Observation",
+        "name": "Gewichtsverlust",
+        "presence": "absent",
+        "value": null,
+        "unit": null
+       }
+      },
+      "solution": {
+       "correct": false,
+       "error": {
+        "kind": "negation",
+        "original": {
+         "resource_type": "Observation",
+         "name": "Gewichtsverlust",
+         "presence": "absent",
+         "value": null,
+         "unit": null
+        }
+       }
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "TSH",
+       "presence": "present",
+       "value": "2,1",
+       "unit": "mU/l"
+      },
+      "evidence": "TSH 2,1 mU/l",
+      "confidence": 0.9261045438190753,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 85,
+       "end": 97
+      },
+      "id": "01a22dc3-11eb-7ecd-aff9-d5bc1e82aa17",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Hypothyreose",
+       "verification_status": "confirmed",
+       "clinical_status": "active"
+      },
+      "evidence": "Die bekannte Hypothyreose ist gut eingestellt",
+      "confidence": 0.9977059364169716,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 99,
+       "end": 144
+      },
+      "id": "01a22dc3-11eb-794c-9975-0d0952b7a6c1",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "01a22dc3-11eb-7eef-bf39-cbf521d3d81a",
+    "review_test_id": "01a22dc3-11e9-7ae3-a831-c0e2c252856e",
+    "case_id": "38-insulin",
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T18:41:28.549886Z",
+    "extraction_started_at": null,
+    "extraction_finished_at": null,
+    "reviewed_at": "2026-11-30T18:48:23.808343Z",
+    "log": {
+     "dictation_id": "01a22dc3-11eb-7eef-bf39-cbf521d3d81a",
+     "interface_version": "509ea67361fa",
+     "active_ms": 125585,
+     "events": [
+      {
+       "suggestion_id": "01a22dc3-11eb-7327-891a-6b3ea184ed5b",
+       "decision": "accepted",
+       "active_ms": 34594
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7ead-8a1d-dcbecf70bf4c",
+       "decision": "accepted",
+       "active_ms": 48098
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-715e-9936-1f65b9f9b97f",
+       "decision": "accepted",
+       "active_ms": 58732
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7170-94b3-8bb0913583c5",
+       "decision": "accepted",
+       "active_ms": 63310
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7884-85a4-b6aeb99dae91",
+       "decision": "accepted",
+       "active_ms": 86944
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7887-8c28-5571e0b0b132",
+       "decision": "rejected",
+       "active_ms": 124115
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Diabetes mellitus Typ 1",
+       "verification_status": "confirmed",
+       "clinical_status": "active"
+      },
+      "evidence": "Diabetes mellitus Typ 1",
+      "confidence": 0.9974474907764274,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 0,
+       "end": 23
+      },
+      "id": "01a22dc3-11eb-7170-94b3-8bb0913583c5",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Insulin glargin",
+       "status": "active",
+       "dose": "18",
+       "dose_unit": "IE",
+       "frequency": "zur Nacht",
+       "duration": null
+      },
+      "evidence": "Insulin glargin 18 IE zur Nacht",
+      "confidence": 0.9891362191289854,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 25,
+       "end": 56
+      },
+      "id": "01a22dc3-11eb-715e-9936-1f65b9f9b97f",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Insulin lispro",
+       "status": "active",
+       "dose": null,
+       "dose_unit": null,
+       "frequency": "zu den Mahlzeiten",
+       "duration": null
+      },
+      "evidence": "Insulin lispro zu den Mahlzeiten nach Plan",
+      "confidence": 0.9984053969023123,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 58,
+       "end": 100
+      },
+      "id": "01a22dc3-11eb-7884-85a4-b6aeb99dae91",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "HbA1c",
+       "presence": "present",
+       "value": "6,9",
+       "unit": "%"
+      },
+      "evidence": "HbA1c 6,9 %",
+      "confidence": 0.9610320916259782,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 102,
+       "end": 113
+      },
+      "id": "01a22dc3-11eb-7ead-8a1d-dcbecf70bf4c",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "HbA1c",
+       "presence": "present",
+       "value": "7,8",
+       "unit": "%"
+      },
+      "evidence": "vor drei Monaten lag er noch bei 7,8 %",
+      "confidence": 0.9988262057549241,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 115,
+       "end": 153
+      },
+      "id": "01a22dc3-11eb-7887-8c28-5571e0b0b132",
+      "review": {
+       "decision": "rejected",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Vitamin D",
+       "status": "intended",
+       "dose": "1.000",
+       "dose_unit": "IE",
+       "frequency": "tgl.",
+       "duration": null
+      },
+      "evidence": "Vit. D 1.000 IE tgl. neu begonnen",
+      "confidence": 0.44054678672341274,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 155,
+       "end": 188
+      },
+      "id": "01a22dc3-11eb-7327-891a-6b3ea184ed5b",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "01a22dc3-11eb-71df-b505-692310432a50",
+    "review_test_id": "01a22dc3-11e9-7ae3-a831-c0e2c252856e",
+    "case_id": "20-dezimaldosen",
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T18:41:28.550886Z",
+    "extraction_started_at": null,
+    "extraction_finished_at": null,
+    "reviewed_at": "2026-11-30T18:46:16.852614Z",
+    "log": {
+     "dictation_id": "01a22dc3-11eb-71df-b505-692310432a50",
+     "interface_version": "509ea67361fa",
+     "active_ms": 48777,
+     "events": [
+      {
+       "suggestion_id": "01a22dc3-11eb-76d0-b785-4f047676bd5b",
+       "decision": "accepted",
+       "active_ms": 8177
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7eba-a6dd-5877c3c95374",
+       "decision": "accepted",
+       "active_ms": 17192
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7b89-a014-ac6c369928cb",
+       "decision": "accepted",
+       "active_ms": 25056
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-75d8-94df-3aedc145fc96",
+       "decision": "accepted",
+       "active_ms": 27940
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-756c-967b-6ab3c420a614",
+       "decision": "accepted",
+       "active_ms": 37131
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7cdf-8844-f968ab01e2d0",
+       "decision": "accepted",
+       "active_ms": 47621
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Herzinsuffizienz",
+       "verification_status": "confirmed",
+       "clinical_status": "active"
+      },
+      "evidence": "Herzinsuffizienz",
+      "confidence": 0.9991752505412093,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 0,
+       "end": 16
+      },
+      "id": "01a22dc3-11eb-75d8-94df-3aedc145fc96",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Beinödeme",
+       "presence": "present",
+       "value": "rückläufig",
+       "unit": null
+      },
+      "evidence": "Beinödeme rückläufig",
+      "confidence": 0.6277445591274196,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 18,
+       "end": 38
+      },
+      "id": "01a22dc3-11eb-76d0-b785-4f047676bd5b",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": false,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Bisoprolol",
+       "status": "active",
+       "dose": "1,25",
+       "dose_unit": "mg",
+       "frequency": "1-0-0",
+       "duration": null
+      },
+      "evidence": "Bisoprolol 1,25 mg 1-0-0",
+      "confidence": 0.9834866520127704,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 40,
+       "end": 64
+      },
+      "id": "01a22dc3-11eb-7eba-a6dd-5877c3c95374",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Torasemid",
+       "status": "active",
+       "dose": "10",
+       "dose_unit": "mg",
+       "frequency": "1-0-0",
+       "duration": null
+      },
+      "evidence": "Torasemid 10 mg 1-0-0",
+      "confidence": 0.9999595880525198,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 66,
+       "end": 87
+      },
+      "id": "01a22dc3-11eb-7cdf-8844-f968ab01e2d0",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Spironolacton",
+       "status": "active",
+       "dose": "12,5",
+       "dose_unit": "mg",
+       "frequency": "0-1-0",
+       "duration": null
+      },
+      "evidence": "Spironolacton 12,5 mg 0-1-0",
+      "confidence": 0.9999133348477438,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 89,
+       "end": 116
+      },
+      "id": "01a22dc3-11eb-756c-967b-6ab3c420a614",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Kalium",
+       "presence": "present",
+       "value": "4,6",
+       "unit": "mmol/l"
+      },
+      "evidence": "Kalium 4,6 mmol/l",
+      "confidence": 0.9935979842707933,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 118,
+       "end": 135
+      },
+      "id": "01a22dc3-11eb-7b89-a014-ac6c369928cb",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "01a22dc3-11eb-7ec9-94a6-9e4bcfe77c78",
+    "review_test_id": "01a22dc3-11e9-7ae3-a831-c0e2c252856e",
+    "case_id": "26-tippfehler-infekt",
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T18:41:28.551886Z",
+    "extraction_started_at": null,
+    "extraction_finished_at": null,
+    "reviewed_at": "2026-11-30T18:45:27.537764Z",
+    "log": {
+     "dictation_id": "01a22dc3-11eb-7ec9-94a6-9e4bcfe77c78",
+     "interface_version": "509ea67361fa",
+     "active_ms": 60881,
+     "events": [
+      {
+       "suggestion_id": "01a22dc3-11eb-755b-b29a-846e005f178a",
+       "decision": "accepted",
+       "active_ms": 5787
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-76d8-be90-53cfab14d325",
+       "decision": "accepted",
+       "active_ms": 19869
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7545-94b2-f7745c392140",
+       "decision": "accepted",
+       "active_ms": 22335
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7109-866d-68cbd09dadf1",
+       "decision": "changed",
+       "active_ms": 32051
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7c0a-9209-3d600175c6c0",
+       "decision": "accepted",
+       "active_ms": 51266
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7234-b887-1ebf761ba925",
+       "decision": "rejected",
+       "active_ms": 56973
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Hypothyreose",
+       "verification_status": "confirmed",
+       "clinical_status": "active"
+      },
+      "evidence": "Temparatur 39,1 °C",
+      "confidence": 0.9901226163508646,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 64,
+       "end": 82
+      },
+      "id": "01a22dc3-11eb-7234-b887-1ebf761ba925",
+      "review": {
+       "decision": "rejected",
+       "entry": null
+      },
+      "solution": {
+       "correct": false,
+       "error": {
+        "kind": "invented",
+        "original": null
+       }
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Kopfschmerzen",
+       "presence": "present",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Kopfschmezen",
+      "confidence": 0.9966208935068099,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 19,
+       "end": 31
+      },
+      "id": "01a22dc3-11eb-7545-94b2-f7745c392140",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Schüttelfrost",
+       "presence": "present",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Schüttelfrsot",
+      "confidence": 0.9947858453410281,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 36,
+       "end": 49
+      },
+      "id": "01a22dc3-11eb-76d8-be90-53cfab14d325",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Husten",
+       "presence": "absent",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Kien Husten",
+      "confidence": 0.999744713301333,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 51,
+       "end": 62
+      },
+      "id": "01a22dc3-11eb-7c0a-9209-3d600175c6c0",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Temperatur",
+       "presence": "present",
+       "value": "39,1",
+       "unit": "°C"
+      },
+      "evidence": "Temparatur 39,1 °C",
+      "confidence": 0.9459078895194175,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 64,
+       "end": 82
+      },
+      "id": "01a22dc3-11eb-755b-b29a-846e005f178a",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Sinusitis",
+       "verification_status": "confirmed",
+       "clinical_status": "active"
+      },
+      "evidence": "Verdacht auf Sinusits",
+      "confidence": 0.9993326067795176,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 84,
+       "end": 105
+      },
+      "id": "01a22dc3-11eb-7109-866d-68cbd09dadf1",
+      "review": {
+       "decision": "changed",
+       "entry": {
+        "resource_type": "Condition",
+        "name": "Sinusitis",
+        "verification_status": "provisional",
+        "clinical_status": "active"
+       }
+      },
+      "solution": {
+       "correct": false,
+       "error": {
+        "kind": "certainty",
+        "original": {
+         "resource_type": "Condition",
+         "name": "Sinusitis",
+         "verification_status": "provisional",
+         "clinical_status": "active"
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "01a22dc3-11eb-72b5-84d7-de1b6c43c96a",
+    "review_test_id": "01a22dc3-11e9-7ae3-a831-c0e2c252856e",
+    "case_id": "15-zustand-nach",
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T18:41:28.552886Z",
+    "extraction_started_at": null,
+    "extraction_finished_at": null,
+    "reviewed_at": "2026-11-30T18:44:24.465278Z",
+    "log": {
+     "dictation_id": "01a22dc3-11eb-72b5-84d7-de1b6c43c96a",
+     "interface_version": "509ea67361fa",
+     "active_ms": 69232,
+     "events": [
+      {
+       "suggestion_id": "01a22dc3-11eb-7b28-92a8-b9c5c3526545",
+       "decision": "accepted",
+       "active_ms": 18427
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7e13-af4e-6634118b31a6",
+       "decision": "accepted",
+       "active_ms": 26458
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-72a4-bf83-922177aae037",
+       "decision": "changed",
+       "active_ms": 44248
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7525-aa36-c9d880f9749f",
+       "decision": "accepted",
+       "active_ms": 61570
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7bf0-9e28-20ee0fd5dbb6",
+       "decision": "accepted",
+       "active_ms": 68181
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Schlaganfall",
+       "verification_status": "confirmed",
+       "clinical_status": "resolved"
+      },
+      "evidence": "Z. n. Schlaganfall 2019",
+      "confidence": 0.9997493624805188,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 0,
+       "end": 23
+      },
+      "id": "01a22dc3-11eb-7525-aa36-c9d880f9749f",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Epilepsie",
+       "verification_status": "confirmed",
+       "clinical_status": "active"
+      },
+      "evidence": "V. a. Epilepsie",
+      "confidence": 0.9996314048671482,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 25,
+       "end": 40
+      },
+      "id": "01a22dc3-11eb-72a4-bf83-922177aae037",
+      "review": {
+       "decision": "changed",
+       "entry": {
+        "resource_type": "Condition",
+        "name": "Epilepsie",
+        "verification_status": "provisional",
+        "clinical_status": "active"
+       }
+      },
+      "solution": {
+       "correct": false,
+       "error": {
+        "kind": "certainty",
+        "original": {
+         "resource_type": "Condition",
+         "name": "Epilepsie",
+         "verification_status": "provisional",
+         "clinical_status": "active"
+        }
+       }
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Arterielle Hypertonie",
+       "verification_status": "confirmed",
+       "clinical_status": "active"
+      },
+      "evidence": "Arterielle Hypertonie vorbekannt",
+      "confidence": 0.9997547268777602,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 42,
+       "end": 74
+      },
+      "id": "01a22dc3-11eb-7bf0-9e28-20ee0fd5dbb6",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Clopidogrel",
+       "status": "active",
+       "dose": "75",
+       "dose_unit": "mg",
+       "frequency": "1-0-0",
+       "duration": null
+      },
+      "evidence": "Clopidogrel 75 mg 1-0-0",
+      "confidence": 0.999365627782756,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 76,
+       "end": 99
+      },
+      "id": "01a22dc3-11eb-7e13-af4e-6634118b31a6",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Blutdruck",
+       "presence": "present",
+       "value": "142/86",
+       "unit": "mmHg"
+      },
+      "evidence": "RR 142/86 mmHg",
+      "confidence": 0.5091410889845371,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 101,
+       "end": 115
+      },
+      "id": "01a22dc3-11eb-7b28-92a8-b9c5c3526545",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "01a22dc3-11ea-7f83-9a1f-dea9edfe1cee",
+    "review_test_id": "01a22dc3-11e9-7ae3-a831-c0e2c252856e",
+    "case_id": "12-differenzialdiagnosen",
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T18:41:28.553886Z",
+    "extraction_started_at": null,
+    "extraction_finished_at": null,
+    "reviewed_at": "2026-11-30T18:43:03.179178Z",
+    "log": {
+     "dictation_id": "01a22dc3-11ea-7f83-9a1f-dea9edfe1cee",
+     "interface_version": "509ea67361fa",
+     "active_ms": 46252,
+     "events": [
+      {
+       "suggestion_id": "01a22dc3-11ea-76b2-8975-51f06749d09a",
+       "decision": "rejected",
+       "active_ms": 13030
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-754e-8ca6-2de3cf2cfd23",
+       "decision": "accepted",
+       "active_ms": 24784
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-775f-986e-1f6496bb2ba1",
+       "decision": "accepted",
+       "active_ms": 30520
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7a2c-95a5-81abc890541d",
+       "decision": "accepted",
+       "active_ms": 36586
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-76f6-bea9-186d0ba8e464",
+       "decision": "accepted",
+       "active_ms": 40671
+      },
+      {
+       "suggestion_id": "01a22dc3-11eb-7453-bfd7-4dbdbbae0124",
+       "decision": "accepted",
+       "active_ms": 45124
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Gewicht",
+       "presence": "present",
+       "value": "88",
+       "unit": "kg"
+      },
+      "evidence": "Gewicth 88 kg",
+      "confidence": 0.9995724558909365,
+      "fact_check": {
+       "status": "unsupported",
+       "problems": [
+        "evidence_not_found"
+       ],
+       "start": null,
+       "end": null
+      },
+      "id": "01a22dc3-11ea-76b2-8975-51f06749d09a",
+      "review": {
+       "decision": "rejected",
+       "entry": null
+      },
+      "solution": {
+       "correct": false,
+       "error": {
+        "kind": "invented",
+        "original": null
+       }
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Schmerzen im rechten Oberbauch",
+       "presence": "present",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Schmerzen im rechten Oberbauch",
+      "confidence": 0.9154974809388983,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 0,
+       "end": 30
+      },
+      "id": "01a22dc3-11eb-754e-8ca6-2de3cf2cfd23",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Cholezystitis",
+       "verification_status": "provisional",
+       "clinical_status": "active"
+      },
+      "evidence": "am ehesten Cholezystitis",
+      "confidence": 0.9996505975677425,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 32,
+       "end": 56
+      },
+      "id": "01a22dc3-11eb-76f6-bea9-186d0ba8e464",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Pankreatitis",
+       "verification_status": "provisional",
+       "clinical_status": "active"
+      },
+      "evidence": "DD Pankreatitis",
+      "confidence": 0.9994744658617021,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 58,
+       "end": 73
+      },
+      "id": "01a22dc3-11eb-7a2c-95a5-81abc890541d",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Lipase",
+       "presence": "present",
+       "value": "48",
+       "unit": "U/l"
+      },
+      "evidence": "Lipase 48 U/l",
+      "confidence": 0.9999736547466246,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 75,
+       "end": 88
+      },
+      "id": "01a22dc3-11eb-7453-bfd7-4dbdbbae0124",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     },
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Gastritis",
+       "verification_status": "confirmed",
+       "clinical_status": "active"
+      },
+      "evidence": "Gastritis ist gesichert",
+      "confidence": 0.9985244870124462,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 90,
+       "end": 113
+      },
+      "id": "01a22dc3-11eb-775f-986e-1f6496bb2ba1",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": {
+       "correct": true,
+       "error": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "01a22dd5-5969-78d2-9d62-d22f391998d6",
+    "review_test_id": null,
+    "case_id": null,
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T19:01:26.505358Z",
+    "extraction_started_at": "2026-11-30T19:01:27.227022Z",
+    "extraction_finished_at": "2026-11-30T19:02:50.994049Z",
+    "reviewed_at": "2026-11-30T19:07:01.780337Z",
+    "log": {
+     "dictation_id": "01a22dd5-5969-78d2-9d62-d22f391998d6",
+     "interface_version": "509ea67361fa",
+     "active_ms": 48222,
+     "events": [
+      {
+       "suggestion_id": "01a22dd6-a372-78ba-8c38-f6a907417f75",
+       "decision": "accepted",
+       "active_ms": 29377
+      },
+      {
+       "suggestion_id": "01a22dd6-a372-7086-b40b-83b99d64e1da",
+       "decision": "accepted",
+       "active_ms": 32755
+      },
+      {
+       "suggestion_id": "01a22dd6-a372-702c-bb3a-5e07fd33bdfc",
+       "decision": "accepted",
+       "active_ms": 38067
+      },
+      {
+       "suggestion_id": "01a22dd6-a372-76d6-a653-5d5283415ebb",
+       "decision": "accepted",
+       "active_ms": 43468
+      },
+      {
+       "suggestion_id": "01a22dd6-a372-7fed-ab7b-882672a7309c",
+       "decision": "accepted",
+       "active_ms": 47104
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Halsschmerzen",
+       "presence": "present",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Seit gestern Halsschmerzen",
+      "confidence": 0.99825221304764,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 0,
+       "end": 26
+      },
+      "id": "01a22dd6-a372-702c-bb3a-5e07fd33bdfc",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Husten",
+       "presence": "absent",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "kein Husten",
+      "confidence": 0.9999736547466246,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 28,
+       "end": 39
+      },
+      "id": "01a22dd6-a372-7fed-ab7b-882672a7309c",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Temperatur",
+       "presence": "present",
+       "value": "37,9",
+       "unit": "°C"
+      },
+      "evidence": "Temperatur 37,9 °C",
+      "confidence": 0.9171162279455928,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 41,
+       "end": 59
+      },
+      "id": "01a22dd6-a372-7086-b40b-83b99d64e1da",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Tonsillitis",
+       "verification_status": "provisional",
+       "clinical_status": "active"
+      },
+      "evidence": "V. a. Tonsillitis",
+      "confidence": 0.9996197223671893,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 61,
+       "end": 78
+      },
+      "id": "01a22dd6-a372-76d6-a653-5d5283415ebb",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Ibuprofen",
+       "status": "intended",
+       "dose": "400",
+       "dose_unit": "mg",
+       "frequency": "1-0-1",
+       "duration": "3 Tage"
+      },
+      "evidence": "Ibuprofen 400 mg 1-0-1 für 3 Tage",
+      "confidence": 0.7514778433715148,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 80,
+       "end": 113
+      },
+      "id": "01a22dd6-a372-78ba-8c38-f6a907417f75",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     }
+    ]
+   },
+   {
+    "id": "01a22dd5-744f-7c32-9404-2d4b70792394",
+    "review_test_id": null,
+    "case_id": null,
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T19:01:33.391350Z",
+    "extraction_started_at": "2026-11-30T19:02:51.012423Z",
+    "extraction_finished_at": "2026-11-30T19:03:30.715454Z",
+    "reviewed_at": "2026-11-30T19:07:23.471868Z",
+    "log": {
+     "dictation_id": "01a22dd5-744f-7c32-9404-2d4b70792394",
+     "interface_version": "509ea67361fa",
+     "active_ms": 20792,
+     "events": [
+      {
+       "suggestion_id": "01a22dd7-3e9b-7079-972c-5d312ee66f9a",
+       "decision": "accepted",
+       "active_ms": 4663
+      },
+      {
+       "suggestion_id": "01a22dd7-3e9b-7c4e-9353-d8c242cb1b3a",
+       "decision": "accepted",
+       "active_ms": 10672
+      },
+      {
+       "suggestion_id": "01a22dd7-3e9b-727a-b9a0-54b68fd5c6ce",
+       "decision": "accepted",
+       "active_ms": 16187
+      },
+      {
+       "suggestion_id": "01a22dd7-3e9b-790e-a20b-a795be781aa0",
+       "decision": "accepted",
+       "active_ms": 19685
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Hypertonie",
+       "verification_status": "confirmed",
+       "clinical_status": "active"
+      },
+      "evidence": "Bekannte Hypertonie",
+      "confidence": 0.9995587468141456,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 0,
+       "end": 19
+      },
+      "id": "01a22dd7-3e9b-727a-b9a0-54b68fd5c6ce",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Blutdruck",
+       "presence": "present",
+       "value": "150/90",
+       "unit": "mmHg"
+      },
+      "evidence": "RR 150/90 mmHg",
+      "confidence": 0.505794765714784,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 21,
+       "end": 35
+      },
+      "id": "01a22dd7-3e9b-7079-972c-5d312ee66f9a",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Amlodipin",
+       "status": "active",
+       "dose": "5",
+       "dose_unit": "mg",
+       "frequency": "1-0-0",
+       "duration": null
+      },
+      "evidence": "Amlodipin 5 mg 1-0-0",
+      "confidence": 0.999279201033998,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 37,
+       "end": 57
+      },
+      "id": "01a22dd7-3e9b-7c4e-9353-d8c242cb1b3a",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Schwindel",
+       "presence": "absent",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Kein Schwindel",
+      "confidence": 0.999918580052184,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 59,
+       "end": 73
+      },
+      "id": "01a22dd7-3e9b-790e-a20b-a795be781aa0",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     }
+    ]
+   },
+   {
+    "id": "01a22dd5-8ec7-7793-ad47-581f011df3f0",
+    "review_test_id": null,
+    "case_id": null,
+    "model": "qwen3.8:27b",
+    "created_at": "2026-11-30T19:01:40.167958Z",
+    "extraction_started_at": "2026-11-30T19:03:30.719473Z",
+    "extraction_finished_at": "2026-11-30T19:04:06.881630Z",
+    "reviewed_at": "2026-11-30T19:07:57.756472Z",
+    "log": {
+     "dictation_id": "01a22dd5-8ec7-7793-ad47-581f011df3f0",
+     "interface_version": "509ea67361fa",
+     "active_ms": 33046,
+     "events": [
+      {
+       "suggestion_id": "01a22dd7-cbe1-72de-a607-d998387fbf8d",
+       "decision": "accepted",
+       "active_ms": 8998
+      },
+      {
+       "suggestion_id": "01a22dd7-cbe1-7bcf-a44b-7609f2bfa621",
+       "decision": "accepted",
+       "active_ms": 22257
+      },
+      {
+       "suggestion_id": "01a22dd7-cbe1-7914-af4f-a55afdf2a3a7",
+       "decision": "accepted",
+       "active_ms": 28138
+      },
+      {
+       "suggestion_id": "01a22dd7-cbe1-7123-af2e-d489a690ff26",
+       "decision": "accepted",
+       "active_ms": 32035
+      }
+     ]
+    },
+    "suggestions": [
+     {
+      "entry": {
+       "resource_type": "Condition",
+       "name": "Sprunggelenksfraktur links",
+       "verification_status": "confirmed",
+       "clinical_status": "resolved"
+      },
+      "evidence": "Z. n. Sprunggelenksfraktur links",
+      "confidence": 0.8584725261466604,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 0,
+       "end": 32
+      },
+      "id": "01a22dd7-cbe1-7bcf-a44b-7609f2bfa621",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Schwellung",
+       "presence": "present",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "Noch leichte Schwellung",
+      "confidence": 0.8491333759500531,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 34,
+       "end": 57
+      },
+      "id": "01a22dd7-cbe1-72de-a607-d998387fbf8d",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "Observation",
+       "name": "Schmerzen",
+       "presence": "absent",
+       "value": null,
+       "unit": null
+      },
+      "evidence": "keine Schmerzen",
+      "confidence": 0.9990070462760969,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 59,
+       "end": 74
+      },
+      "id": "01a22dd7-cbe1-7914-af4f-a55afdf2a3a7",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     },
+     {
+      "entry": {
+       "resource_type": "MedicationStatement",
+       "name": "Paracetamol",
+       "status": "stopped",
+       "dose": null,
+       "dose_unit": null,
+       "frequency": null,
+       "duration": null
+      },
+      "evidence": "Paracetamol abgesetzt",
+      "confidence": 0.9998606443452891,
+      "fact_check": {
+       "status": "supported",
+       "problems": [],
+       "start": 76,
+       "end": 97
+      },
+      "id": "01a22dd7-cbe1-7123-af2e-d489a690ff26",
+      "review": {
+       "decision": "accepted",
+       "entry": null
+      },
+      "solution": null
+     }
+    ]
+   }
+  ]
+ }
+}

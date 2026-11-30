@@ -32,7 +32,11 @@ public sealed class CreateDictationEndpoint(AppDbContext database)
         HttpContext.Response.Headers.Location = $"/dictations/{dictation.Id}";
         await Send.ResponseAsync(
             new DictationSummary(
-                dictation.Id, dictation.Status, dictation.CreatedAt, dictation.ReviewedAt),
+                dictation.Id,
+                dictation.Status,
+                dictation.CreatedAt,
+                dictation.ReviewedAt,
+                IsTest: false),
             StatusCodes.Status202Accepted,
             ct);
     }

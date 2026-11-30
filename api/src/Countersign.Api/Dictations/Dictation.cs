@@ -21,6 +21,12 @@ public sealed class Dictation
 
     public required DateTimeOffset CreatedAt { get; init; }
 
+    /// <summary>When the last attempt started. Earlier attempts count as waiting time.</summary>
+    public DateTimeOffset? ExtractionStartedAt { get; set; }
+
+    /// <summary>When the suggestions were ready or the extraction failed for good.</summary>
+    public DateTimeOffset? ExtractionFinishedAt { get; set; }
+
     /// <summary>Why the extraction failed.</summary>
     public string? Error { get; set; }
 
@@ -29,6 +35,12 @@ public sealed class Dictation
 
     /// <summary>When all suggestions were reviewed. They are always reviewed together.</summary>
     public DateTimeOffset? ReviewedAt { get; set; }
+
+    /// <summary>The review test it belongs to. Null for a normal dictation.</summary>
+    public Guid? ReviewTestId { get; init; }
+
+    /// <summary>The gold case it was made from, only in review tests.</summary>
+    public string? CaseId { get; init; }
 
     public List<Suggestion> Suggestions { get; } = [];
 }
