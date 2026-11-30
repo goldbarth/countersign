@@ -13,7 +13,9 @@ it('asks the API to load the model when the app opens', () => {
 
   mount(App)
 
-  expect(fetch).toHaveBeenCalledExactlyOnceWith('/api/model/load', { method: 'POST' })
+  // The app also loads the dictations, but the model only once.
+  const loads = fetch.mock.calls.filter(([url]) => url === '/api/model/load')
+  expect(loads).toEqual([['/api/model/load', { method: 'POST' }]])
 })
 
 it.each([
