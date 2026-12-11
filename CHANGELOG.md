@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+#### Web
+
+- Add a shared page layout with the Countersign wordmark, a new-dictation button, and a notice bar that identifies the data as synthetic and names the local Ollama model.
+
 ### Changed
 
 #### Web

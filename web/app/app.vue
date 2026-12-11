@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import DictationList from './components/DictationList.vue'
 import DictationReview from './components/DictationReview.vue'
 import NewDictation from './components/NewDictation.vue'
+import DefaultLayout from './layouts/default.vue'
 import {
   errorMessage,
   getDictation,
@@ -113,29 +114,35 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="app">
-    <header class="rail">
-      <h1>Countersign</h1>
-      <button type="button" class="new" @click="selectedId = null">Neues Diktat</button>
-      <DictationList :dictations="dictations" :selected-id="selectedId" @select="select" />
-    </header>
-    <main>
-      <p v-if="error" class="error" role="alert">
-        {{ error }} Der nächste Versuch startet automatisch.
-      </p>
-      <!-- Keeps unsaved decisions, open forms and entered text while another dictation is open. -->
-      <KeepAlive>
-        <NewDictation v-if="selectedId === null" @created="onCreated" />
-        <DictationReview
-          v-else-if="selected"
-          :key="selected.id"
-          :dictation="selected"
-          @reviewed="onReviewed"
-        />
-      </KeepAlive>
-      <p v-if="selectedId !== null && !selected" class="loading">Das Diktat wird geladen.</p>
-    </main>
-  </div>
+  <DefaultLayout>
+    <template #actions>
+      <button type="button" class="primary" @click="selectedId = null">
+        <span class="new-dictation-icon" aria-hidden="true"></span>
+        Neues Diktat
+      </button>
+    </template>
+    <div class="app">
+      <header class="rail">
+        <DictationList :dictations="dictations" :selected-id="selectedId" @select="select" />
+      </header>
+      <main>
+        <p v-if="error" class="error" role="alert">
+          {{ error }} Der nächste Versuch startet automatisch.
+        </p>
+        <!-- Keeps unsaved decisions, open forms and entered text while another dictation is open. -->
+        <KeepAlive>
+          <NewDictation v-if="selectedId === null" @created="onCreated" />
+          <DictationReview
+            v-else-if="selected"
+            :key="selected.id"
+            :dictation="selected"
+            @reviewed="onReviewed"
+          />
+        </KeepAlive>
+        <p v-if="selectedId !== null && !selected" class="loading">Das Diktat wird geladen.</p>
+      </main>
+    </div>
+  </DefaultLayout>
 </template>
 
 <style>
@@ -207,10 +214,14 @@ h2 {
 </style>
 
 <style scoped>
+.new-dictation-icon::before {
+  content: '+';
+  margin-inline-end: var(--space-1);
+}
+
 .app {
   display: grid;
   grid-template-columns: 13rem minmax(0, 1fr);
-  height: 100vh;
 }
 
 .rail {

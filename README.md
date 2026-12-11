@@ -211,7 +211,7 @@ After that, I can measure it again with a different test set.
 | Issue | Task | Status |
 | --- | --- | --- |
 | [#1](https://github.com/goldbarth/countersign/issues/1) | Add design tokens and fonts | ☑ Done |
-| [#2](https://github.com/goldbarth/countersign/issues/2) | Page frame with notice bar and header | ☐ Open |
+| [#2](https://github.com/goldbarth/countersign/issues/2) | Page frame with notice bar and header | ☑ Done |
 | [#3](https://github.com/goldbarth/countersign/issues/3) | Pages instead of a single view | ☐ Open |
 | [#4](https://github.com/goldbarth/countersign/issues/4) | Page: All dictations | ☐ Open |
 | [#5](https://github.com/goldbarth/countersign/issues/5) | Page: New dictation | ☐ Open |

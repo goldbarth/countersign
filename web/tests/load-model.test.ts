@@ -28,6 +28,6 @@ it.each([
   const app = mount(App)
   await flushPromises()
 
-  expect(app.get('h1').text()).toBe('Countersign')
+  expect(app.get('h1 img').attributes('alt')).toBe('Countersign')
   expect(warn).toHaveBeenCalledOnce()
 })
