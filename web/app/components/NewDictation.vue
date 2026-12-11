@@ -60,7 +60,7 @@ textarea {
   padding: 1rem;
   border: 1px solid var(--line);
   border-radius: 2px;
-  background: var(--paper);
-  font: 1.125rem/1.6 var(--read);
+  background: var(--bg);
+  font: 1.125rem/1.6 var(--font-sans);
 }
 </style>

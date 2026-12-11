@@ -175,9 +175,9 @@ input,
 select {
   width: 100%;
   padding: 0.35rem 0.5rem;
-  border: 1px solid var(--ink-soft);
+  border: 1px solid var(--text-tertiary);
   border-radius: 2px;
-  background: var(--paper);
+  background: var(--bg);
   font-size: 1rem;
 }
 

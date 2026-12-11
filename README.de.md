@@ -199,8 +199,34 @@ Werte bleiben so, wie sie diktiert wurden.
 ## Stand
 
 Extraktion, API, Prüfoberfläche und Messung funktionieren, und die Pilotmessung ist abgeschlossen.
-Als Nächstes möchte ich die Oberfläche überarbeiten.
+Die Überarbeitung der Oberfläche läuft.
 Danach kann ich mit einem anderen Testsatz erneut messen.
+
+<details>
+<summary>Aufgaben im Frontend-Meilenstein</summary>
+
+| Issue | Aufgabe | Status |
+| --- | --- | --- |
+| [#1](https://github.com/goldbarth/countersign/issues/1) | Design-Tokens und Schriften einbinden | ☑ Erledigt |
+| [#2](https://github.com/goldbarth/countersign/issues/2) | Gemeinsamer Seitenrahmen mit Hinweisleiste und Kopfzeile | ☐ Offen |
+| [#3](https://github.com/goldbarth/countersign/issues/3) | Einzelne Seiten statt einer gemeinsamen Ansicht | ☐ Offen |
+| [#4](https://github.com/goldbarth/countersign/issues/4) | Seite für alle Diktate | ☐ Offen |
+| [#5](https://github.com/goldbarth/countersign/issues/5) | Seite für neue Diktate | ☐ Offen |
+| [#6](https://github.com/goldbarth/countersign/issues/6) | Prüfansicht: Grundlayout und Fallkopf | ☐ Offen |
+| [#7](https://github.com/goldbarth/countersign/issues/7) | Prüfansicht: Diktatblatt mit Textmarkierungen | ☐ Offen |
+| [#8](https://github.com/goldbarth/countersign/issues/8) | Prüfansicht: Vorschlagskarte | ☐ Offen |
+| [#9](https://github.com/goldbarth/countersign/issues/9) | Prüfansicht: Drei Entscheidungsoptionen | ☐ Offen |
+| [#10](https://github.com/goldbarth/countersign/issues/10) | Prüfansicht: Markierung für offene Vorschläge | ☐ Offen |
+| [#11](https://github.com/goldbarth/countersign/issues/11) | Prüfansicht: Fixierte Leiste zum Gegenzeichnen | ☐ Offen |
+| [#12](https://github.com/goldbarth/countersign/issues/12) | Prüfansicht: Hinweis zur KI-Herkunft | ☐ Offen |
+| [#13](https://github.com/goldbarth/countersign/issues/13) | Prüfansicht: Wartend, in Bearbeitung, fehlgeschlagen | ☐ Offen |
+| [#14](https://github.com/goldbarth/countersign/issues/14) | Prüfansicht: Gegengezeichnet | ☐ Offen |
+| [#15](https://github.com/goldbarth/countersign/issues/15) | Diktatliste: Textvorschau und Anzahl der Vorschläge | ☐ Offen |
+| [#16](https://github.com/goldbarth/countersign/issues/16) | Zeitstempel pro Entscheidung speichern | ☐ Offen |
+
+[GitHub-Meilenstein öffnen](https://github.com/goldbarth/countersign/milestone/1)
+
+</details>
 
 ---
 
@@ -254,8 +280,11 @@ make check-fast
 
 ## Wie es entstanden ist
 
-Der Code ist mit Claude Code entstanden, Phase für Phase nach dem [Projektauftrag](docs/projektauftrag.md).
-Ich gebe die Ziele vor, gebe geschützte Dateien frei, teste im Browser und committe.
+Die erste Version ist mit Claude Code entstanden, Phase für Phase nach dem [Projektauftrag](docs/projektauftrag.md).
+Ich habe die Ziele vorgegeben, geschützte Dateien freigegeben, im Browser getestet und committet.
+
+Die aktuelle Überarbeitung der Oberfläche setze ich selbst um. [Frontend-Meilenstein](https://github.com/goldbarth/countersign/milestone/1)
+
 Das Projekt ist gleichzeitig der Pilot für diese Harness:
 
 - **Testschutz:** Geschützte Dateien wie bestehende Tests, der Goldstandard und das `Makefile` sind nach dem Commit für den Agenten gesperrt.

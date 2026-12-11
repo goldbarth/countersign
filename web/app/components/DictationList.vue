@@ -58,8 +58,8 @@ button {
 }
 
 button[aria-current] {
-  border-color: var(--pen);
-  background: var(--paper);
+  border-color: var(--accent);
+  background: var(--bg);
 }
 
 .time {
@@ -67,12 +67,12 @@ button[aria-current] {
 }
 
 .status {
-  color: var(--ink-soft);
+  color: var(--text-secondary);
   font-size: 0.875rem;
 }
 
 .status.open {
-  color: var(--pen);
-  font-weight: 600;
+  color: var(--accent);
+  font-weight: 500;
 }
 </style>

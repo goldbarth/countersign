@@ -48,7 +48,7 @@ defineExpose({ jumpToActive })
 <style scoped>
 .dictation-text {
   max-width: 70ch;
-  font: 1.125rem/1.7 var(--read);
+  font: 1.125rem/1.7 var(--font-sans);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -56,9 +56,9 @@ defineExpose({ jumpToActive })
 .not-found {
   position: sticky;
   top: 0;
-  background: var(--paper);
-  color: var(--stop);
-  font-weight: 600;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 500;
 }
 
 .not-found:not(:empty) {
@@ -78,6 +78,6 @@ mark.attention {
 }
 
 mark.active {
-  outline: 3px solid var(--pen);
+  outline: 3px solid var(--accent);
 }
 </style>

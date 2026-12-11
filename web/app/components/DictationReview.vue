@@ -283,7 +283,7 @@ function onSaveShortcut(event: KeyboardEvent) {
 .paper {
   padding: 2rem 2.25rem;
   overflow-y: auto;
-  background: var(--paper);
+  background: var(--bg);
 }
 
 .suggestions {
@@ -330,7 +330,7 @@ footer {
   display: grid;
   gap: 0.6rem;
   padding: 0.9rem 1.25rem;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--line);
 }
 
 .sign {
@@ -345,7 +345,7 @@ footer {
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem 1rem;
-  color: var(--ink-soft);
+  color: var(--text-tertiary);
   font-size: 0.875rem;
 }
 
@@ -353,7 +353,7 @@ kbd {
   padding: 0 0.3rem;
   border: 1px solid var(--line);
   border-radius: 3px;
-  background: var(--paper);
+  background: var(--bg);
   font: inherit;
 }
 
@@ -369,7 +369,7 @@ kbd {
     top: 0;
     max-height: 40vh;
     padding: 1rem;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 2px solid var(--text);
   }
 }
 

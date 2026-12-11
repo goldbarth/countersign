@@ -1,0 +1,6 @@
+:root {
+  --marker: #fbe3a0;      /* genau prüfen, Fläche */
+  --marker-edge: #8a6400; /* genau prüfen, Linie und Punkt "offen" */
+  --sure: #d6ebe6;        /* belegt, Fläche */
+  --sure-edge: #2c6f66;   /* belegt, gepunktete Linie */
+}

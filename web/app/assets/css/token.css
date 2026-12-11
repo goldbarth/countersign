@@ -1,0 +1,270 @@
+/* Goldbarth — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg: #141718; /* Page background on every web surface. Neutral, never pure black or white. Text on it: `text` 16.5:1 dark, 16.6:1 light. */
+  --surface: #1a1e1f; /* Neutral set-off area: code block, filter row, input field. Text keeps its role colors (`text` 15.4:1 both themes). */
+  --text: #f5f5f5; /* Titles, names, headings, long text on `bg` and `surface`. */
+  --text-secondary: #cecece; /* Body and long text, descriptions, lead. 11.5:1 dark, 9.0:1 light on `bg`. */
+  --text-tertiary: #a3a3a3; /* Meta: dates, counts, footers, the word `open`. 12px mono minimum. 7.1:1 dark, 5.3:1 light on `bg`; 4.8:1 on `project-surface` (dark). */
+  --line: #46514e; /* Structure lines: section rules, the project axis, border of neutral tiles. 2.2:1 / 2.0:1: never the only boundary of a control (every link target carries its own `accent` text). */
+  --line-soft: #282e2e; /* Separators between list rows, header rule. Decorative. */
+  --mark-dim: #63706d; /* Ring of a state not reached yet (hollow dot). Always next to its word. */
+  --accent: #71e2ca; /* Bright teal: links, labels, axis numbers, tags, the live dot on `bg`. 11.5:1 dark, 6.5:1 light. */
+  --accent-hover: #a6f0e0; /* Link hover, together with an underline. Hover never carries meaning. */
+  --amber: #efb86b; /* Personal accent: the small dot (`IdentityDot`) before the neutral name and the wordmark, and one short accent line under the heading of the Direction and Field notes tiles. Never lettering, label, link, status or border. 10.1:1 dark, 5.2:1 light. */
+  --project-surface: #0e3c36; /* Strong teal surface of current projects and of a running experiment. Same value in both themes: it is the recognition mark. Against `bg` 1.5:1 dark (edge carried by corner marks), 11.3:1 light. */
+  --project-inset: #092c28; /* Recessed area on `project-surface`: tag fill, inner box. Depth only, no information. */
+  --project-text: #f5f5f5; /* Titles on `project-surface`. 11.2:1. */
+  --project-text-secondary: #d4d4d4; /* Descriptions and meta on `project-surface`. 8.3:1. */
+  --project-line: #397d6e; /* Lines on `project-surface` and the open corner marks around it (3.7:1 on dark `bg`, 4.5:1 on light `bg`). */
+  --project-accent: #71e2ca; /* Labels, links, tags and the live dot on `project-surface`. 7.8:1. */
+  --status-live: #71e2ca; /* The one status colour on `bg`: `active`, `running`, `in progress`, `partial answer`. The word says which; the dot glows only for `active` and `running` (dark) or gets a ring (light). 11.5:1 / 8.4:1. */
+  --status-rest: var(--text-tertiary); /* `concluded` and `paused` text; their dot is hollow (`mark-dim`) or muted. */
+  --focus: var(--accent); /* Focus ring: 2px, offset 2px, outside a project surface. */
+  --selection-bg: var(--project-surface); /* Text selection fill. */
+  --selection-text: var(--project-text); /* Text selection colour. */
+  --tag-text: #71e2ca; /* Tag text on `bg`. 7.8:1 on `tag-fill` dark, 6.0:1 light. */
+  --tag-fill: #0e3c36; /* Tag fill on `bg`. On `project-surface` tags use `project-inset`. */
+  --tag-border: #0e3c36; /* Tag border on `bg` (equals the fill in dark). */
+  --dot-live: 0 0 6px 1px rgba(113, 226, 202, 0.5); /* Status dot of `active` and `running` only (dot 7px). In light the 2px gap takes the colour underneath. */
+}
+[data-theme="light"] {
+  --bg: #f4f6f5;
+  --surface: #eaeeed;
+  --text: #141718;
+  --text-secondary: #3e4546;
+  --text-tertiary: #5f6767;
+  --line: #a9b3b0;
+  --line-soft: #dde3e1;
+  --mark-dim: #8c9794;
+  --accent: #0d6457;
+  --accent-hover: #083f37;
+  --amber: #8f5c0e;
+  --project-surface: #0e3c36;
+  --project-inset: #092c28;
+  --project-text: #f5f5f5;
+  --project-text-secondary: #d4d4d4;
+  --project-line: #397d6e;
+  --project-accent: #71e2ca;
+  --status-live: #0b5247;
+  --status-rest: var(--text-tertiary);
+  --focus: var(--accent);
+  --selection-bg: var(--project-surface);
+  --selection-text: var(--project-text);
+  --tag-text: #0d6457;
+  --tag-fill: #e2efec;
+  --tag-border: #b3d4cc;
+  --dot-live: 0 0 0 2px #f4f6f5, 0 0 0 3px #397d6e;
+}
+:root {
+  --space-1: 4px; /* Hairline gaps, dot to word. */
+  --space-2: 8px; /* Label to title, title to description. */
+  --space-3: 12px; /* Between tags and small controls. */
+  --space-4: 16px; /* Description to tags and links; page gutter below 620px. */
+  --space-5: 24px; /* Page gutter; inner padding of a project surface or card (20px below 620px). */
+  --space-6: 32px; /* Gap between section heading and content. */
+  --space-7: 48px; /* Column gap on wide layouts. */
+  --space-8: 64px; /* Gap between sections below 620px. */
+  --space-9: 96px; /* Gap between sections. */
+  --tile-margin: 12px; /* Assets: air between viewBox and tile; room for corner marks. Multi-column assets sum to 1200 units. */
+  --tile-gap: 16px; /* Assets: vertical spacing between elements. */
+  --tile-padding: 32px; /* Assets: inner padding. */
+  --radius: 4px; /* Every surface: project surface, card, box, code block, nav field. */
+  --radius-sm: 2px; /* Tags, badges, focus ring corners. */
+  --radius-tile: 6px; /* Assets (units): every tile surface, about 4.35px shown. */
+  --radius-pill: 3px; /* Assets (units): tags. */
+  --stroke: 1px; /* Every web line and border. */
+  --stroke-accent: 2px; /* Accent lines (numbers block, amber accent line) and the focus ring. */
+  --stroke-mark: 1.5px; /* Open corner marks: L-shaped, arms 10px, 4px outside the surface, `project-line`. */
+  --stroke-asset: 1.5px; /* Assets (units): lines and neutral tile borders; 1 unit (0.7px) breaks up when scaled. */
+  --w-text: 560px; /* Max width of long and framing text: about 73 characters at 17px Plex Sans (was w-read 520, w-frame 600). */
+  --w-page: 688px; /* Blog page frame. */
+  --w-wide: 1120px; /* Portfolio and wide layouts. */
+  --w-side: 360px; /* Side column of the portfolio page grid (Phase 3): project list, experience dates and titles. Right of the axis column, followed by a space-7 gap and the main column. */
+  --axis: 56px; /* Width of the project axis column (number plus line). */
+  --axis-narrow: 32px; /* Project axis column below 620px (Phase 3): numbers 20px wide, the axis line at 9px. Inside .gb-page. */
+  --bp-narrow: 620px; /* Single-column breakpoint, container query on html. */
+  --bp-wide: 960px; /* From here wide layouts may use two columns. */
+  --tap: 44px; /* Minimum height of every control below 620px (Phase 3): nav links, details toggle, segments, table link. */
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --text-display: 500 48px/1.1 var(--font-sans); /* Name and page entry on the portfolio. 36px below 620px. */
+  --text-heading: 500 28px/1.2 var(--font-sans); /* Section headings; page titles on the blog (was title-exp 26, title-entry 27). 24px below 620px. */
+  --text-title: 500 20px/1.3 var(--font-sans); /* Name of an object: project, experiment, entry in a list; subheading inside long text (was entry-list 16, title-home 19, h-inline 15). */
+  --text-lead: 400 20px/1.5 var(--font-sans); /* Opening sentences under a page title or name, `text-secondary` (was head 14). 18px below 620px (Phase 3). */
+  --text-body: 400 17px/1.65 var(--font-sans); /* All long text: About, blog entries (was read 15.5 serif). Max width `w-text`, `hyphens: auto` with the page language set. */
+  --text-description: 400 16px/1.55 var(--font-sans); /* Short framing text under a title: project description, teaser, experiment frame (was frame-home 13, teaser 13.5, frame 14.5). */
+  --text-link: 500 14px/1.4 var(--font-sans); /* Navigation and link labels, `accent`. In long text a link keeps the text size and is underlined. */
+  --text-numbers: 400 14px/1.7 var(--font-mono); /* Measurement block: mono, left aligned, 2px `accent` line on the left (was 12). */
+  --text-prompt: 400 14px/1.4 var(--font-mono); /* Wordmark `~/goldbarth` and prompt line, `amber` (was 12). */
+  --text-meta: 400 12px/1.5 var(--font-mono); /* Date, status word, counts, footer, `text-tertiary` (was 11). */
+  --text-label: 400 12px/1.4 var(--font-mono); /* Uppercase label naming a layer or category, `accent` (was kicker 11, 0.2em). Written in normal case, set uppercase in CSS. */
+  --text-asset-display: 500 66px/1.1 var(--font-sans); /* GitHub header name (was gh-name 56, Inter 700). Units of the 1200 system, shown at 0.725 (about 48px). */
+  --text-asset-heading: 500 40px/1.2 var(--font-sans); /* Full-width tiles: heading (was gh-heading). About 29px shown. */
+  --text-asset-title: 500 35px/1.2 var(--font-sans); /* Project tile: project name (was gh-project). About 25px shown. */
+  --text-asset-body: 400 25px/39px var(--font-sans); /* Full-width tiles: body text (was gh-body). */
+  --text-asset-description: 400 23px/36px var(--font-sans); /* Project tile: description, up to 3 lines (was gh-desc). */
+  --text-asset-label: 400 19px/1.2 var(--font-mono); /* Every tile label and status word, one size for all tiles (was gh-label 19, gh-label-wide 21, kickers 16 and 17). */
+  --text-asset-tag: 400 19px/20px var(--font-mono); /* Tags and stack row (was gh-tag). */
+  --text-asset-link: 400 20px/1.2 var(--font-mono); /* Tile footer URL, `accent` (was gh-footer in amber-deep). */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.heading {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.description {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.link {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.numbers {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.prompt {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+.asset-display {
+  font-family: var(--font-sans);
+  font-size: 66px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.asset-heading {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.asset-title {
+  font-family: var(--font-sans);
+  font-size: 35px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.asset-body {
+  font-family: var(--font-sans);
+  font-size: 25px;
+  line-height: 39px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.asset-description {
+  font-family: var(--font-sans);
+  font-size: 23px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.asset-label {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 2.4px;
+}
+.asset-tag {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.asset-link {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/plex-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/plex-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
