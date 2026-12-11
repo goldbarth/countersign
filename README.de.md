@@ -208,7 +208,7 @@ Danach kann ich mit einem anderen Testsatz erneut messen.
 | Issue | Aufgabe | Status |
 | --- | --- | --- |
 | [#1](https://github.com/goldbarth/countersign/issues/1) | Design-Tokens und Schriften einbinden | ☑ Erledigt |
-| [#2](https://github.com/goldbarth/countersign/issues/2) | Gemeinsamer Seitenrahmen mit Hinweisleiste und Kopfzeile | ☐ Offen |
+| [#2](https://github.com/goldbarth/countersign/issues/2) | Gemeinsamer Seitenrahmen mit Hinweisleiste und Kopfzeile | ☑ Erledigt |
 | [#3](https://github.com/goldbarth/countersign/issues/3) | Einzelne Seiten statt einer gemeinsamen Ansicht | ☐ Offen |
 | [#4](https://github.com/goldbarth/countersign/issues/4) | Seite für alle Diktate | ☐ Offen |
 | [#5](https://github.com/goldbarth/countersign/issues/5) | Seite für neue Diktate | ☐ Offen |
