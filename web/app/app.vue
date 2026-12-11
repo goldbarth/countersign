@@ -139,23 +139,6 @@ onUnmounted(() => {
 </template>
 
 <style>
-:root {
-  color-scheme: light;
-  --desk: #dfe6e8;
-  --paper: #fff;
-  --ink: #1b2b38;
-  --ink-soft: #4f616e;
-  --line: #a9b8bf;
-  --pen: #1d4b9e;
-  --marker: #ffe071;
-  --marker-edge: #8a6400;
-  --sure: #d3e8e4;
-  --sure-edge: #2c6f66;
-  --stop: #a3262e;
-  --read: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
-  --ui: 'Inter Tight', 'Segoe UI', 'Noto Sans', system-ui, sans-serif;
-}
-
 *,
 *::before,
 *::after {
@@ -164,9 +147,9 @@ onUnmounted(() => {
 
 body {
   margin: 0;
-  background: var(--desk);
-  color: var(--ink);
-  font: 1rem/1.45 var(--ui);
+  background: var(--surface);
+  color: var(--text);
+  font: 1rem/1.45 var(--font-sans);
 }
 
 button,
@@ -181,28 +164,28 @@ button {
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: var(--paper);
+  background: transparent;
   cursor: pointer;
 }
 
 button:hover:not(:disabled) {
-  border-color: var(--pen);
+  border-color: var(--accent);
 }
 
 button:disabled {
-  color: var(--ink-soft);
-  background: transparent;
+  color: var(--text-tertiary);
+  background: var(--surface);
   cursor: not-allowed;
 }
 
 button.primary:not(:disabled) {
-  border-color: var(--pen);
-  background: var(--pen);
-  color: #fff;
+  border-color: var(--project-surface);
+  background: var(--project-surface);
+  color: var(--project-text);
 }
 
 :focus-visible {
-  outline: 3px solid var(--pen);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -218,8 +201,8 @@ h2 {
 }
 
 .error {
-  color: var(--stop);
-  font-weight: 600;
+  color: var(--text);
+  font-weight: 500;
 }
 </style>
 
@@ -239,7 +222,7 @@ h2 {
 }
 
 h1 {
-  font: 600 1.375rem/1.2 var(--read);
+  font: 500 1.375rem/1.2 var(--font-sans);
 }
 
 main {

@@ -202,8 +202,34 @@ Values stay exactly as dictated.
 ## Status
 
 The extraction, API, review interface and measurement work, and the pilot is complete.
-Next, I plan to redesign the interface.
+The interface redesign is underway.
 After that, I can measure it again with a different test set.
+
+<details>
+<summary>Frontend milestone issues</summary>
+
+| Issue | Task | Status |
+| --- | --- | --- |
+| [#1](https://github.com/goldbarth/countersign/issues/1) | Add design tokens and fonts | ☑ Done |
+| [#2](https://github.com/goldbarth/countersign/issues/2) | Page frame with notice bar and header | ☐ Open |
+| [#3](https://github.com/goldbarth/countersign/issues/3) | Pages instead of a single view | ☐ Open |
+| [#4](https://github.com/goldbarth/countersign/issues/4) | Page: All dictations | ☐ Open |
+| [#5](https://github.com/goldbarth/countersign/issues/5) | Page: New dictation | ☐ Open |
+| [#6](https://github.com/goldbarth/countersign/issues/6) | Review: base layout and case header | ☐ Open |
+| [#7](https://github.com/goldbarth/countersign/issues/7) | Review: dictation sheet with highlighter | ☐ Open |
+| [#8](https://github.com/goldbarth/countersign/issues/8) | Review: suggestion card | ☐ Open |
+| [#9](https://github.com/goldbarth/countersign/issues/9) | Review: decision as a three-way choice | ☐ Open |
+| [#10](https://github.com/goldbarth/countersign/issues/10) | Review: marker for open suggestions | ☐ Open |
+| [#11](https://github.com/goldbarth/countersign/issues/11) | Review: sticky bar for countersigning | ☐ Open |
+| [#12](https://github.com/goldbarth/countersign/issues/12) | Review: AI origin line | ☐ Open |
+| [#13](https://github.com/goldbarth/countersign/issues/13) | Review: waiting, running, failed | ☐ Open |
+| [#14](https://github.com/goldbarth/countersign/issues/14) | Review: countersigned | ☐ Open |
+| [#15](https://github.com/goldbarth/countersign/issues/15) | Dictation list: text preview and suggestion counts | ☐ Open |
+| [#16](https://github.com/goldbarth/countersign/issues/16) | Store a timestamp per decision | ☐ Open |
+
+[View the GitHub milestone](https://github.com/goldbarth/countersign/milestone/1)
+
+</details>
 
 ---
 
@@ -257,8 +283,11 @@ make check-fast
 
 ## How it was built
 
-The code was written with Claude Code, phase by phase, following the [project brief](docs/projektauftrag.md) (in German).
-I set the goals, release protected files, test in the browser and commit.
+The first version was built with Claude Code, phase by phase, following the [project brief](docs/projektauftrag.md) (in German).
+I set the goals, released protected files, tested in the browser and committed the changes.
+
+I am implementing the current interface redesign myself. [Frontend milestone](https://github.com/goldbarth/countersign/milestone/1)
+
 The project is also the pilot for this harness:
 
 - **Test protection:** Once committed, protected files such as existing tests, the gold standard and the `Makefile` are locked for the agent.

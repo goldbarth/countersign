@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+#### Web
+
+- Use the shared color tokens and locally hosted IBM Plex fonts, with the light theme as the default.
+- Use yellow for evidence that needs closer review and teal for evidence shown with high confidence, with solid and dotted underlines to distinguish them.
+- [Document the web palette and review colors](docs/farbwerte.md).
+
 ## 1.0.0 - 2026-11-30
 
 ### Added

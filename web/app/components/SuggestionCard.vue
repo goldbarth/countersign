@@ -112,12 +112,12 @@ function decide(decision: 'accepted' | 'rejected') {
 .suggestion {
   padding: 0.9rem 1rem;
   border-left: 6px solid var(--marker);
-  background: var(--paper);
+  background: var(--bg);
   cursor: pointer;
 }
 
 .suggestion.active {
-  outline: 3px solid var(--pen);
+  outline: 3px solid var(--accent);
   outline-offset: 0;
 }
 
@@ -131,7 +131,7 @@ function decide(decision: 'accepted' | 'rejected') {
 }
 
 h3 {
-  font: 600 1.1875rem/1.3 var(--read);
+  font: 500 1.1875rem/1.3 var(--font-sans);
 }
 
 .compact h3 {
@@ -139,8 +139,8 @@ h3 {
 }
 
 .type {
-  color: var(--ink-soft);
-  font: 0.875rem var(--ui);
+  color: var(--text-tertiary);
+  font: 0.875rem var(--font-mono);
 }
 
 .rejected .name {
@@ -164,12 +164,12 @@ dl div {
 }
 
 dt {
-  color: var(--ink-soft);
+  color: var(--text-tertiary);
 }
 
 dd {
   margin: 0;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .trust {
@@ -186,18 +186,18 @@ dd {
 }
 
 .unsupported {
-  color: var(--stop);
-  font-weight: 600;
+  color: var(--text);
+  font-weight: 500;
 }
 
 .original {
-  color: var(--ink-soft);
+  color: var(--text-tertiary);
   font-size: 0.875rem;
 }
 
 blockquote {
   margin: 0.5rem 0 0;
-  font-family: var(--read);
+  font-family: var(--font-sans);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -228,9 +228,9 @@ blockquote::after {
 }
 
 .actions [aria-pressed='true'] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #fff;
+  border-color: var(--project-surface);
+  background: var(--project-surface);
+  color: var(--project-text);
 }
 
 .actions [aria-pressed='true']::before {
@@ -238,7 +238,7 @@ blockquote::after {
 }
 
 .decision {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Below the dictation, which stays at the top there (DictationReview.vue). */
