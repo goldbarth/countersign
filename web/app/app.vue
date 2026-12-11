@@ -139,7 +139,6 @@ onUnmounted(() => {
 </template>
 
 <style>
-
 *,
 *::before,
 *::after {

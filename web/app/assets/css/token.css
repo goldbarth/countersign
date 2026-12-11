@@ -1,5 +1,6 @@
 /* Goldbarth — generated from tokens.json */
-:root, [data-theme="dark"] {
+:root,
+[data-theme='dark'] {
   --bg: #141718; /* Page background on every web surface. Neutral, never pure black or white. Text on it: `text` 16.5:1 dark, 16.6:1 light. */
   --surface: #1a1e1f; /* Neutral set-off area: code block, filter row, input field. Text keeps its role colors (`text` 15.4:1 both themes). */
   --text: #f5f5f5; /* Titles, names, headings, long text on `bg` and `surface`. */
@@ -18,7 +19,9 @@
   --project-line: #397d6e; /* Lines on `project-surface` and the open corner marks around it (3.7:1 on dark `bg`, 4.5:1 on light `bg`). */
   --project-accent: #71e2ca; /* Labels, links, tags and the live dot on `project-surface`. 7.8:1. */
   --status-live: #71e2ca; /* The one status colour on `bg`: `active`, `running`, `in progress`, `partial answer`. The word says which; the dot glows only for `active` and `running` (dark) or gets a ring (light). 11.5:1 / 8.4:1. */
-  --status-rest: var(--text-tertiary); /* `concluded` and `paused` text; their dot is hollow (`mark-dim`) or muted. */
+  --status-rest: var(
+    --text-tertiary
+  ); /* `concluded` and `paused` text; their dot is hollow (`mark-dim`) or muted. */
   --focus: var(--accent); /* Focus ring: 2px, offset 2px, outside a project surface. */
   --selection-bg: var(--project-surface); /* Text selection fill. */
   --selection-text: var(--project-text); /* Text selection colour. */
@@ -27,7 +30,7 @@
   --tag-border: #0e3c36; /* Tag border on `bg` (equals the fill in dark). */
   --dot-live: 0 0 6px 1px rgba(113, 226, 202, 0.5); /* Status dot of `active` and `running` only (dot 7px). In light the 2px gap takes the colour underneath. */
 }
-[data-theme="light"] {
+[data-theme='light'] {
   --bg: #f4f6f5;
   --surface: #eaeeed;
   --text: #141718;
@@ -241,29 +244,29 @@
   letter-spacing: 0;
 }
 @font-face {
-  font-family: "IBM Plex Sans";
-  src: url("../fonts/plex-sans-400.woff2") format("woff2");
+  font-family: 'IBM Plex Sans';
+  src: url('../fonts/plex-sans-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBM Plex Sans";
-  src: url("../fonts/plex-sans-500.woff2") format("woff2");
+  font-family: 'IBM Plex Sans';
+  src: url('../fonts/plex-sans-500.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBM Plex Mono";
-  src: url("../fonts/plex-mono-400.woff2") format("woff2");
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/plex-mono-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBM Plex Mono";
-  src: url("../fonts/plex-mono-500.woff2") format("woff2");
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/plex-mono-500.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
