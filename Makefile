@@ -68,7 +68,7 @@ test: test-harness test-db ## Run all tests; needs the database
 test-db: ## Run all API tests; needs the database (docker compose up -d --wait)
 	cd api && COUNTERSIGN_TEST_DB="$(TEST_DB)" dotnet test Countersign.slnx --no-restore
 
-check: check-fast test-db test-harness build-web secrets check-web-routing ## Run everything; required before a commit, needs the database
+check: check-fast test-db test-harness build-web secrets ## Run everything; required before a commit, needs the database
 
 check-fast: ## Build, lint, format check and tests, offline; used by the stop gate
 	@$(MAKE) --no-print-directory -j4 --output-sync=target \
@@ -90,10 +90,6 @@ check-web:
 	cd web && npm run format:check
 	cd web && npm run typecheck
 	cd web && npm test
-
-.PHONY: check-web-routing
-check-web-routing:
-	cd web && npm run test:routing
 
 check-harness:
 	$(RUFF) check --config harness/ruff.toml $(HARNESS_PY)

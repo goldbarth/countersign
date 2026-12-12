@@ -1,5 +1,6 @@
-import { enableAutoUnmount, flushPromises, type DOMWrapper } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises, mount, type DOMWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import App from '../app/app.vue'
 import type { DictationDetails, Entry, Suggestion } from '../app/utils/api'
 import { button, FakeApi } from './fake-api'
 import {
@@ -11,7 +12,6 @@ import {
   supported,
   unsupported,
 } from './fixtures'
-import { mountPages } from './page-test-utils'
 
 const scroll = vi.fn()
 
@@ -28,7 +28,7 @@ afterEach(() => {
 
 async function open(...dictations: DictationDetails[]) {
   const api = new FakeApi(dictations)
-  const app = mountPages()
+  const app = mount(App, { attachTo: document.body })
   await flushPromises()
   await select(app, 0)
   return { api, app }
@@ -42,7 +42,6 @@ function review(...suggestions: Suggestion[]) {
 type App = Awaited<ReturnType<typeof open>>['app']
 
 async function select(app: App, index: number) {
-  if (!app.find('nav[aria-label="Diktate"]').exists()) await app.goTo('/')
   await app.findAll('nav li button')[index]!.trigger('click')
   await flushPromises()
 }
@@ -634,7 +633,7 @@ describe('keyboard', () => {
 
 it('covers the whole way from a new dictation to the saved review', async () => {
   const api = new FakeApi([])
-  const app = mountPages('/neu')
+  const app = mount(App, { attachTo: document.body })
   await flushPromises()
 
   await app.get('textarea').setValue('Ramipril 5 mg, kein Fieber.')
@@ -658,11 +657,9 @@ it('covers the whole way from a new dictation to the saved review', async () => 
   await save(app).trigger('click')
   await flushPromises()
 
+  expect(app.get('nav li').text()).toContain('geprüft')
   expect(app.text()).toContain('Die Prüfung ist gespeichert.')
   expect(card(app, 0).text()).toContain('Angenommen')
   expect(card(app, 1).text()).toContain('Verworfen')
   expect(app.get('.suggestions').findAll('button')).toEqual([])
-
-  await app.goTo('/')
-  expect(app.get('nav li').text()).toContain('geprüft')
 })

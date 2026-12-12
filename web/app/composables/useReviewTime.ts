@@ -21,7 +21,6 @@ export function useReviewTime(
   }
 
   onMounted(() => {
-    active.value = true
     updateVisibility()
     document.addEventListener('visibilitychange', updateVisibility)
   })

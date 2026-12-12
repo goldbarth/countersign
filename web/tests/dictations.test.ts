@@ -1,9 +1,9 @@
-import { enableAutoUnmount, flushPromises } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import App from '../app/app.vue'
 import type { DictationDetails } from '../app/utils/api'
 import { button, FakeApi } from './fake-api'
 import { dictation, suggestion } from './fixtures'
-import { mountPages } from './page-test-utils'
 
 enableAutoUnmount(afterEach)
 beforeEach(() => vi.useFakeTimers())
@@ -14,7 +14,7 @@ afterEach(() => {
 
 async function open(...dictations: DictationDetails[]) {
   const api = new FakeApi(dictations)
-  const app = mountPages()
+  const app = mount(App)
   await flushPromises()
   return { api, app }
 }
@@ -25,7 +25,6 @@ const items = (app: App) => app.findAll('nav li button')
 const text = (app: App) => app.get('.dictation-text').element.textContent
 
 async function select(app: App, index: number) {
-  if (!app.find('nav[aria-label="Diktate"]').exists()) await app.goTo('/')
   await items(app)[index]!.trigger('click')
   await flushPromises()
 }
@@ -83,26 +82,22 @@ it('updates the status by itself and shows all suggestions at once', async () =>
   api.update('a', { status: 'ready', suggestions: [suggestion('s1'), suggestion('s2')] })
   await poll()
 
+  expect(items(app)[1]!.text()).toContain('bereit')
+  expect(items(app)[1]!.attributes('aria-current')).toBe('true')
   expect(text(app)).toBe('Ausgewählt')
   expect(app.findAll('.suggestion')).toHaveLength(2)
-
-  await app.goTo('/')
-  expect(items(app)[1]!.text()).toContain('bereit')
 })
 
 it('sends a new dictation and opens it', async () => {
   const { api, app } = await open()
 
-  await app.goTo('/neu')
   await app.get('textarea').setValue('Kein Fieber.')
   await app.get('form').trigger('submit')
   await flushPromises()
 
   expect(api.sent('/dictations').map((request) => request.body)).toEqual([{ text: 'Kein Fieber.' }])
-  expect(text(app)).toBe('Kein Fieber.')
-
-  await app.goTo('/')
   expect(items(app)[0]!.text()).toContain('wartend')
+  expect(text(app)).toBe('Kein Fieber.')
 
   await button(app, 'Neues Diktat').trigger('click')
   expect(app.get('textarea').element.value).toBe('')
@@ -111,7 +106,6 @@ it('sends a new dictation and opens it', async () => {
 it('does not send an empty dictation', async () => {
   const { api, app } = await open()
 
-  await app.goTo('/neu')
   await app.get('textarea').setValue(' \n ')
   await app.get('form').trigger('submit')
   await flushPromises()
@@ -125,14 +119,13 @@ it('keeps the text if a new dictation cannot be sent', async () => {
   api.intercept = ({ method }) =>
     method === 'POST' ? Promise.reject(new Error('connection refused')) : undefined
 
-  await app.goTo('/neu')
   await app.get('textarea').setValue('Kein Fieber.')
   await app.get('form').trigger('submit')
   await flushPromises()
   expect(app.get('form [role=alert]').text()).toContain('Die API ist nicht erreichbar.')
 
   await select(app, 0)
-  await app.goTo('/neu')
+  await button(app, 'Neues Diktat').trigger('click')
   expect(app.get('textarea').element.value).toBe('Kein Fieber.')
 })
 
@@ -141,7 +134,6 @@ it('sends a new dictation only once and does not leave a dictation opened meanwh
   const sending = Promise.withResolvers<Response>()
   api.intercept = ({ method }) => (method === 'POST' ? sending.promise : undefined)
 
-  await app.goTo('/neu')
   await app.get('textarea').setValue('Kein Fieber.')
   await app.get('form').trigger('submit')
   await app.get('form').trigger('submit')
@@ -170,6 +162,22 @@ it('never shows a late answer for another dictation', async () => {
   expect(text(app)).toBe('Schnell')
 })
 
+it('does not go back to an older answer for the same dictation', async () => {
+  const { api, app } = await open(dictation('a', { status: 'running', suggestions: null }))
+  const old = Promise.withResolvers<Response>()
+  api.intercept = ({ path }) => (path === '/dictations/a' ? old.promise : undefined)
+  await select(app, 0)
+
+  api.intercept = () => undefined
+  api.update('a', { status: 'ready', suggestions: [suggestion('s1')] })
+  await select(app, 0)
+  expect(app.findAll('.suggestion')).toHaveLength(1)
+
+  old.resolve(Response.json(dictation('a', { status: 'running', suggestions: null })))
+  await flushPromises()
+  expect(app.findAll('.suggestion')).toHaveLength(1)
+})
+
 it('says that the API is not reachable and recovers by itself', async () => {
   const { api, app } = await open(dictation('a', { text: 'Bleibt lesbar' }))
   await select(app, 0)
@@ -195,4 +203,16 @@ it('tries again if a dictation could not be loaded', async () => {
   await poll()
   expect(text(app)).toBe('Im zweiten Versuch')
   expect(app.find('[role=alert]').exists()).toBe(false)
+})
+
+it('stops asking for the status when the app closes', async () => {
+  const { api, app } = await open()
+  await poll()
+  const before = api.requests.length
+  expect(before).toBeGreaterThan(2)
+
+  app.unmount()
+  await poll()
+
+  expect(api.requests).toHaveLength(before)
 })

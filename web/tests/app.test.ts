@@ -1,10 +1,7 @@
-import { enableAutoUnmount } from '@vue/test-utils'
-import { afterEach, expect, it, vi } from 'vitest'
-import { mountPages } from './page-test-utils'
-
-enableAutoUnmount(afterEach)
-afterEach(() => vi.unstubAllGlobals())
+import { mount } from '@vue/test-utils'
+import { expect, it } from 'vitest'
+import App from '../app/app.vue'
 
 it('shows the project name as the main heading', () => {
-  expect(mountPages().get('h1').text()).toBe('Countersign')
+  expect(mount(App).get('h1').text()).toBe('Countersign')
 })

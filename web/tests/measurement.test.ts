@@ -1,9 +1,9 @@
-import { enableAutoUnmount, flushPromises } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import App from '../app/app.vue'
 import type { DictationDetails, ReviewLog } from '../app/utils/api'
 import { button, FakeApi } from './fake-api'
 import { dictation, suggestion } from './fixtures'
-import { mountPages } from './page-test-utils'
 
 enableAutoUnmount(afterEach)
 
@@ -61,7 +61,7 @@ function setVisibility(state: DocumentVisibilityState) {
 
 async function open(...dictations: DictationDetails[]) {
   const api = new FakeApi(dictations)
-  const app = mountPages()
+  const app = mount(App)
   await flushPromises()
   await select(app, 0)
   return { api, app }
@@ -70,7 +70,6 @@ async function open(...dictations: DictationDetails[]) {
 type App = Awaited<ReturnType<typeof open>>['app']
 
 async function select(app: App, index: number) {
-  if (!app.find('nav[aria-label="Diktate"]').exists()) await app.goTo('/')
   await app.findAll('nav li button')[index]!.trigger('click')
   await flushPromises()
 }
@@ -120,7 +119,11 @@ it('starts the review time when the suggestions appear, not with the dictation',
 
 it.each([
   ['another dictation is open', (app: App) => select(app, 1), (app: App) => select(app, 0)],
-  ['a new dictation is entered', (app: App) => app.goTo('/neu'), (app: App) => select(app, 0)],
+  [
+    'a new dictation is entered',
+    (app: App) => button(app, 'Neues Diktat').trigger('click'),
+    (app: App) => select(app, 0),
+  ],
   [
     'the window is not visible',
     async () => setVisibility('hidden'),

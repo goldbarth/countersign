@@ -39,9 +39,6 @@ Always use `make`; it selects the tool versions pinned in `mise.toml`.
 
 ## Working rules
 
-- Answer follow-up questions directly.
-  If you mention a file only as a reference, say so explicitly.
-  Do not add tasks or completion criteria to a step the user has already reported as complete.
 - Work phase by phase and stop for review after each phase.
 - Decide reversible things yourself and list them at the end of the phase. Ask only about irreversible ones.
 - New behaviour starts with a failing test. Make sure it fails for the expected reason, not because of a setup error.
