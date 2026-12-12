@@ -1,7 +1,8 @@
-import { flushPromises, mount } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises } from '@vue/test-utils'
 import { afterEach, expect, it, vi } from 'vitest'
-import App from '../app/app.vue'
+import { mountPages } from './page-test-utils'
 
+enableAutoUnmount(afterEach)
 afterEach(() => {
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
@@ -11,7 +12,7 @@ it('asks the API to load the model when the app opens', () => {
   const fetch = vi.fn().mockResolvedValue(new Response(null, { status: 204 }))
   vi.stubGlobal('fetch', fetch)
 
-  mount(App)
+  mountPages()
 
   // The app also loads the dictations, but the model only once.
   const loads = fetch.mock.calls.filter(([url]) => url === '/api/model/load')
@@ -25,7 +26,7 @@ it.each([
   vi.stubGlobal('fetch', vi.fn(respond))
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
-  const app = mount(App)
+  const app = mountPages()
   await flushPromises()
 
   expect(app.get('h1 img').attributes('alt')).toBe('Countersign')
