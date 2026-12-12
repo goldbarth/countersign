@@ -212,7 +212,7 @@ After that, I can measure it again with a different test set.
 | --- | --- | --- |
 | [#1](https://github.com/goldbarth/countersign/issues/1) | Add design tokens and fonts | ☑ Done |
 | [#2](https://github.com/goldbarth/countersign/issues/2) | Page frame with notice bar and header | ☑ Done |
-| [#3](https://github.com/goldbarth/countersign/issues/3) | Pages instead of a single view | ☐ Open |
+| [#3](https://github.com/goldbarth/countersign/issues/3) | Pages instead of a single view | ☑ Implemented |
 | [#4](https://github.com/goldbarth/countersign/issues/4) | Page: All dictations | ☐ Open |
 | [#5](https://github.com/goldbarth/countersign/issues/5) | Page: New dictation | ☐ Open |
 | [#6](https://github.com/goldbarth/countersign/issues/6) | Review: base layout and case header | ☐ Open |
@@ -268,16 +268,23 @@ Each of the measured sets 1 to 3 can only be loaded once per database, because i
 |---|---|
 | API · xUnit | Endpoints, queue, restarts and reviews with a real PostgreSQL database |
 | Extraction · pytest | Rules, model adapter, fact check, evaluation, test sets and report |
-| Web · Vitest | Review flow, keyboard, evidence and time measurement with a simulated API |
+| Web · Vitest | Review flow, keyboard, evidence, time measurement and polling with a simulated API |
+| Web · Playwright | Dictation list, form and review URLs, plus browser Back navigation |
 | Harness · unittest | Deliberate violations that the hooks must stop |
 
 ```bash
-# Everything; needs the database: docker compose up -d --wait
+# Everything, with PostgreSQL and Chromium
 make check
 
 # Build, lint, format and tests that need neither a database nor a model
 make check-fast
+
+# Browser routing tests only
+make check-web-routing
 ```
+
+Start PostgreSQL with `docker compose up -d --wait` before running `make check`.
+For the browser routing tests, install Chromium once after `make setup` with `(cd web && npx playwright install chromium)`.
 
 ---
 
