@@ -15,6 +15,9 @@
 - Use the shared color tokens and locally hosted IBM Plex fonts, with the light theme as the default.
 - Use yellow for evidence that needs closer review and teal for evidence shown with high confidence, with solid and dotted underlines to distinguish them.
 - [Document the web palette and review colors](docs/farbwerte.md).
+- Give the dictation list, the new-dictation form and each review their own URLs.
+  The browser Back button returns to the list after opening a dictation from it.
+- Share dictation loading and polling between pages, and stop polling when a page is no longer active.
 
 ## 1.0.0 - 2026-11-30
 

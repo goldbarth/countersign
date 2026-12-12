@@ -29,6 +29,9 @@ jobs:
           # Ubuntu blocks unprivileged user namespaces, which bubblewrap needs.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: make setup
+      - name: Install Chromium for Playwright
+        working-directory: web
+        run: npx --no-install playwright install --with-deps chromium
       - name: Start the database for the API tests
         run: docker compose up -d --wait
       - run: make check

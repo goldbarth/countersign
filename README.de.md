@@ -209,7 +209,7 @@ Danach kann ich mit einem anderen Testsatz erneut messen.
 | --- | --- | --- |
 | [#1](https://github.com/goldbarth/countersign/issues/1) | Design-Tokens und Schriften einbinden | ☑ Erledigt |
 | [#2](https://github.com/goldbarth/countersign/issues/2) | Gemeinsamer Seitenrahmen mit Hinweisleiste und Kopfzeile | ☑ Erledigt |
-| [#3](https://github.com/goldbarth/countersign/issues/3) | Einzelne Seiten statt einer gemeinsamen Ansicht | ☐ Offen |
+| [#3](https://github.com/goldbarth/countersign/issues/3) | Einzelne Seiten statt einer gemeinsamen Ansicht | ☑ Umgesetzt |
 | [#4](https://github.com/goldbarth/countersign/issues/4) | Seite für alle Diktate | ☐ Offen |
 | [#5](https://github.com/goldbarth/countersign/issues/5) | Seite für neue Diktate | ☐ Offen |
 | [#6](https://github.com/goldbarth/countersign/issues/6) | Prüfansicht: Grundlayout und Fallkopf | ☐ Offen |
@@ -265,16 +265,23 @@ Jeden der Messsätze 1 bis 3 kann man pro Datenbank nur einmal laden, weil man s
 |---|---|
 | API · xUnit | Endpunkte, Warteschlange, Neustarts und Prüfungen mit einer echten PostgreSQL-Datenbank |
 | Extraktion · pytest | Regeln, Modellanbindung, Faktencheck, Eval, Testsätze und Bericht |
-| Web · Vitest | Prüfablauf, Tastatur, Belegstellen und Zeitmessung mit simulierter API |
+| Web · Vitest | Prüfablauf, Tastatur, Belegstellen, Zeitmessung und Polling mit simulierter API |
+| Web · Playwright | URLs für Diktatliste, Formular und Prüfansicht sowie die Zurück-Navigation im Browser |
 | Harness · unittest | absichtliche Verstöße, die von den Hooks gestoppt werden müssen |
 
 ```bash
-# Alles, braucht die Datenbank: docker compose up -d --wait
+# Alle Prüfungen mit PostgreSQL und Chromium
 make check
 
 # Build, Lint, Format und Tests ohne Datenbank und Modell
 make check-fast
+
+# Routing-Tests im Browser
+make check-web-routing
 ```
+
+Starte vor `make check` PostgreSQL mit `docker compose up -d --wait`.
+Installiere für die Routing-Tests nach `make setup` einmalig Chromium mit `(cd web && npx playwright install chromium)`.
 
 ---
 
