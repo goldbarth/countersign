@@ -5,69 +5,61 @@
   <img alt="Countersign" src="docs/assets/countersign-wordmark-on-light.svg" width="380">
 </picture>
 
-**KI schlägt vor. Sie zeichnen gegen.**
-
 Macht aus deutschen medizinischen Diktaten strukturierte Vorschläge, die ein Mensch am Text prüft.
 
-[![CI](https://img.shields.io/github/actions/workflow/status/goldbarth/countersign/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3433)](https://github.com/goldbarth/countersign/actions/workflows/ci.yml)
-![Status: aktiv](https://img.shields.io/badge/status-active-176B5D?style=flat-square&labelColor=2B3433)
-![Daten: synthetisch](https://img.shields.io/badge/data-synthetic-46514E?style=flat-square&labelColor=2B3433)
-[![Lizenz: MIT](https://img.shields.io/badge/license-MIT-46514E?style=flat-square&labelColor=2B3433)](LICENSE)
-
-![.NET 10](https://img.shields.io/badge/.NET-10-0E3C36?style=flat-square&logo=dotnet&logoColor=71E2CA&labelColor=2B3433)
-![Python 3.13](https://img.shields.io/badge/Python-3.13-0E3C36?style=flat-square&logo=python&logoColor=71E2CA&labelColor=2B3433)
-![Nuxt 4](https://img.shields.io/badge/Nuxt-4-0E3C36?style=flat-square&logo=nuxt&logoColor=71E2CA&labelColor=2B3433)
-![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-0E3C36?style=flat-square&logo=postgresql&logoColor=71E2CA&labelColor=2B3433)
-![Ollama](https://img.shields.io/badge/-Ollama-0E3C36?style=flat-square&logo=ollama&logoColor=71E2CA&labelColor=2B3433)
 
 [English](README.md) · **Deutsch**
 
+**KI schlägt vor. Sie zeichnen gegen.**
+
+Countersign macht aus deutschen medizinischen Diktaten strukturierte Vorschläge zu Diagnosen, Medikamenten und Befunden.
+In der Prüfansicht lassen sie sich am Originaltext prüfen, ändern oder verwerfen.
+
 </div>
 
-> **Synthetische Daten, von KI erstellt und von einer zweiten KI gegengeprüft. Keine medizinische Fachprüfung.**
-> Details: [Prüfung des Goldstandards](docs/goldstandard-pruefung.md)
+![Zielentwurf der Prüfansicht mit markiertem Originaldiktat und ausgewähltem Medikationsvorschlag](docs/assets/countersign-pruefansicht.png)
 
-Countersign ist nicht für den klinischen Einsatz gedacht und darf nicht mit echten Patientendaten genutzt werden.
+*Zielentwurf der Prüfansicht. Bei Prednisolon sind Dosis, Häufigkeit und Dauer direkt mit der markierten Stelle im Diktat abgleichbar.*
 
----
-
-**Wie zeigt man KI-Vorschläge so an, dass die Prüfung an den richtigen Stellen passiert?**
-
-Countersign schlägt Diagnosen, Medikation und Befunde vor.
-Erst wenn jeder Vorschlag eine Entscheidung hat, lässt sich die Prüfung speichern.
-Das Modell läuft lokal über Ollama.
+> **Synthetische Daten.** Die Diktate wurden von KI erstellt und von einer zweiten KI gegengeprüft.
+> Eine medizinische Fachprüfung fand nicht statt.
+> Countersign ist für synthetische Testdaten vorgesehen.
+> Es ist nicht für den klinischen Einsatz gedacht und darf nicht mit echten Patientendaten genutzt werden.
+> [Prüfung des Goldstandards](docs/goldstandard-pruefung.md)
 
 ---
 
-## Warum dieses Projekt
+## Stand
 
-KI-Vorschläge können falsch sein, auch wenn die Konfidenz hoch ist und die Belege im Text stehen.
-Countersign untersucht, wie eine Oberfläche die Aufmerksamkeit auf die Stellen lenken kann, die geprüft werden müssen.
-Das Projekt ist gleichzeitig der Pilot für meine Agent-Harness.
+Extraktion, API, Prüfoberfläche und Messung funktionieren, und die Pilotmessung ist abgeschlossen.
+Ich setze den gezeigten Entwurf schrittweise in der bestehenden Prüfoberfläche um.
+Danach kann ich mit einem anderen Testsatz erneut messen.
 
----
+<details>
+<summary>Aufgaben im Frontend-Meilenstein</summary>
 
-## Was es macht
+| Issue | Aufgabe | Status |
+| --- | --- | --- |
+| [#1](https://github.com/goldbarth/countersign/issues/1) | Design-Tokens und Schriften einbinden | ☑ Erledigt |
+| [#2](https://github.com/goldbarth/countersign/issues/2) | Gemeinsamer Seitenrahmen mit Hinweisleiste und Kopfzeile | ☑ Erledigt |
+| [#3](https://github.com/goldbarth/countersign/issues/3) | Einzelne Seiten statt einer gemeinsamen Ansicht | ☑ Umgesetzt |
+| [#4](https://github.com/goldbarth/countersign/issues/4) | Seite für alle Diktate | ☐ Offen |
+| [#5](https://github.com/goldbarth/countersign/issues/5) | Seite für neue Diktate | ☐ Offen |
+| [#6](https://github.com/goldbarth/countersign/issues/6) | Prüfansicht: Grundlayout und Fallkopf | ☐ Offen |
+| [#7](https://github.com/goldbarth/countersign/issues/7) | Prüfansicht: Diktatblatt mit Textmarkierungen | ☐ Offen |
+| [#8](https://github.com/goldbarth/countersign/issues/8) | Prüfansicht: Vorschlagskarte | ☐ Offen |
+| [#9](https://github.com/goldbarth/countersign/issues/9) | Prüfansicht: Drei Entscheidungsoptionen | ☐ Offen |
+| [#10](https://github.com/goldbarth/countersign/issues/10) | Prüfansicht: Markierung für offene Vorschläge | ☐ Offen |
+| [#11](https://github.com/goldbarth/countersign/issues/11) | Prüfansicht: Fixierte Leiste zum Gegenzeichnen | ☐ Offen |
+| [#12](https://github.com/goldbarth/countersign/issues/12) | Prüfansicht: Hinweis zur KI-Herkunft | ☐ Offen |
+| [#13](https://github.com/goldbarth/countersign/issues/13) | Prüfansicht: Wartend, in Bearbeitung, fehlgeschlagen | ☐ Offen |
+| [#14](https://github.com/goldbarth/countersign/issues/14) | Prüfansicht: Gegengezeichnet | ☐ Offen |
+| [#15](https://github.com/goldbarth/countersign/issues/15) | Diktatliste: Textvorschau und Anzahl der Vorschläge | ☐ Offen |
+| [#16](https://github.com/goldbarth/countersign/issues/16) | Zeitstempel pro Entscheidung speichern | ☐ Offen |
 
-- **Jeder Vorschlag hat einen Beleg.**
-  Ein fester Faktencheck ohne KI prüft, ob die Textstelle im Diktat vorkommt.
-  Bei Werten wie Dosis und Einheit prüft er auch, ob sie in der Textstelle stehen.
-  Was durchfällt, wird als "nicht belegt" markiert und nicht still verworfen.
-- **Unsicheres steht oben.**
-  Zuerst kommen nicht belegte Vorschläge, dann die übrigen nach steigender Konfidenz.
-  Belegte Vorschläge mit einer Konfidenz ab 0,90 stehen kompakt darunter.
-- **Das Original bleibt im Blick.**
-  Die Belegstellen sind im Diktat markiert.
-  Wird ein Vorschlag ausgewählt, springt die Ansicht zu seiner Textstelle, wenn es sie im Diktat gibt.
-- **Nichts wird nebenbei bestätigt.**
-  Es gibt keine Vorauswahl und kein "Alle annehmen", und eine gedrückt gehaltene Taste entscheidet nichts.
-  Gespeichert wird erst, wenn jeder Vorschlag eine Entscheidung hat.
-- **Die Prüfung ist messbar.**
-  Ein Test mit eingestreuten Fehlern zeigt, welche davon bei der Prüfung auffallen.
-  Was aus welchem Ergebnis folgt, stand [vor der Messung fest](docs/messung.md).
+[GitHub-Meilenstein öffnen](https://github.com/goldbarth/countersign/milestone/1)
 
-Dass diese Oberfläche besser ist als eine andere, ist **nicht belegt**.
-Dafür fehlt ein Vergleich.
+</details>
 
 ---
 
@@ -193,40 +185,6 @@ Werte bleiben so, wie sie diktiert wurden.
   Entscheidungen, die noch nicht gespeichert sind, gehen beim Neuladen der Seite verloren.
 - **Betrieb:** Login, Rechte, Deployment, Spracherkennung und strenge FHIR-Konformität gehören nicht zum Projekt.
   Startet die API ohne Datenbank, scheitert das Speichern neuer Diktate.
-
----
-
-## Stand
-
-Extraktion, API, Prüfoberfläche und Messung funktionieren, und die Pilotmessung ist abgeschlossen.
-Die Überarbeitung der Oberfläche läuft.
-Danach kann ich mit einem anderen Testsatz erneut messen.
-
-<details>
-<summary>Aufgaben im Frontend-Meilenstein</summary>
-
-| Issue | Aufgabe | Status |
-| --- | --- | --- |
-| [#1](https://github.com/goldbarth/countersign/issues/1) | Design-Tokens und Schriften einbinden | ☑ Erledigt |
-| [#2](https://github.com/goldbarth/countersign/issues/2) | Gemeinsamer Seitenrahmen mit Hinweisleiste und Kopfzeile | ☑ Erledigt |
-| [#3](https://github.com/goldbarth/countersign/issues/3) | Einzelne Seiten statt einer gemeinsamen Ansicht | ☑ Umgesetzt |
-| [#4](https://github.com/goldbarth/countersign/issues/4) | Seite für alle Diktate | ☐ Offen |
-| [#5](https://github.com/goldbarth/countersign/issues/5) | Seite für neue Diktate | ☐ Offen |
-| [#6](https://github.com/goldbarth/countersign/issues/6) | Prüfansicht: Grundlayout und Fallkopf | ☐ Offen |
-| [#7](https://github.com/goldbarth/countersign/issues/7) | Prüfansicht: Diktatblatt mit Textmarkierungen | ☐ Offen |
-| [#8](https://github.com/goldbarth/countersign/issues/8) | Prüfansicht: Vorschlagskarte | ☐ Offen |
-| [#9](https://github.com/goldbarth/countersign/issues/9) | Prüfansicht: Drei Entscheidungsoptionen | ☐ Offen |
-| [#10](https://github.com/goldbarth/countersign/issues/10) | Prüfansicht: Markierung für offene Vorschläge | ☐ Offen |
-| [#11](https://github.com/goldbarth/countersign/issues/11) | Prüfansicht: Fixierte Leiste zum Gegenzeichnen | ☐ Offen |
-| [#12](https://github.com/goldbarth/countersign/issues/12) | Prüfansicht: Hinweis zur KI-Herkunft | ☐ Offen |
-| [#13](https://github.com/goldbarth/countersign/issues/13) | Prüfansicht: Wartend, in Bearbeitung, fehlgeschlagen | ☐ Offen |
-| [#14](https://github.com/goldbarth/countersign/issues/14) | Prüfansicht: Gegengezeichnet | ☐ Offen |
-| [#15](https://github.com/goldbarth/countersign/issues/15) | Diktatliste: Textvorschau und Anzahl der Vorschläge | ☐ Offen |
-| [#16](https://github.com/goldbarth/countersign/issues/16) | Zeitstempel pro Entscheidung speichern | ☐ Offen |
-
-[GitHub-Meilenstein öffnen](https://github.com/goldbarth/countersign/milestone/1)
-
-</details>
 
 ---
 
