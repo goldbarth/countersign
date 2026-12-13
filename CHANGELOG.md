@@ -18,6 +18,7 @@
 - Give the dictation list, the new-dictation form and each review their own URLs.
   The browser Back button returns to the list after opening a dictation from it.
 - Share dictation loading and polling between pages, and stop polling when a page is no longer active.
+- Group dictations by review state on the start page, show counts and mark test dictations.
 
 ## 1.0.0 - 2026-11-30
 

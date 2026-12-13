@@ -21,11 +21,34 @@ export function mountPages(initialPath = '/') {
 
   vi.stubGlobal('navigateTo', goTo)
   vi.stubGlobal('definePageMeta', () => undefined)
-  vi.stubGlobal('useRoute', () => ({ params: { id: path.value.split('/').at(-1) } }))
+  vi.stubGlobal('useRoute', () => ({
+    get path() {
+      return path.value
+    },
+    params: { id: path.value.split('/').at(-1) },
+  }))
 
   const NuxtPage = defineComponent(() => () => {
     const component = path.value === '/' ? IndexPage : path.value === '/neu' ? NewPage : DetailPage
     return h(KeepAlive, { exclude: 'index' }, () => h(component, { key: path.value }))
+  })
+
+  const NuxtLink = defineComponent({
+    props: { to: { type: String, required: true } },
+    setup(props, { slots }) {
+      return () =>
+        h(
+          'a',
+          {
+            href: props.to,
+            onClick(event: MouseEvent) {
+              event.preventDefault()
+              void goTo(props.to)
+            },
+          },
+          slots.default?.(),
+        )
+    },
   })
 
   const app = mount(App, {
@@ -35,6 +58,7 @@ export function mountPages(initialPath = '/') {
       components: {
         NuxtLayout: DefaultLayout,
         NuxtPage,
+        NuxtLink,
         DictationList,
         DictationReview,
         NewDictation,

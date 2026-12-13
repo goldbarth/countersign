@@ -26,11 +26,10 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-async function open(...dictations: DictationDetails[]) {
-  const api = new FakeApi(dictations)
-  const app = mountPages()
+async function open(first: DictationDetails, ...others: DictationDetails[]) {
+  const api = new FakeApi([first, ...others])
+  const app = mountPages(`/diktate/${first.id}`)
   await flushPromises()
-  await select(app, 0)
   return { api, app }
 }
 
@@ -41,13 +40,11 @@ function review(...suggestions: Suggestion[]) {
 
 type App = Awaited<ReturnType<typeof open>>['app']
 
-async function select(app: App, index: number) {
-  if (!app.find('nav[aria-label="Diktate"]').exists()) await app.goTo('/')
-  await app.findAll('nav li button')[index]!.trigger('click')
-  await flushPromises()
+async function select(app: App, id: string) {
+  await app.goTo(`/diktate/${id}`)
 }
 
-const cards = (app: App) => app.findAll('.suggestion')
+const cards = (app: App) => app.findAll<HTMLElement>('.suggestion')
 const card = (app: App, index: number) => cards(app)[index]!
 const active = (app: App) => cards(app).findIndex((c) => c.attributes('aria-current') === 'true')
 const save = (app: App) => button(app, 'Prüfung speichern')
@@ -55,7 +52,9 @@ const canSave = (app: App) => !save(app).element.disabled
 const pressed = (parent: DOMWrapper<Element>) =>
   parent.findAll('[aria-pressed=true]').map((b) => b.text().split(/\s/)[0])
 
-async function click(parent: DOMWrapper<Element>, text: string) {
+type ButtonContainer = Pick<DOMWrapper<Element>, 'findAll'>
+
+async function click(parent: ButtonContainer, text: string) {
   await button(parent, text).trigger('click')
   await flushPromises()
 }
@@ -291,9 +290,9 @@ describe('decisions', () => {
     await click(card(app, 1), 'Ändern')
     await card(app, 1).get('[name=value]').setValue('38,5')
 
-    await select(app, 1)
+    await select(app, 'other')
     expect(app.findAll('[aria-pressed=true]')).toEqual([])
-    await select(app, 0)
+    await select(app, 'd')
 
     expect(pressed(card(app, 0))).toEqual(['Verwerfen'])
     expect(card(app, 1).get<HTMLInputElement>('[name=value]').element.value).toBe('38,5')
@@ -497,7 +496,7 @@ describe('changes', () => {
   })
 
   it.each([
-    ['the button', async (form: DOMWrapper<Element>) => click(form, 'Abbrechen')],
+    ['the button', async (form: ButtonContainer) => click(form, 'Abbrechen')],
     ['Escape', async () => press('Escape')],
   ])('can be cancelled with %s and keep the earlier decision', async (_case, cancel) => {
     const { app } = await review(suggestion('a', { entry: observation }))
