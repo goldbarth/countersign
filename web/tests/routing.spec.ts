@@ -1,6 +1,8 @@
 import { expect, test } from '@nuxt/test-utils/playwright'
 import { dictation } from './fixtures'
 
+test.use({ timezoneId: 'Europe/Berlin' })
+
 test('shows only the index form at /', async ({ page, goto }) => {
   await goto('/', { waitUntil: 'hydration' })
 
