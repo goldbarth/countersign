@@ -1,7 +1,7 @@
 import { enableAutoUnmount, flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { DictationDetails } from '../app/utils/api'
-import { button, FakeApi } from './fake-api'
+import { FakeApi } from './fake-api'
 import { dictation, suggestion } from './fixtures'
 import { mountPages } from './page-test-utils'
 
@@ -21,18 +21,22 @@ async function open(...dictations: DictationDetails[]) {
 
 type App = Awaited<ReturnType<typeof open>>['app']
 
-const items = (app: App) => app.findAll('nav li button')
 const text = (app: App) => app.get('.dictation-text').element.textContent
 
-async function select(app: App, index: number) {
+async function select(app: App, id: string) {
   if (!app.find('nav[aria-label="Diktate"]').exists()) await app.goTo('/')
-  await items(app)[index]!.trigger('click')
+  await app.get(`nav a[href="/diktate/${id}"]`).trigger('click')
   await flushPromises()
 }
 
 async function poll() {
   await vi.advanceTimersByTimeAsync(2000)
   await flushPromises()
+}
+
+function rowText(app: App, id: string) {
+  const link = app.get(`nav a[href="/diktate/${id}"]`)
+  return link.element.closest('li')?.textContent
 }
 
 it('lists all dictations with their status and marks reviewed ones', async () => {
@@ -44,9 +48,12 @@ it('lists all dictations with their status and marks reviewed ones', async () =>
     dictation('e', { status: 'ready', reviewed_at: '2026-11-30T10:00:00Z' }),
   )
 
-  const statuses = ['wartend', 'läuft', 'fehlgeschlagen', 'bereit', 'geprüft']
-  expect(items(app)).toHaveLength(statuses.length)
-  statuses.forEach((status, index) => expect(items(app)[index]!.text()).toContain(status))
+  expect(app.findAll('nav li')).toHaveLength(5)
+  expect(rowText(app, 'a')).toContain('wartend')
+  expect(rowText(app, 'b')).toContain('läuft')
+  expect(rowText(app, 'c')).toContain('fehlgeschlagen')
+  expect(rowText(app, 'd')).toContain('bereit')
+  expect(rowText(app, 'e')).toContain('geprüft')
 })
 
 it.each([
@@ -57,7 +64,7 @@ it.each([
   const { app } = await open(
     dictation('a', { status, text: 'Zeile 1\n\n  Zeile 2\n', suggestions: null }),
   )
-  await select(app, 0)
+  await select(app, 'a')
 
   expect(text(app)).toBe('Zeile 1\n\n  Zeile 2\n')
   expect(app.get('.suggestions').text()).toContain(notice)
@@ -68,7 +75,7 @@ it('shows why an extraction failed', async () => {
   const { app } = await open(
     dictation('a', { status: 'failed', error: 'Invalid answer.', suggestions: null }),
   )
-  await select(app, 0)
+  await select(app, 'a')
 
   expect(app.get('.suggestions').text()).toContain('Invalid answer.')
 })
@@ -78,7 +85,7 @@ it('updates the status by itself and shows all suggestions at once', async () =>
     dictation('other'),
     dictation('a', { status: 'running', text: 'Ausgewählt', suggestions: null }),
   )
-  await select(app, 1)
+  await select(app, 'a')
 
   api.update('a', { status: 'ready', suggestions: [suggestion('s1'), suggestion('s2')] })
   await poll()
@@ -87,7 +94,7 @@ it('updates the status by itself and shows all suggestions at once', async () =>
   expect(app.findAll('.suggestion')).toHaveLength(2)
 
   await app.goTo('/')
-  expect(items(app)[1]!.text()).toContain('bereit')
+  expect(rowText(app, 'a')).toContain('bereit')
 })
 
 it('sends a new dictation and opens it', async () => {
@@ -102,9 +109,9 @@ it('sends a new dictation and opens it', async () => {
   expect(text(app)).toBe('Kein Fieber.')
 
   await app.goTo('/')
-  expect(items(app)[0]!.text()).toContain('wartend')
+  expect(rowText(app, 'new')).toContain('wartend')
 
-  await button(app, 'Neues Diktat').trigger('click')
+  await app.get('header a[href="/neu"]').trigger('click')
   expect(app.get('textarea').element.value).toBe('')
 })
 
@@ -131,7 +138,7 @@ it('keeps the text if a new dictation cannot be sent', async () => {
   await flushPromises()
   expect(app.get('form [role=alert]').text()).toContain('Die API ist nicht erreichbar.')
 
-  await select(app, 0)
+  await select(app, 'a')
   await app.goTo('/neu')
   expect(app.get('textarea').element.value).toBe('Kein Fieber.')
 })
@@ -147,7 +154,7 @@ it('sends a new dictation only once and does not leave a dictation opened meanwh
   await app.get('form').trigger('submit')
   expect(api.sent('/dictations')).toHaveLength(1)
 
-  await select(app, 0)
+  await select(app, 'a')
   sending.resolve(Response.json(dictation('new', { status: 'waiting' }), { status: 202 }))
   await flushPromises()
   expect(text(app)).toBe('Inzwischen geöffnet')
@@ -161,9 +168,9 @@ it('never shows a late answer for another dictation', async () => {
   const slow = Promise.withResolvers<Response>()
   api.intercept = ({ path }) => (path === '/dictations/slow' ? slow.promise : undefined)
 
-  await select(app, 0)
+  await select(app, 'slow')
   expect(app.find('.dictation-text').exists()).toBe(false)
-  await select(app, 1)
+  await select(app, 'fast')
   slow.resolve(Response.json(dictation('slow', { text: 'Langsam' })))
   await flushPromises()
 
@@ -172,7 +179,7 @@ it('never shows a late answer for another dictation', async () => {
 
 it('says that the API is not reachable and recovers by itself', async () => {
   const { api, app } = await open(dictation('a', { text: 'Bleibt lesbar' }))
-  await select(app, 0)
+  await select(app, 'a')
 
   api.intercept = () => Promise.resolve(new Response(null, { status: 502 }))
   await poll()
@@ -188,7 +195,7 @@ it('tries again if a dictation could not be loaded', async () => {
   const { api, app } = await open(dictation('a', { text: 'Im zweiten Versuch' }))
   api.intercept = ({ path }) =>
     path === '/dictations/a' ? Promise.resolve(new Response(null, { status: 500 })) : undefined
-  await select(app, 0)
+  await select(app, 'a')
   expect(app.get('[role=alert]').text()).toContain('Die API meldet einen Fehler (500).')
 
   api.intercept = () => undefined

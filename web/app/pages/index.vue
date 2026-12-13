@@ -5,25 +5,19 @@ const { dictations, error } = useDictation()
 </script>
 
 <template>
-  <main>
-    <button type="button" class="primary" @click="navigateTo('/neu')">
-      <span class="new-dictation-icon" aria-hidden="true"></span>
-      Neues Diktat
-    </button>
+  <main class="dictations-page">
     <p v-if="error" class="error" role="alert">
       {{ error }} Der nächste Versuch startet automatisch.
     </p>
-    <DictationList
-      :dictations="dictations"
-      :selected-id="null"
-      @select="(id) => navigateTo(`/diktate/${id}`)"
-    />
+    <DictationList :dictations="dictations" />
   </main>
 </template>
 
 <style scoped>
-.new-dictation-icon::before {
-  content: '+';
-  margin-inline-end: var(--space-1);
+.dictations-page {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-5);
 }
 </style>

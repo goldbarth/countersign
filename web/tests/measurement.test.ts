@@ -59,20 +59,17 @@ function setVisibility(state: DocumentVisibilityState) {
   document.dispatchEvent(new Event('visibilitychange'))
 }
 
-async function open(...dictations: DictationDetails[]) {
-  const api = new FakeApi(dictations)
-  const app = mountPages()
+async function open(first: DictationDetails, ...others: DictationDetails[]) {
+  const api = new FakeApi([first, ...others])
+  const app = mountPages(`/diktate/${first.id}`)
   await flushPromises()
-  await select(app, 0)
   return { api, app }
 }
 
 type App = Awaited<ReturnType<typeof open>>['app']
 
-async function select(app: App, index: number) {
-  if (!app.find('nav[aria-label="Diktate"]').exists()) await app.goTo('/')
-  await app.findAll('nav li button')[index]!.trigger('click')
-  await flushPromises()
+async function select(app: App, id: string) {
+  await app.goTo(`/diktate/${id}`)
 }
 
 async function pass(milliseconds: number) {
@@ -119,8 +116,8 @@ it('starts the review time when the suggestions appear, not with the dictation',
 })
 
 it.each([
-  ['another dictation is open', (app: App) => select(app, 1), (app: App) => select(app, 0)],
-  ['a new dictation is entered', (app: App) => app.goTo('/neu'), (app: App) => select(app, 0)],
+  ['another dictation is open', (app: App) => select(app, 'other'), (app: App) => select(app, 'd')],
+  ['a new dictation is entered', (app: App) => app.goTo('/neu'), (app: App) => select(app, 'd')],
   [
     'the window is not visible',
     async () => setVisibility('hidden'),

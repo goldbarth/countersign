@@ -16,8 +16,12 @@ it('marks the dictations of a review test in the list', async () => {
   const app = mountPages()
   await flushPromises()
 
-  const items = app.findAll('nav li').map((item) => item.text())
-  expect(items[0]).toMatch(/Testdiktat.*bereit/)
-  expect(items[1]).toMatch(/Testdiktat.*geprüft/)
-  expect(items[2]).not.toContain('Testdiktat')
+  function rowText(id: string) {
+    const link = app.get(`nav a[href="/diktate/${id}"]`)
+    return link.element.closest('li')?.textContent ?? ''
+  }
+
+  expect(rowText('test')).toMatch(/Testdiktat.*bereit/)
+  expect(rowText('reviewed')).toMatch(/Testdiktat.*geprüft/)
+  expect(rowText('normal')).not.toContain('Testdiktat')
 })

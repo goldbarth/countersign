@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 
+const route = useRoute()
+
 // Only saves waiting time later. If it fails, the app still works, so a warning is enough.
 async function loadModel() {
   try {
@@ -18,6 +20,11 @@ onMounted(() => {
 
 <template>
   <NuxtLayout>
+    <template #actions>
+      <NuxtLink v-if="route.path === '/'" to="/neu" class="button-primary"
+        >+ Neues Diktat
+      </NuxtLink>
+    </template>
     <NuxtPage />
   </NuxtLayout>
 </template>
@@ -71,6 +78,23 @@ button.primary:not(:disabled) {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+.button-primary {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  border-color: var(--project-surface);
+  background: var(--project-surface);
+  color: var(--project-text);
+}
+
+.button-primary:hover {
+  background: var(--project-inset);
+  border-color: var(--project-line);
 }
 
 h1,
