@@ -36,6 +36,11 @@ public sealed class CreateDictationEndpoint(AppDbContext database)
                 dictation.Status,
                 dictation.CreatedAt,
                 dictation.ReviewedAt,
+                dictation.Text.Length > 160
+                    ? dictation.Text[..160]
+                    : dictation.Text,
+                SuggestionCount: null,
+                CloseReviewCount: null,
                 IsTest: false),
             StatusCodes.Status202Accepted,
             ct);

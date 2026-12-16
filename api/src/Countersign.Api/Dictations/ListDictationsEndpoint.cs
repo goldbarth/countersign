@@ -1,4 +1,5 @@
 using Countersign.Api.Data;
+using Countersign.Api.Suggestions;
 using FastEndpoints;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,16 +17,44 @@ public sealed class ListDictationsEndpoint(AppDbContext database)
 
     public override async Task HandleAsync(CancellationToken ct)
     {
-        var dictations = await database.Dictations
+        var rows = await database.Dictations
             .OrderByDescending(dictation => dictation.CreatedAt)
             .ThenByDescending(dictation => dictation.Id)
-            .Select(dictation => new DictationSummary(
+            .Select(dictation => new
+            {
                 dictation.Id,
                 dictation.Status,
                 dictation.CreatedAt,
                 dictation.ReviewedAt,
-                dictation.ReviewTestId != null))
+                TextPreview = dictation.Text.Length > 160
+                    ? dictation.Text.Substring(0, 160)
+                    : dictation.Text,
+                IsTest = dictation.ReviewTestId != null,
+                Suggestions = dictation.Suggestions
+                    .Select(suggestion => new { suggestion.Confidence, suggestion.FactCheck })
+                    .ToList(),
+            })
             .ToListAsync(ct);
+
+        var dictations = rows.Select(row =>
+        {
+            var isReady = row.Status == DictationStatus.Ready;
+
+            return new DictationSummary(
+                row.Id,
+                row.Status,
+                row.CreatedAt,
+                row.ReviewedAt,
+                row.TextPreview,
+                SuggestionCount: isReady ? row.Suggestions.Count : null,
+                CloseReviewCount: isReady
+                    ? row.Suggestions.Count(suggestion =>
+                        suggestion.FactCheck.Status == FactCheckStatus.Unsupported
+                        || suggestion.Confidence < 0.90)
+                    : null,
+                IsTest: row.IsTest);
+        }).ToList();
+
         await Send.OkAsync(dictations, ct);
     }
 }

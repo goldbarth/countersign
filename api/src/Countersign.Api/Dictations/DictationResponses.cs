@@ -9,6 +9,9 @@ public sealed record DictationSummary(
     DictationStatus Status,
     DateTimeOffset CreatedAt,
     DateTimeOffset? ReviewedAt,
+    string TextPreview,
+    int? SuggestionCount,
+    int? CloseReviewCount,
     bool IsTest);
 
 /// <param name="IsTest">Whether it belongs to a review test.</param>

@@ -9,6 +9,11 @@
 - Add a shared page layout with the Countersign wordmark, a new-dictation button, and a notice bar that identifies the data as synthetic and names the local Ollama model.
 - Add Countersign icons for browser tabs and home-screen shortcuts.
 
+#### API
+
+- Return a text preview of up to 160 characters for each dictation in the list.
+  For ready dictations, include the total number of suggestions and the number requiring closer review.
+
 ### Changed
 [CHANGELOG.md](CHANGELOG.md)
 #### Web
