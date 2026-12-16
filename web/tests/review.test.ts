@@ -637,7 +637,10 @@ it('covers the whole way from a new dictation to the saved review', async () => 
   await flushPromises()
 
   await app.get('textarea').setValue('Ramipril 5 mg, kein Fieber.')
+  await app.get('input[type=checkbox]').setValue(true)
   await app.get('form').trigger('submit')
+  await flushPromises()
+  await app.get('nav a[href="/diktate/new"]').trigger('click')
   await flushPromises()
   expect(app.get('.suggestions').text()).toContain('Das Diktat wartet auf die Extraktion.')
 

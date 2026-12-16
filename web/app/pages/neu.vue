@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { onActivated, onDeactivated } from 'vue'
-import type { DictationSummary } from '../utils/api'
 
 definePageMeta({ keepalive: true })
 
@@ -12,8 +11,8 @@ onDeactivated(() => {
   active = false
 })
 
-function onCreated(dictation: DictationSummary) {
-  if (active) return navigateTo(`/diktate/${dictation.id}`)
+function onCreated() {
+  if (active) return navigateTo('/')
 }
 </script>
 

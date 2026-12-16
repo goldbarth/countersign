@@ -28,6 +28,55 @@ test('shows the dictation review at /diktate/1', async ({ page, goto }) => {
   await expect(page.getByText(example.text, { exact: true })).toBeVisible()
 })
 
+test('only sends a confirmed, non-empty dictation with Ctrl+Enter and returns to /', async ({
+  page,
+  goto,
+}) => {
+  const example = dictation('1', { text: 'Kein Fieber.', status: 'waiting' })
+  const sent: unknown[] = []
+  await page.route('**/api/dictations', (route) => {
+    if (route.request().method() === 'POST') {
+      sent.push(route.request().postDataJSON())
+      return route.fulfill({ status: 202, json: example })
+    }
+    return route.fulfill({ json: [example] })
+  })
+
+  await goto('/neu', { waitUntil: 'hydration' })
+
+  const textarea = page.getByRole('textbox', { name: 'Neues Diktat' })
+  const checkbox = page.getByRole('checkbox')
+  const button = page.getByRole('button', { name: /Diktat senden/ })
+  const status = page.locator('form').getByRole('status')
+
+  await expect(button).toBeDisabled()
+  await expect(status).toHaveText('Erst Text eingeben und bestätigen.')
+  await textarea.press('Control+Enter')
+  expect(sent).toEqual([])
+
+  await checkbox.check()
+  await textarea.fill('   ')
+  await expect(button).toBeDisabled()
+  await expect(status).toHaveText('Erst Text eingeben.')
+  await checkbox.press('Control+Enter')
+  expect(sent).toEqual([])
+
+  await checkbox.uncheck()
+  await textarea.fill(example.text)
+  await expect(button).toBeDisabled()
+  await expect(status).toHaveText('Erst bestätigen.')
+  await textarea.press('Control+Enter')
+  expect(sent).toEqual([])
+
+  await checkbox.check()
+  await expect(button).toBeEnabled()
+  await expect(status).toHaveText('Bereit zum Senden.')
+  await checkbox.press('Control+Enter')
+
+  await expect(page).toHaveURL(new URL('/', page.url()).href)
+  expect(sent).toEqual([{ text: example.text }])
+})
+
 /* routing: index -> dictation -> browser-back -> index */
 test('shows only the index form at / after browser-back', async ({ page, goto }) => {
   const example = dictation('1')

@@ -9,7 +9,7 @@
 - Add a shared page layout with the Countersign wordmark, a new-dictation button, and a notice bar that identifies the data as synthetic and names the local Ollama model.
 
 ### Changed
-
+[CHANGELOG.md](CHANGELOG.md)
 #### Web
 
 - Use the shared color tokens and locally hosted IBM Plex fonts, with the light theme as the default.
@@ -19,6 +19,10 @@
   The browser Back button returns to the list after opening a dictation from it.
 - Share dictation loading and polling between pages, and stop polling when a page is no longer active.
 - Group dictations by review state on the start page, show counts and mark test dictations.
+- Show a sample dictation and require non-empty text and confirmation that the dictation is synthetic before sending.
+  The form explains which conditions are missing and supports Ctrl+Enter under the same conditions as the send button.
+  After a successful submission, return to the dictation list.
+- Use shared typography and spacing tokens in the new-dictation form and align the sample and confirmation boxes with the text area.
 
 ## 1.0.0 - 2026-11-30
 

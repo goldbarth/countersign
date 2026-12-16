@@ -44,7 +44,7 @@ Danach kann ich mit einem anderen Testsatz erneut messen.
 | [#2](https://github.com/goldbarth/countersign/issues/2) | Gemeinsamer Seitenrahmen mit Hinweisleiste und Kopfzeile | ☑ Erledigt |
 | [#3](https://github.com/goldbarth/countersign/issues/3) | Einzelne Seiten statt einer gemeinsamen Ansicht | ☑ Erledigt  |
 | [#4](https://github.com/goldbarth/countersign/issues/4) | Seite für alle Diktate | ☑ Erledigt |
-| [#5](https://github.com/goldbarth/countersign/issues/5) | Seite für neue Diktate | ☐ Offen |
+| [#5](https://github.com/goldbarth/countersign/issues/5) | Seite für neue Diktate | ☑ Erledigt|
 | [#6](https://github.com/goldbarth/countersign/issues/6) | Prüfansicht: Grundlayout und Fallkopf | ☐ Offen |
 | [#7](https://github.com/goldbarth/countersign/issues/7) | Prüfansicht: Diktatblatt mit Textmarkierungen | ☐ Offen |
 | [#8](https://github.com/goldbarth/countersign/issues/8) | Prüfansicht: Vorschlagskarte | ☐ Offen |

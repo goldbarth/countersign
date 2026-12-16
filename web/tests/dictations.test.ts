@@ -97,34 +97,48 @@ it('updates the status by itself and shows all suggestions at once', async () =>
   expect(rowText(app, 'a')).toContain('bereit')
 })
 
-it('sends a new dictation and opens it', async () => {
+it('explains why sending is disabled and only sends with Ctrl+Enter when allowed', async () => {
   const { api, app } = await open()
 
   await app.goTo('/neu')
-  await app.get('textarea').setValue('Kein Fieber.')
-  await app.get('form').trigger('submit')
+  const textarea = app.get('textarea')
+  const checkbox = app.get<HTMLInputElement>('input[type=checkbox]')
+  const button = app.get<HTMLButtonElement>('button[type=submit]')
+  const status = app.get('form [role=status]')
+  const shortcut = { key: 'Enter', ctrlKey: true }
+
+  expect(button.element.disabled).toBe(true)
+  expect(status.text()).toBe('Erst Text eingeben und bestätigen.')
+  await textarea.trigger('keydown', shortcut)
+  expect(api.sent('/dictations')).toEqual([])
+
+  await checkbox.setValue(true)
+  await textarea.setValue('   ')
+  expect(button.element.disabled).toBe(true)
+  expect(status.text()).toBe('Erst Text eingeben.')
+  await checkbox.trigger('keydown', shortcut)
+  expect(api.sent('/dictations')).toEqual([])
+
+  await checkbox.setValue(false)
+  await textarea.setValue('Kein Fieber.')
+  expect(button.element.disabled).toBe(true)
+  expect(status.text()).toBe('Erst bestätigen.')
+  await textarea.trigger('keydown', shortcut)
+  expect(api.sent('/dictations')).toEqual([])
+
+  await checkbox.setValue(true)
+  expect(button.element.disabled).toBe(false)
+  expect(status.text()).toBe('Bereit zum Senden.')
+  await checkbox.trigger('keydown', shortcut)
   await flushPromises()
 
   expect(api.sent('/dictations').map((request) => request.body)).toEqual([{ text: 'Kein Fieber.' }])
-  expect(text(app)).toBe('Kein Fieber.')
-
-  await app.goTo('/')
+  expect(app.currentPath()).toBe('/')
   expect(rowText(app, 'new')).toContain('wartend')
 
   await app.get('header a[href="/neu"]').trigger('click')
   expect(app.get('textarea').element.value).toBe('')
-})
-
-it('does not send an empty dictation', async () => {
-  const { api, app } = await open()
-
-  await app.goTo('/neu')
-  await app.get('textarea').setValue(' \n ')
-  await app.get('form').trigger('submit')
-  await flushPromises()
-
-  expect(app.get('form [role=alert]').text()).toBe('Das Diktat ist leer.')
-  expect(api.sent('/dictations')).toEqual([])
+  expect(app.get<HTMLInputElement>('input[type=checkbox]').element.checked).toBe(false)
 })
 
 it('keeps the text if a new dictation cannot be sent', async () => {
@@ -134,6 +148,7 @@ it('keeps the text if a new dictation cannot be sent', async () => {
 
   await app.goTo('/neu')
   await app.get('textarea').setValue('Kein Fieber.')
+  await app.get('input[type=checkbox]').setValue(true)
   await app.get('form').trigger('submit')
   await flushPromises()
   expect(app.get('form [role=alert]').text()).toContain('Die API ist nicht erreichbar.')
@@ -150,6 +165,7 @@ it('sends a new dictation only once and does not leave a dictation opened meanwh
 
   await app.goTo('/neu')
   await app.get('textarea').setValue('Kein Fieber.')
+  await app.get('input[type=checkbox]').setValue(true)
   await app.get('form').trigger('submit')
   await app.get('form').trigger('submit')
   expect(api.sent('/dictations')).toHaveLength(1)
