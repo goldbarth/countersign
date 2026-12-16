@@ -1,8 +1,8 @@
-using Countersign.Api.Dictations;
-using Countersign.Api.Suggestions;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Countersign.Api.Dictations;
+using Countersign.Api.Suggestions;
 using Xunit;
 
 namespace Countersign.Api.Tests;
