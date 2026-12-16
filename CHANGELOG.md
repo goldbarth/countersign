@@ -13,6 +13,8 @@
 
 - Return a text preview of up to 160 characters for each dictation in the list.
   For ready dictations, include the total number of suggestions and the number requiring closer review.
+- Return `queue_position` in dictation list and detail responses.
+  Position `1` means the dictation is next for extraction, and the field is `null` for dictations in any status other than waiting.
 
 ### Changed
 [CHANGELOG.md](CHANGELOG.md)

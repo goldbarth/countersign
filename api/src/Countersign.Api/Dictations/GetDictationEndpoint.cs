@@ -18,21 +18,32 @@ public sealed class GetDictationEndpoint(AppDbContext database)
     public override async Task HandleAsync(CancellationToken ct)
     {
         var id = Route<Guid>("id");
-        var dictation = await database.Dictations
+        var result = await database.Dictations
             .AsNoTracking()
             .Include(dictation => dictation.Suggestions.OrderBy(suggestion => suggestion.Position))
             .ThenInclude(suggestion => suggestion.Review)
-            .SingleOrDefaultAsync(dictation => dictation.Id == id, ct);
-        if (dictation is null)
+            .Select(dictation => new
+            {
+                Dictation = dictation,
+                QueuePosition = dictation.Status == DictationStatus.Waiting
+                    ? (int?)(1 + database.Dictations.Count(other =>
+                        other.Status == DictationStatus.Waiting
+                        && (other.CreatedAt < dictation.CreatedAt
+                            || (other.CreatedAt == dictation.CreatedAt
+                                && other.Id.CompareTo(dictation.Id) < 0))))
+                    : null,
+            })
+            .SingleOrDefaultAsync(row => row.Dictation.Id == id, ct);
+        if (result is null)
         {
             await Send.NotFoundAsync(ct);
             return;
         }
 
-        await Send.OkAsync(ToDetails(dictation), ct);
+        await Send.OkAsync(ToDetails(result.Dictation, result.QueuePosition), ct);
     }
 
-    private static DictationDetails ToDetails(Dictation dictation) => new(
+    private static DictationDetails ToDetails(Dictation dictation, int? queuePosition) => new(
         dictation.Id,
         dictation.Status,
         dictation.CreatedAt,
@@ -49,7 +60,8 @@ public sealed class GetDictationEndpoint(AppDbContext database)
                 suggestion.Confidence,
                 suggestion.FactCheck,
                 ToResponse(suggestion.Review)))]
-            : null);
+            : null,
+        queuePosition);
 
     private static ReviewResponse? ToResponse(Review? review) =>
         review is null ? null : new ReviewResponse(review.Decision, review.Entry);

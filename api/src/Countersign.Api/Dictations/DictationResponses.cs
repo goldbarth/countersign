@@ -12,7 +12,8 @@ public sealed record DictationSummary(
     string TextPreview,
     int? SuggestionCount,
     int? CloseReviewCount,
-    bool IsTest);
+    bool IsTest,
+    int? QueuePosition = null);
 
 /// <param name="IsTest">Whether it belongs to a review test.</param>
 /// <param name="Suggestions">Null until the dictation is ready. Empty if nothing was found.</param>
@@ -25,7 +26,8 @@ public sealed record DictationDetails(
     string Text,
     string? Error,
     string? Model,
-    IReadOnlyList<SuggestionResponse>? Suggestions);
+    IReadOnlyList<SuggestionResponse>? Suggestions,
+    int? QueuePosition);
 
 /// <param name="Entry">As extracted. A correction is in <paramref name="Review"/>.</param>
 public sealed record SuggestionResponse(

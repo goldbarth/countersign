@@ -157,6 +157,82 @@ public sealed class DictationEndpointTests
         });
     }
 
+    [DatabaseFact]
+    public async Task List_and_details_return_queue_positions_for_waiting_dictations()
+    {
+        await using var database = await TestDatabase.CreateAsync();
+        using var client = database.CreateClient();
+
+        var createdAt = new DateTimeOffset(2026, 12, 16, 10, 0, 0, TimeSpan.Zero);
+        var first = new Dictation
+        {
+            Text = "Erstes Diktat.",
+            CreatedAt = createdAt,
+            Status = DictationStatus.Waiting,
+        };
+        var second = new Dictation
+        {
+            Text = "Zweites Diktat.",
+            CreatedAt = createdAt.AddMinutes(1),
+            Status = DictationStatus.Waiting,
+        };
+
+        await database.ChangeAsync(context =>
+        {
+            context.AddRange(first, second);
+            return context.SaveChangesAsync();
+        });
+
+        var list = await client.GetFromJsonAsync<JsonElement[]>(Dictations);
+
+        Assert.NotNull(list);
+        var byId = list.ToDictionary(item => item.GetProperty("id").GetGuid());
+
+        var details = await client.GetFromJsonAsync<JsonElement>(
+            new Uri($"/dictations/{second.Id}", UriKind.Relative));
+
+        Assert.True(details.TryGetProperty("queue_position", out var detailPosition),
+            "The detail response is missing queue_position.");
+        Assert.Equal(2, detailPosition.GetInt32());
+
+        Assert.True(byId[first.Id].TryGetProperty("queue_position", out var firstPosition),
+            "The response is missing queue_position.");
+        Assert.Equal(1, firstPosition.GetInt32());
+        Assert.Equal(2, byId[second.Id].GetProperty("queue_position").GetInt32());
+    }
+
+    [DatabaseTheory]
+    [InlineData(DictationStatus.Running)]
+    [InlineData(DictationStatus.Ready)]
+    [InlineData(DictationStatus.Failed)]
+    public async Task List_and_details_return_null_queue_position_for_non_waiting_dictations(
+        DictationStatus status)
+    {
+        await using var database = await TestDatabase.CreateAsync();
+        using var client = database.CreateClient();
+        var dictation = new Dictation
+        {
+            Text = "Diktat.",
+            Status = status,
+            CreatedAt = DateTimeOffset.UtcNow,
+        };
+
+        await database.ChangeAsync(context =>
+        {
+            context.Add(dictation);
+            return context.SaveChangesAsync();
+        });
+
+        var list = await client.GetFromJsonAsync<JsonElement[]>(Dictations);
+        Assert.NotNull(list);
+        var item = Assert.Single(list);
+        Assert.Equal(JsonValueKind.Null, item.GetProperty("queue_position").ValueKind);
+
+        var details = await client.GetFromJsonAsync<JsonElement>(
+            new Uri($"/dictations/{dictation.Id}", UriKind.Relative));
+        Assert.Equal(JsonValueKind.Null, details.GetProperty("queue_position").ValueKind);
+    }
+
     [DatabaseTheory]
     [InlineData(null)]
     [InlineData("")]

@@ -47,7 +47,7 @@ Danach kann ich mit einem anderen Testsatz erneut messen.
 | [#5](https://github.com/goldbarth/countersign/issues/5) | Seite für neue Diktate | ☑ Erledigt |
 | [#26](https://github.com/goldbarth/countersign/issues/26) | Alte Farb- und Schriftvariablen in allen Komponenten ersetzen | ☐ Offen |
 | [#15](https://github.com/goldbarth/countersign/issues/15) | Diktatliste: Textvorschau und Anzahl der Vorschläge | ☑ Erledigt |
-| [#23](https://github.com/goldbarth/countersign/issues/23) | API: Warteschlangenposition für wartende Diktate | ☐ Offen |
+| [#23](https://github.com/goldbarth/countersign/issues/23) | API: Warteschlangenposition für wartende Diktate | ☑ Erledigt |
 | [#24](https://github.com/goldbarth/countersign/issues/24) | Seite für alle Diktate vervollständigen | ☐ Offen |
 | [#25](https://github.com/goldbarth/countersign/issues/25) | Seite für neue Diktate vervollständigen | ☐ Offen |
 | [#6](https://github.com/goldbarth/countersign/issues/6) | Prüfansicht: Grundlayout und Fallkopf | ☐ Offen |
