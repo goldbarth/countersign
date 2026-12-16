@@ -66,6 +66,7 @@ export interface DictationBase {
   status: 'waiting' | 'running' | 'ready' | 'failed'
   created_at: string
   reviewed_at: string | null
+  queue_position: number | null
   /** Whether it belongs to a test with planted errors (docs/messung.md). */
   is_test: boolean
 }

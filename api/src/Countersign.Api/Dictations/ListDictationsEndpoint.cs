@@ -36,6 +36,12 @@ public sealed class ListDictationsEndpoint(AppDbContext database)
             })
             .ToListAsync(ct);
 
+        var queuePositions = rows
+            .Where(row => row.Status == DictationStatus.Waiting)
+            .Reverse()
+            .Select((row, index) => (row.Id, Position: index + 1))
+            .ToDictionary(item => item.Id, item => item.Position);
+
         var dictations = rows.Select(row =>
         {
             var isReady = row.Status == DictationStatus.Ready;
@@ -52,7 +58,10 @@ public sealed class ListDictationsEndpoint(AppDbContext database)
                         suggestion.FactCheck.Status == FactCheckStatus.Unsupported
                         || suggestion.Confidence < 0.90)
                     : null,
-                IsTest: row.IsTest);
+                IsTest: row.IsTest,
+                QueuePosition: queuePositions.TryGetValue(row.Id, out var position)
+                    ? position
+                    : null);
         }).ToList();
 
         await Send.OkAsync(dictations, ct);
