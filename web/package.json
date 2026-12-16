@@ -12,7 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:routing": "playwright test tests/routing.spec.ts"
+    "test:routing": "playwright test tests/routing.spec.ts tests/review-form.spec.ts tests/new-dictation-colors.spec.ts"
   },
   "dependencies": {
     "@nuxt/test-utils": "^4.5.0",

@@ -16,9 +16,9 @@ defineProps<{
 .example {
   margin: 0;
   padding: var(--space-4) var(--space-5);
-  border: 1px solid #cfd6d3;
-  border-radius: 4px;
-  background: #f4f6f5;
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
 }
 
 .example__label {
