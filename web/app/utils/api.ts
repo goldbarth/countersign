@@ -61,7 +61,7 @@ export interface Suggestion {
   review: Review | null
 }
 
-export interface DictationSummary {
+export interface DictationBase {
   id: string
   status: 'waiting' | 'running' | 'ready' | 'failed'
   created_at: string
@@ -70,7 +70,13 @@ export interface DictationSummary {
   is_test: boolean
 }
 
-export interface DictationDetails extends DictationSummary {
+export interface DictationSummary extends DictationBase {
+  text_preview: string
+  suggestion_count: number | null
+  close_review_count: number | null
+}
+
+export interface DictationDetails extends DictationBase {
   text: string
   error: string | null
   model: string | null

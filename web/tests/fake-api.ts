@@ -1,6 +1,7 @@
 import type { VueWrapper } from '@vue/test-utils'
 import { vi } from 'vitest'
 import type { DictationDetails, DictationSummary } from '../app/utils/api'
+import { needsAttention } from '../app/utils/suggestions'
 import { dictation } from './fixtures'
 
 interface Request {
@@ -73,8 +74,19 @@ export class FakeApi {
 }
 
 function summary(dictation: DictationDetails): DictationSummary {
-  const { id, status, created_at, reviewed_at, is_test } = dictation
-  return { id, status, created_at, reviewed_at, is_test }
+  const { id, status, created_at, reviewed_at, is_test, text, suggestions } = dictation
+  const readySuggestions = status === 'ready' ? (suggestions ?? []) : null
+
+  return {
+    id,
+    status,
+    created_at,
+    reviewed_at,
+    is_test,
+    text_preview: Array.from(text).slice(0, 160).join(''),
+    suggestion_count: readySuggestions?.length ?? null,
+    close_review_count: readySuggestions?.filter(needsAttention).length ?? null,
+  }
 }
 
 /** Finds a visible button by its text. */
