@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/countersign-wordmark-on-dark.svg">
-  <img alt="Countersign" src="docs/assets/countersign-wordmark-on-light.svg" width="380">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark/countersign-wordmark-on-dark.svg">
+  <img alt="Countersign" src="docs/assets/wordmark/countersign-wordmark-on-light.svg" width="380">
 </picture>
 
 Turns German medical dictations into structured suggestions that a person checks against the text.
@@ -17,7 +17,7 @@ In the review interface, you can check each suggestion against the original text
 
 </div>
 
-![Review interface mockup with highlighted dictation text and a selected medication suggestion](docs/assets/countersign-pruefansicht.png)
+![Review interface mockup with highlighted dictation text and a selected medication suggestion](docs/assets/mockups/countersign-pruefansicht.png)
 
 *Proposed review interface. The dose, frequency and duration for prednisolone can be checked directly against the highlighted passage in the dictation.*
 

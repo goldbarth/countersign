@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/countersign-wordmark-on-dark.svg">
-  <img alt="Countersign" src="docs/assets/countersign-wordmark-on-light.svg" width="380">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark/countersign-wordmark-on-dark.svg">
+  <img alt="Countersign" src="docs/assets/wordmark/countersign-wordmark-on-light.svg" width="380">
 </picture>
 
 Macht aus deutschen medizinischen Diktaten strukturierte Vorschläge, die ein Mensch am Text prüft.
@@ -17,7 +17,7 @@ In der Prüfansicht lassen sie sich am Originaltext prüfen, ändern oder verwer
 
 </div>
 
-![Zielentwurf der Prüfansicht mit markiertem Originaldiktat und ausgewähltem Medikationsvorschlag](docs/assets/countersign-pruefansicht.png)
+![Zielentwurf der Prüfansicht mit markiertem Originaldiktat und ausgewähltem Medikationsvorschlag](docs/assets/mockups/countersign-pruefansicht.png)
 
 *Zielentwurf der Prüfansicht. Bei Prednisolon sind Dosis, Häufigkeit und Dauer direkt mit der markierten Stelle im Diktat abgleichbar.*
 

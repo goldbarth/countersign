@@ -7,6 +7,7 @@
 #### Web
 
 - Add a shared page layout with the Countersign wordmark, a new-dictation button, and a notice bar that identifies the data as synthetic and names the local Ollama model.
+- Add Countersign icons for browser tabs and home-screen shortcuts.
 
 ### Changed
 [CHANGELOG.md](CHANGELOG.md)

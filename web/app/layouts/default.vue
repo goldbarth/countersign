@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import wordmark from '../../../docs/assets/countersign-wordmark-on-light.svg'
+import wordmark from '../../../docs/assets/wordmark/countersign-wordmark-on-light.svg'
 </script>
 
 <template>
