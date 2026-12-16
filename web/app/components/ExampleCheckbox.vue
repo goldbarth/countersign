@@ -19,11 +19,11 @@ const checked = defineModel<boolean>({ default: false })
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid #cfd6d3;
-  border-radius: 4px;
-  background: #f4f6f5;
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
   font: var(--text-description);
-  color: #1c2321;
+  color: var(--text);
   cursor: pointer;
 }
 
@@ -32,7 +32,7 @@ const checked = defineModel<boolean>({ default: false })
   width: 1rem;
   height: 1rem;
   margin: 0;
-  accent-color: #3f5f55;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 </style>

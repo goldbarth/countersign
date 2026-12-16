@@ -160,7 +160,8 @@ function apply() {
 <style scoped>
 form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
   gap: 0.6rem;
   margin-top: 0.75rem;
 }
@@ -168,17 +169,20 @@ form {
 label {
   display: grid;
   gap: 0.15rem;
-  font-size: 0.875rem;
+  font: var(--text-meta);
+  color: var(--text-tertiary);
 }
 
 input,
 select {
   width: 100%;
+  min-width: 0;
   padding: 0.35rem 0.5rem;
-  border: 1px solid var(--text-tertiary);
-  border-radius: 2px;
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
   background: var(--bg);
-  font-size: 1rem;
+  color: var(--text);
+  font: 400 15px/1.45 var(--font-sans);
 }
 
 .wide {

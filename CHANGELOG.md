@@ -23,6 +23,8 @@
   The form explains which conditions are missing and supports Ctrl+Enter under the same conditions as the send button.
   After a successful submission, return to the dictation list.
 - Use shared typography and spacing tokens in the new-dictation form and align the sample and confirmation boxes with the text area.
+- Style the review change form with shared field and button styles and keep it within the active suggestion card on narrow screens.
+- Use shared theme colors for the example and synthetic-data confirmation boxes on the new-dictation page.
 
 ## 1.0.0 - 2026-11-30
 

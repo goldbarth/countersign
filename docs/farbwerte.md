@@ -12,12 +12,12 @@ Die Verwendungen beziehen sich auf die aktuelle Countersign-Oberfläche.
 | Token | Hell (Standard) | Dunkel | Verwendung in Countersign |
 | --- | --- | --- | --- |
 | `--surface` | `#eaeeed` | `#1a1e1f` | Grundfläche der App und deaktivierte Schaltflächen |
-| `--bg` | `#f4f6f5` | `#141718` | Review-Flächen, Vorschlagskarten und Eingabefelder |
+| `--bg` | `#f4f6f5` | `#141718` | Review-Flächen, Vorschlagskarten, Eingabefelder sowie Beispiel- und Bestätigungsbox |
 | `--text` | `#141718` | `#f5f5f5` | Standardtext und Fehlermeldungen |
 | `--text-secondary` | `#3e4546` | `#cecece` | Zusatztext in der Diktatliste |
-| `--text-tertiary` | `#5f6767` | `#a3a3a3` | Metadaten, deaktivierte Beschriftungen und Rand des Änderungsformulars |
+| `--text-tertiary` | `#5f6767` | `#a3a3a3` | Metadaten, deaktivierte Beschriftungen und Feldbeschriftungen im Änderungsformular |
 | `--line` | `#a9b3b0` | `#46514e` | Rahmen und Trennlinien |
-| `--accent` | `#0d6457` | `#71e2ca` | Auswahl in der Diktatliste, aktive Karte und aktive Textstelle, Hover-Rahmen bei Schaltflächen |
+| `--accent` | `#0d6457` | `#71e2ca` | Auswahl in der Diktatliste, aktive Karte und aktive Textstelle, Hover-Rahmen bei Schaltflächen und Bestätigungs-Checkbox |
 | `--focus` | `var(--accent)` | `var(--accent)` | Sichtbarer Fokusrahmen bei Tastaturbedienung |
 | `--project-surface` | `#0e3c36` | `#0e3c36` | Fläche und Rand primärer Schaltflächen |
 | `--project-text` | `#f5f5f5` | `#f5f5f5` | Beschriftung primärer Schaltflächen |
