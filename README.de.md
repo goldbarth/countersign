@@ -42,20 +42,26 @@ Danach kann ich mit einem anderen Testsatz erneut messen.
 | --- | --- | --- |
 | [#1](https://github.com/goldbarth/countersign/issues/1) | Design-Tokens und Schriften einbinden | ☑ Erledigt |
 | [#2](https://github.com/goldbarth/countersign/issues/2) | Gemeinsamer Seitenrahmen mit Hinweisleiste und Kopfzeile | ☑ Erledigt |
-| [#3](https://github.com/goldbarth/countersign/issues/3) | Einzelne Seiten statt einer gemeinsamen Ansicht | ☑ Erledigt  |
+| [#3](https://github.com/goldbarth/countersign/issues/3) | Einzelne Seiten statt einer gemeinsamen Ansicht | ☑ Erledigt |
 | [#4](https://github.com/goldbarth/countersign/issues/4) | Seite für alle Diktate | ☑ Erledigt |
-| [#5](https://github.com/goldbarth/countersign/issues/5) | Seite für neue Diktate | ☑ Erledigt|
+| [#5](https://github.com/goldbarth/countersign/issues/5) | Seite für neue Diktate | ☑ Erledigt |
+| [#26](https://github.com/goldbarth/countersign/issues/26) | Alte Farb- und Schriftvariablen in allen Komponenten ersetzen | ☐ Offen |
+| [#15](https://github.com/goldbarth/countersign/issues/15) | Diktatliste: Textvorschau und Anzahl der Vorschläge | ☐ Offen |
+| [#23](https://github.com/goldbarth/countersign/issues/23) | API: Warteschlangenposition für wartende Diktate | ☐ Offen |
+| [#24](https://github.com/goldbarth/countersign/issues/24) | Seite für alle Diktate vervollständigen | ☐ Offen |
+| [#25](https://github.com/goldbarth/countersign/issues/25) | Seite für neue Diktate vervollständigen | ☐ Offen |
 | [#6](https://github.com/goldbarth/countersign/issues/6) | Prüfansicht: Grundlayout und Fallkopf | ☐ Offen |
 | [#7](https://github.com/goldbarth/countersign/issues/7) | Prüfansicht: Diktatblatt mit Textmarkierungen | ☐ Offen |
 | [#8](https://github.com/goldbarth/countersign/issues/8) | Prüfansicht: Vorschlagskarte | ☐ Offen |
 | [#9](https://github.com/goldbarth/countersign/issues/9) | Prüfansicht: Drei Entscheidungsoptionen | ☐ Offen |
+| [#28](https://github.com/goldbarth/countersign/issues/28) | Prüfansicht: Formular zum Ändern von Vorschlägen gestalten | ☐ Offen |
 | [#10](https://github.com/goldbarth/countersign/issues/10) | Prüfansicht: Markierung für offene Vorschläge | ☐ Offen |
 | [#11](https://github.com/goldbarth/countersign/issues/11) | Prüfansicht: Fixierte Leiste zum Gegenzeichnen | ☐ Offen |
 | [#12](https://github.com/goldbarth/countersign/issues/12) | Prüfansicht: Hinweis zur KI-Herkunft | ☐ Offen |
 | [#13](https://github.com/goldbarth/countersign/issues/13) | Prüfansicht: Wartend, in Bearbeitung, fehlgeschlagen | ☐ Offen |
-| [#14](https://github.com/goldbarth/countersign/issues/14) | Prüfansicht: Gegengezeichnet | ☐ Offen |
-| [#15](https://github.com/goldbarth/countersign/issues/15) | Diktatliste: Textvorschau und Anzahl der Vorschläge | ☐ Offen |
+| [#27](https://github.com/goldbarth/countersign/issues/27) | Fehler- und Lademeldungen an das Design anpassen | ☐ Offen |
 | [#16](https://github.com/goldbarth/countersign/issues/16) | Zeitstempel pro Entscheidung speichern | ☐ Offen |
+| [#14](https://github.com/goldbarth/countersign/issues/14) | Prüfansicht: Gegengezeichnet | ☐ Offen |
 
 [GitHub-Meilenstein öffnen](https://github.com/goldbarth/countersign/milestone/1)
 

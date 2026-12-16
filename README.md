@@ -45,20 +45,26 @@ After that, I can measure it again with a different test set.
 | --- | --- | --- |
 | [#1](https://github.com/goldbarth/countersign/issues/1) | Add design tokens and fonts | ☑ Done |
 | [#2](https://github.com/goldbarth/countersign/issues/2) | Page frame with notice bar and header | ☑ Done |
-| [#3](https://github.com/goldbarth/countersign/issues/3) | Pages instead of a single view | ☑ Done  |
+| [#3](https://github.com/goldbarth/countersign/issues/3) | Pages instead of a single view | ☑ Done |
 | [#4](https://github.com/goldbarth/countersign/issues/4) | Page: All dictations | ☑ Done |
-| [#5](https://github.com/goldbarth/countersign/issues/5) | Page: New dictation | ☑ Done|
+| [#5](https://github.com/goldbarth/countersign/issues/5) | Page: New dictation | ☑ Done |
+| [#26](https://github.com/goldbarth/countersign/issues/26) | Replace the old color and font variables in all components | ☐ Open |
+| [#15](https://github.com/goldbarth/countersign/issues/15) | Dictation list: text preview and suggestion counts | ☐ Open |
+| [#23](https://github.com/goldbarth/countersign/issues/23) | API: queue position for waiting dictations | ☐ Open |
+| [#24](https://github.com/goldbarth/countersign/issues/24) | All dictations: complete the page | ☐ Open |
+| [#25](https://github.com/goldbarth/countersign/issues/25) | New dictation: complete the page | ☐ Open |
 | [#6](https://github.com/goldbarth/countersign/issues/6) | Review: base layout and case header | ☐ Open |
 | [#7](https://github.com/goldbarth/countersign/issues/7) | Review: dictation sheet with highlighter | ☐ Open |
 | [#8](https://github.com/goldbarth/countersign/issues/8) | Review: suggestion card | ☐ Open |
 | [#9](https://github.com/goldbarth/countersign/issues/9) | Review: decision as a three-way choice | ☐ Open |
+| [#28](https://github.com/goldbarth/countersign/issues/28) | Review: update the form for editing suggestions | ☐ Open |
 | [#10](https://github.com/goldbarth/countersign/issues/10) | Review: marker for open suggestions | ☐ Open |
 | [#11](https://github.com/goldbarth/countersign/issues/11) | Review: sticky bar for countersigning | ☐ Open |
 | [#12](https://github.com/goldbarth/countersign/issues/12) | Review: AI origin line | ☐ Open |
 | [#13](https://github.com/goldbarth/countersign/issues/13) | Review: waiting, running, failed | ☐ Open |
-| [#14](https://github.com/goldbarth/countersign/issues/14) | Review: countersigned | ☐ Open |
-| [#15](https://github.com/goldbarth/countersign/issues/15) | Dictation list: text preview and suggestion counts | ☐ Open |
+| [#27](https://github.com/goldbarth/countersign/issues/27) | Restyle error and loading messages | ☐ Open |
 | [#16](https://github.com/goldbarth/countersign/issues/16) | Store a timestamp per decision | ☐ Open |
+| [#14](https://github.com/goldbarth/countersign/issues/14) | Review: countersigned | ☐ Open |
 
 [View the GitHub milestone](https://github.com/goldbarth/countersign/milestone/1)
 
