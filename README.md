@@ -47,7 +47,7 @@ After that, I can measure it again with a different test set.
 | [#2](https://github.com/goldbarth/countersign/issues/2) | Page frame with notice bar and header | ☑ Done |
 | [#3](https://github.com/goldbarth/countersign/issues/3) | Pages instead of a single view | ☑ Done  |
 | [#4](https://github.com/goldbarth/countersign/issues/4) | Page: All dictations | ☑ Done |
-| [#5](https://github.com/goldbarth/countersign/issues/5) | Page: New dictation | ☐ Open |
+| [#5](https://github.com/goldbarth/countersign/issues/5) | Page: New dictation | ☑ Done|
 | [#6](https://github.com/goldbarth/countersign/issues/6) | Review: base layout and case header | ☐ Open |
 | [#7](https://github.com/goldbarth/countersign/issues/7) | Review: dictation sheet with highlighter | ☐ Open |
 | [#8](https://github.com/goldbarth/countersign/issues/8) | Review: suggestion card | ☐ Open |

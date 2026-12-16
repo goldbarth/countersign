@@ -66,5 +66,5 @@ export function mountPages(initialPath = '/') {
     },
   })
 
-  return Object.assign(app, { goTo })
+  return Object.assign(app, { goTo, currentPath: () => path.value })
 }
