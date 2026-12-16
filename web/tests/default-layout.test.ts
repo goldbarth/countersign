@@ -3,7 +3,7 @@
 import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import DefaultLayout from '../app/layouts/default.vue'
-import wordmark from '../../docs/assets/countersign-wordmark-on-light.svg'
+import wordmark from '../../docs/assets/wordmark/countersign-wordmark-on-light.svg'
 
 it('shows the exact data notice and model name in the notice bar', () => {
   const bar = mount(DefaultLayout).get('.notice-bar')
