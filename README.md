@@ -51,7 +51,7 @@ After that, I can measure it again with a different test set.
 | [#26](https://github.com/goldbarth/countersign/issues/26) | Replace the old color and font variables in all components | ☑ Done|
 | [#15](https://github.com/goldbarth/countersign/issues/15) | Dictation list: text preview and suggestion counts | ☑ Done |
 | [#23](https://github.com/goldbarth/countersign/issues/23) | API: queue position for waiting dictations | ☑ Done |
-| [#24](https://github.com/goldbarth/countersign/issues/24) | All dictations: complete the page | ☐ Open |
+| [#24](https://github.com/goldbarth/countersign/issues/24) | All dictations: complete the page | ☑ Done |
 | [#25](https://github.com/goldbarth/countersign/issues/25) | New dictation: complete the page | ☐ Open |
 | [#6](https://github.com/goldbarth/countersign/issues/6) | Review: base layout and case header | ☐ Open |
 | [#7](https://github.com/goldbarth/countersign/issues/7) | Review: dictation sheet with highlighter | ☐ Open |
@@ -233,7 +233,7 @@ Each of the measured sets 1 to 3 can only be loaded once per database, because i
 | API · xUnit | Endpoints, queue, restarts and reviews with a real PostgreSQL database |
 | Extraction · pytest | Rules, model adapter, fact check, evaluation, test sets and report |
 | Web · Vitest | Review flow, keyboard, evidence, time measurement and polling with a simulated API |
-| Web · Playwright | Dictation list, form and review URLs, plus browser Back navigation |
+| Web · Playwright | Dictation list, form and review URLs, browser Back navigation, and the dictation list layout on wide and narrow screens |
 | Harness · unittest | Deliberate violations that the hooks must stop |
 
 ```bash

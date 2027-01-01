@@ -17,7 +17,7 @@
   Position `1` means the dictation is next for extraction, and the field is `null` for dictations in any status other than waiting.
 
 ### Changed
-[CHANGELOG.md](CHANGELOG.md)
+
 #### Web
 
 - Use the shared color tokens and locally hosted IBM Plex fonts, with the light theme as the default.
@@ -27,6 +27,10 @@
   The browser Back button returns to the list after opening a dictation from it.
 - Share dictation loading and polling between pages, and stop polling when a page is no longer active.
 - Group dictations by review state on the start page, show counts and mark test dictations.
+- Complete the dictation list with a page title, a text preview and a status dot for each dictation.
+  Sort each group newest first and hide empty groups.
+  Show the queue position for waiting dictations and the suggestion counts for ready ones.
+  Make each row a single link, show dictations to review as cards and stack the rows below 620 px.
 - Show a sample dictation and require non-empty text and confirmation that the dictation is synthetic before sending.
   The form explains which conditions are missing and supports Ctrl+Enter under the same conditions as the send button.
   After a successful submission, return to the dictation list.

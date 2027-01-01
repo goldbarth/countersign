@@ -34,7 +34,7 @@ Die Markierungen behalten die geerbte Textfarbe.
 | Token | Wert | Bedeutung und Einsatz |
 | --- | --- | --- |
 | `--marker` | `#fbe3a0` | Gelbe Fläche hinter Textstellen unter „Genau prüfen“, außerdem Seitenrand der ausführlichen Vorschlagskarte |
-| `--marker-edge` | `#8a6400` | Durchgezogene Linie am Text und unter der Überschrift „Genau prüfen“ |
+| `--marker-edge` | `#8a6400` | Durchgezogene Linie am Text und unter den Überschriften „Genau prüfen“ und „Zu prüfen“ |
 | `--sure` | `#d6ebe6` | Türkisfarbene Fläche hinter Textstellen unter „Belegt mit hoher Konfidenz“ |
 | `--sure-edge` | `#2c6f66` | Gepunktete Linie am Text und unter „Belegt mit hoher Konfidenz“, außerdem Seitenrand der kompakten Vorschlagskarte |
 

@@ -74,7 +74,8 @@ export class FakeApi {
 }
 
 function summary(dictation: DictationDetails): DictationSummary {
-  const { id, status, created_at, reviewed_at, is_test, text, suggestions } = dictation
+  const { id, status, created_at, reviewed_at, queue_position, is_test, text, suggestions } =
+    dictation
   const readySuggestions = status === 'ready' ? (suggestions ?? []) : null
 
   return {
@@ -82,6 +83,7 @@ function summary(dictation: DictationDetails): DictationSummary {
     status,
     created_at,
     reviewed_at,
+    queue_position,
     is_test,
     text_preview: Array.from(text).slice(0, 160).join(''),
     suggestion_count: readySuggestions?.length ?? null,

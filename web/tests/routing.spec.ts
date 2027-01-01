@@ -114,10 +114,10 @@ test('groups the dictations at / and links to them', async ({ page, goto }) => {
   const rows = [
     ['Zu prüfen', '09:04', 'bereit', 'Prüfen', '/diktate/4'],
     ['Zu prüfen', '09:06', 'bereit', 'Prüfen', '/diktate/6'],
-    ['In Arbeit', '09:01', 'wartend', 'Lesen', '/diktate/1'],
+    ['In Arbeit', '09:01', 'wartet', 'Lesen', '/diktate/1'],
     ['In Arbeit', '09:02', 'läuft', 'Lesen', '/diktate/2'],
     ['In Arbeit', '09:03', 'fehlgeschlagen', 'Ansehen', '/diktate/3'],
-    ['Gegengezeichnet', '09:05', 'geprüft', 'Ansehen', '/diktate/5'],
+    ['Gegengezeichnet', '09:05', 'gegengezeichnet', 'Ansehen', '/diktate/5'],
   ]
 
   for (const [group, time, status, link, href] of rows) {

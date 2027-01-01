@@ -666,5 +666,5 @@ it('covers the whole way from a new dictation to the saved review', async () => 
   expect(app.get('.suggestions').findAll('button')).toEqual([])
 
   await app.goTo('/')
-  expect(app.get('nav li').text()).toContain('geprüft')
+  expect(app.get('nav li').text()).toContain('gegengezeichnet')
 })

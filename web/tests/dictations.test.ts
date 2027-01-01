@@ -49,11 +49,11 @@ it('lists all dictations with their status and marks reviewed ones', async () =>
   )
 
   expect(app.findAll('nav li')).toHaveLength(5)
-  expect(rowText(app, 'a')).toContain('wartend')
+  expect(rowText(app, 'a')).toContain('wartet')
   expect(rowText(app, 'b')).toContain('läuft')
   expect(rowText(app, 'c')).toContain('fehlgeschlagen')
   expect(rowText(app, 'd')).toContain('bereit')
-  expect(rowText(app, 'e')).toContain('geprüft')
+  expect(rowText(app, 'e')).toContain('gegengezeichnet')
 })
 
 it.each([
@@ -134,7 +134,7 @@ it('explains why sending is disabled and only sends with Ctrl+Enter when allowed
 
   expect(api.sent('/dictations').map((request) => request.body)).toEqual([{ text: 'Kein Fieber.' }])
   expect(app.currentPath()).toBe('/')
-  expect(rowText(app, 'new')).toContain('wartend')
+  expect(rowText(app, 'new')).toContain('wartet')
 
   await app.get('header a[href="/neu"]').trigger('click')
   expect(app.get('textarea').element.value).toBe('')
