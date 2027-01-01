@@ -22,6 +22,6 @@ it('marks the dictations of a review test in the list', async () => {
   }
 
   expect(rowText('test')).toMatch(/Testdiktat.*bereit/)
-  expect(rowText('reviewed')).toMatch(/Testdiktat.*geprüft/)
+  expect(rowText('reviewed')).toMatch(/Testdiktat.*gegengezeichnet/)
   expect(rowText('normal')).not.toContain('Testdiktat')
 })

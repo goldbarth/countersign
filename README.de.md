@@ -48,7 +48,7 @@ Danach kann ich mit einem anderen Testsatz erneut messen.
 | [#26](https://github.com/goldbarth/countersign/issues/26) | Alte Farb- und Schriftvariablen in allen Komponenten ersetzen | ☑ Erledigt|
 | [#15](https://github.com/goldbarth/countersign/issues/15) | Diktatliste: Textvorschau und Anzahl der Vorschläge | ☑ Erledigt |
 | [#23](https://github.com/goldbarth/countersign/issues/23) | API: Warteschlangenposition für wartende Diktate | ☑ Erledigt |
-| [#24](https://github.com/goldbarth/countersign/issues/24) | Seite für alle Diktate vervollständigen | ☐ Offen |
+| [#24](https://github.com/goldbarth/countersign/issues/24) | Seite für alle Diktate vervollständigen | ☑ Erledigt |
 | [#25](https://github.com/goldbarth/countersign/issues/25) | Seite für neue Diktate vervollständigen | ☐ Offen |
 | [#6](https://github.com/goldbarth/countersign/issues/6) | Prüfansicht: Grundlayout und Fallkopf | ☐ Offen |
 | [#7](https://github.com/goldbarth/countersign/issues/7) | Prüfansicht: Diktatblatt mit Textmarkierungen | ☐ Offen |
@@ -230,7 +230,7 @@ Jeden der Messsätze 1 bis 3 kann man pro Datenbank nur einmal laden, weil man s
 | API · xUnit | Endpunkte, Warteschlange, Neustarts und Prüfungen mit einer echten PostgreSQL-Datenbank |
 | Extraktion · pytest | Regeln, Modellanbindung, Faktencheck, Eval, Testsätze und Bericht |
 | Web · Vitest | Prüfablauf, Tastatur, Belegstellen, Zeitmessung und Polling mit simulierter API |
-| Web · Playwright | URLs für Diktatliste, Formular und Prüfansicht sowie die Zurück-Navigation im Browser |
+| Web · Playwright | URLs für Diktatliste, Formular und Prüfansicht, die Zurück-Navigation im Browser sowie das Layout der Diktatliste auf breiten und schmalen Bildschirmen |
 | Harness · unittest | absichtliche Verstöße, die von den Hooks gestoppt werden müssen |
 
 ```bash
