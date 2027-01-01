@@ -48,7 +48,7 @@ After that, I can measure it again with a different test set.
 | [#3](https://github.com/goldbarth/countersign/issues/3) | Pages instead of a single view | ☑ Done |
 | [#4](https://github.com/goldbarth/countersign/issues/4) | Page: All dictations | ☑ Done |
 | [#5](https://github.com/goldbarth/countersign/issues/5) | Page: New dictation | ☑ Done |
-| [#26](https://github.com/goldbarth/countersign/issues/26) | Replace the old color and font variables in all components | ☐ Open |
+| [#26](https://github.com/goldbarth/countersign/issues/26) | Replace the old color and font variables in all components | ☑ Done|
 | [#15](https://github.com/goldbarth/countersign/issues/15) | Dictation list: text preview and suggestion counts | ☑ Done |
 | [#23](https://github.com/goldbarth/countersign/issues/23) | API: queue position for waiting dictations | ☑ Done |
 | [#24](https://github.com/goldbarth/countersign/issues/24) | All dictations: complete the page | ☐ Open |
